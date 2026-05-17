@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>利率的本质 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">02</p>
+      <p class="ch-title">利率的本质</p>
+      <p class="ch-sub">Present value, risk and term structure</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>现值：时间的价格</span></a>
+        <a href="#s2"><span class="num">§2</span><span>YTM：唯一一个"真"利率</span></a>
+        <a href="#s3"><span class="num">§3</span><span>名义 vs 实际：Fisher 方程</span></a>
+        <a href="#s4"><span class="num">§4</span><span>风险结构：违约/流动性/税</span></a>
+        <a href="#s5"><span class="num">§5</span><span>期限结构：曲线说什么</span></a>
+        <a href="#s6"><span class="num">§6</span><span>政策利率 ≠ 你的利率</span></a>
+        <a href="#s7"><span class="num">§7</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 2 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">利率不是数字，是时间、风险、期限的三维价格。</h1>
+      <p class="lead-sub">教材会花两章讲利率"怎么算"。但如果你不先把它当作三种价格的叠加来理解，所有公式只是符号操练。</p>
+
+      <div class="quote">
+        利率是<em>跨期消费</em>的相对价格，是<em>不确定结果</em>的补偿，也是<em>把流动性锁起来</em>的租金。你看到的那一个数字，是这三者叠完之后的结果，不是输入。
+        <cite>— 改写自 Mishkin 关于利率结构的核心论述 [1]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">先把"利率"这个词拆碎</h2>
+        <p>你打开微信看到"5 年期 LPR 3.95%"，或者刷 Bloomberg 看到"10Y Treasury 4.31%"——这些数字看上去都是"利率"。问题来了：它们说的是<em>同一件事</em>吗？</p>
+        <p>不是。3.95% 是房贷锚定的中长期信贷价格，4.31% 是 10 年期无违约美元资产的折现率，外加一个"5 年期 LPR 减 10Y UST"还掺着汇率预期。把它们放在同一根坐标轴上比较，等于把"鸡蛋的价格"和"鸡的价格"混在一起算 CPI。</p>
+        <p>这一章的任务，是把"利率"这个看起来一维的数字，拆成三个独立维度：<strong>时间（present value）</strong>、<strong>风险（risk structure）</strong>、<strong>期限（term structure）</strong>。一旦拆开，你会发现教材后面 6 章——债券、银行、央行、危机——讨论的全是这三维里某一维的变化。</p>
+        <p>Mishkin 这两章常被读者吐槽"公式太多"。但真正的问题不是公式多，是<em>没有先建直觉</em>。我们反过来：先建直觉，再让公式变成直觉的形式化。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>有人告诉你"这张 5 年期债券利率 4%"——这句话至少缺失了哪些信息，你才能判断它便宜还是贵？</li>
+            <li>10 年期 UST 收益率从 3% 涨到 5%——是因为：(a) 通胀预期变了，(b) 实际利率变了，(c) 期限溢价变了，(d) 信用风险变了？你怎么<em>区分</em>？</li>
+            <li>2023 年美国 yield curve 倒挂，但衰退并没有立刻来。教材说"倒挂预示衰退"，模型错了吗？还是你对"模型"的理解错了？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 Present Value -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">现值（PV）：你今天的钱不等于明天的钱——理由不只是通胀</h2>
+        <p>课本开门见山一句话："1 块钱今天的价值大于 1 块钱明年。"对一半的读者来说这是常识，对另一半来说这是死记硬背。两种都不够。</p>
+        <p>真正的理由有三层，<em>层层独立</em>：</p>
+        <ol class="deep">
+          <li><strong>机会成本</strong>：今天的 1 块可以投出去赚回报。哪怕只是放进无风险国债，它也在生息。</li>
+          <li><strong>时间偏好</strong>：人本能地偏好"现在消费"。让你延迟消费，必须给补偿——这是<em>纯粹的时间价格</em>，跟通胀和违约都无关。</li>
+          <li><strong>不确定性</strong>：明年这 1 块还能不能拿到？发行人会不会赖账？经济会不会崩？这部分会进入"风险溢价"，但即使风险为零，前两层仍然存在。</li>
+        </ol>
+        <p>所以折现的核心公式不是数学发明，是这三层的代数表达：</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 2-1 · 单期与多期现值</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+PV  =  CF₁ / (1+i)¹  +  CF₂ / (1+i)²  +  ...  +  CFₙ / (1+i)ⁿ
+
+PV = 现值（present value）
+CFₜ = 第 t 期的现金流（cash flow）
+i   = 折现率（discount rate / required yield）
+n   = 期数</pre>
+          <p class="figure-cap">所有"利率公式"——债券定价、房贷月供、年金估值、企业 DCF——都是这条式子的变体。把它刻进肌肉记忆。</p>
+        </div>
+
+        <h3>具体算一遍：30 年房贷的月供藏着什么</h3>
+        <p>假设你借 100 万，年化 i = 4.5%，30 年等额本息。月利率 r = 4.5% / 12 = 0.375%，n = 360 个月。月供公式（这是 PV = 年金的反解）：</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 2-2 · 等额本息月供</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+PMT = PV × r × (1+r)ⁿ / [(1+r)ⁿ - 1]
+
+代入：PV=1,000,000  r=0.00375  n=360
+(1.00375)³⁶⁰ ≈ 3.8478
+PMT ≈ 1,000,000 × 0.00375 × 3.8478 / 2.8478
+PMT ≈ 5,067 元 / 月
+
+总还款 ≈ 5,067 × 360 ≈ 1,824,120 元
+其中利息 ≈ 824,120 元（贷款本金的 82%）</pre>
+          <p class="figure-cap">注意：30 年期房贷里你<strong>付的利息几乎等于本金</strong>。如果你觉得"4.5% 不高"，记住这是按"每年"算的；累计 30 年，时间的价格会被复利放大成贷款本金的同一量级。</p>
+        </div>
+
+        <h3>零息债券 vs 永续年金：两个极端例子</h3>
+        <p>零息债券：今天买入 P 元，5 年后收回 100 元（面值），中间无任何利息。</p>
+        <div class="figure">
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+100 = P × (1+i)⁵
+若 i = 5%，P ≈ 100 / 1.2763 ≈ 78.35 元
+若 i = 10%，P ≈ 100 / 1.6105 ≈ 62.09 元</pre>
+        </div>
+        <p>同一张纸（5 年后给你 100 元），市场用不同折现率定价能差出 16 元。这就是<strong>利率 = 价格</strong>最直观的体现。利率不是债券的"属性"，是市场对它的<em>判决</em>。</p>
+
+        <p>永续年金（perpetuity）：永远每年付 C 元。极限求和后变成：</p>
+        <div class="figure">
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+PV(perpetuity) = C / i
+
+若 C = 100 元/年, i = 5%, PV = 2,000
+若 C = 100 元/年, i = 2.5%, PV = 4,000</pre>
+        </div>
+        <p>利率减半，价格翻倍。这条简洁的式子是你理解 2020 年全球资产估值飙升、和 2022 年加息后估值崩盘的<em>数学骨架</em>——别管那些花哨叙事。</p>
+
+        <div class="pullbox idea">
+          <h4>记住这个对称</h4>
+          <p>所有"价格 ↔ 利率"的反向关系，本质都是 PV 公式里 i 在分母。i 上去，分母变大，PV 下来；i 下来，PV 上去。债券、股票（DCF）、房产（隐含租金折现）、私募估值——只是这条规律在不同资产类别的换装表演。</p>
+        </div>
+      </section>
+
+      <!-- §2 YTM -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">到期收益率（YTM）——为什么这是"the"利率，而不是 coupon rate</h2>
+        <p>翻开任何一张债券报价表，你会看到两个看起来都像"利率"的数字：</p>
+        <ul class="deep">
+          <li><strong>票面利率（coupon rate）</strong>：发行时印在债券上的固定百分比，按面值付息。比如"5 年期国债，票面 3%"——意思是每年付面值的 3%。</li>
+          <li><strong>到期收益率（yield to maturity, YTM）</strong>：把"今天的市场价格"与"未来所有现金流"等同起来的<em>那个</em>折现率。</li>
+        </ul>
+        <p>票面利率<em>发行后就死了</em>——它只是合同条款。市场每天波动的"利率"，说的几乎都是 YTM。理解 YTM 是债券定价的全部门票。</p>
+
+        <h3>定义：YTM 是 PV 公式的反解</h3>
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 2-3 · YTM 隐含定义</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+P  =  C/(1+y)¹  +  C/(1+y)²  +  ...  +  (C+F)/(1+y)ⁿ
+
+P = 当前市场价  C = 每期票息  F = 面值  n = 剩余期数
+y = YTM（求解这个）</pre>
+          <p class="figure-cap">注意：y 是<em>内部收益率</em>，没有解析解，只能数值求。但你不用真的求——你只需要懂这条式子里的<strong>因果方向</strong>。</p>
+        </div>
+
+        <h3>价格 ↑ 必然 YTM ↓ —— 为什么这是数学必然，不是"市场现象"</h3>
+        <p>看左边 P。如果今天有人愿意花更多钱买这张债券（P 上升），而右边的 C、F、n 都是合同写死的——那么<strong>唯一能让等式继续成立的</strong>，就是 y 下降。</p>
+        <p>这不是因果关系，是<strong>恒等式</strong>。债券价格涨 = YTM 跌；YTM 涨 = 债券价格跌。两件事是同一件事的两种表述。彭博屏幕上的"债券利率"和"债券价格"两个数永远反向走，不是巧合。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>2022 年美国国债出现"史上最差年份"——长期国债指数跌了 30% 以上。新闻标题写的是"利率上升导致债券价格暴跌"。这话<em>形式上对，逻辑上错</em>。利率上升和价格暴跌不是因果——它们是同一个 PV 公式的两面。真正的因是<strong>市场对未来通胀和政策路径重新定价</strong>。下次别说"利率涨所以债跌"，说"市场重新折现了未来现金流"——区别在于你知不知道发生了什么。</p>
+        </div>
+
+        <h3>一个具体例子：你买的不是 3%，是"市场愿意给你"的回报</h3>
+        <p>假设一张 5 年期债券，面值 100，票面 3%，每年付 3 元利息，第 5 年付 103。今天市场价 P：</p>
+        <table>
+          <thead>
+            <tr><th>市场价 P</th><th>对应 YTM</th><th>解读</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>100 元（平价）</td><td>3.00%</td><td>市场认为"3% 正好"</td></tr>
+            <tr><td>95 元（折价）</td><td>≈ 4.12%</td><td>市场要更高补偿——可能利率涨了或信用变差</td></tr>
+            <tr><td>105 元（溢价）</td><td>≈ 1.95%</td><td>市场愿意接受更低回报——利率跌了或避险</td></tr>
+          </tbody>
+        </table>
+        <p>同样一张纸，凭票面利率 3% 啥也说明不了。YTM 才是"<em>今天买入、持有到期，年化回报率是多少</em>"的真实答案——前提是没违约且你不卖。</p>
+      </section>
+
+      <!-- §3 Nominal vs Real -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">名义 vs 实际：Fisher 方程——你的房贷利率其实在和通胀打架</h2>
+        <p>把利率拆出第二个维度：通胀。Irving Fisher 1930 年代的核心洞察：</p>
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 2-4 · Fisher 方程</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+精确形式： (1+i) = (1+r) × (1+πᵉ)
+近似形式： i ≈ r + πᵉ
+
+i  = 名义利率（你合同上看到的）
+r  = 实际利率（你"真正"的购买力回报）
+πᵉ = 预期通胀（不是已发生的通胀，是市场预期的）</pre>
+          <p class="figure-cap">近似形式在低通胀环境下足够准。高通胀环境（如阿根廷）要用精确形式，差异会很大。</p>
+        </div>
+
+        <p>关键是<strong>哪个是因、哪个是果</strong>。市场决定的是名义利率 i（合同价格）；央行盯的目标是实际利率 r（实际经济效力）；难点在于 πᵉ 不可观测——你只能从其他东西（如 TIPS 利差、调查、模型）里反推它。</p>
+
+        <h3>两国对照：2022 年美中实际利率的诡异分裂</h3>
+        <table>
+          <thead>
+            <tr><th>指标 (2022 年峰值附近)</th><th>美国</th><th>中国</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1Y 名义利率（基准 / 短端）</td><td>≈ 4.5%</td><td>≈ 2.0%（1Y LPR / SHIBOR）</td></tr>
+            <tr><td>CPI 通胀（峰值）</td><td>≈ 9.1%（2022/6）</td><td>≈ 2.1%</td></tr>
+            <tr><td>实际利率（i − π，粗算）</td><td>≈ −4.6%（深度负）</td><td>≈ −0.1%（接近零，偏负）</td></tr>
+            <tr><td>实际利率（用 1Y 预期通胀）</td><td>≈ −1% 到 0%</td><td>≈ 0% 到 +1%</td></tr>
+            <tr><td>对借款人的实际效应</td><td>极便宜（通胀冲减名义利息）</td><td>不算便宜（通胀低，名义偿付沉重）</td></tr>
+          </tbody>
+        </table>
+        <p>看起来美国名义利率比中国高一倍多，"美国紧、中国松"。但用实际利率看完全倒过来：<strong>美国实际利率是显著负的（钱越借越值钱），中国实际利率接近零甚至正</strong>。这就是为什么 2022 年美国房地产虽然按揭名义利率到 7%，价格仍然韧性；而中国按揭利率"才"4.x%，地产市场却失速。<em>名义看上去贵的，可能实际很便宜；名义看上去便宜的，实际可能很贵</em>。</p>
+
+        <div class="pullbox note">
+          <h4>中国对照</h4>
+          <p>中国官方很少用"实际利率"作为公开沟通工具，原因之一是 CPI 长期被食品和能源主导、未必反映企业部门真实的购买力压力。学界更看 PPI 折算的"工业实际利率"：2022–2024 年 PPI 长期为负，意味着中国工业企业面对的<em>实际利率</em>显著高于名义利率。这就是为什么"降息"了但企业感受不强——它们的"实际利率"没怎么降。</p>
+        </div>
+
+        <h3>怎么从市场里反推 πᵉ？</h3>
+        <p>最直观的工具是<strong>盈亏平衡通胀（breakeven inflation）</strong>：名义国债 YTM 减去同期限的通胀挂钩国债（TIPS / inflation-linked bonds）YTM。两者期限一致、违约风险一致，差就是<em>市场定价的预期通胀</em>。这也是 EMH [6] 在通胀预期上的直接应用——市场把所有可用信息嵌进价格里。</p>
+      </section>
+
+      <!-- §4 Risk Structure -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">风险结构：违约、流动性、税——为什么"利率"是个由多块拼起来的卡盘</h2>
+        <p>同样是 10 年期、同样是美元计价，为什么 UST 的 YTM 是 4.3%，同期限 BBB 公司债是 5.7%，CCC 级垃圾债是 11%？因为利率不是单一价格，是多个"溢价"的总和：</p>
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 2-5 · 利率的层级分解</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+i(债券)  =  实际无风险利率
+         +  通胀溢价
+         +  违约风险溢价   ← 信用利差（credit spread）
+         +  流动性溢价     ← 卖出难度补偿
+         +  税收溢价       ← 比如市政债免税 vs 公司债应税
+         +  期限/利率风险溢价（见 §5）</pre>
+          <p class="figure-cap">每一行都对应一种风险维度。债券分析师的工作不是预测"利率涨跌"，而是把这几块分别建模。</p>
+        </div>
+
+        <h3>违约风险：评级、利差、典型数字</h3>
+        <table>
+          <thead>
+            <tr><th>评级</th><th>典型 10Y 美元债 YTM*</th><th>对 UST 的利差</th><th>历史 5Y 累计违约率**</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>UST（无违约）</td><td>≈ 4.3%</td><td>0 bp（基准）</td><td>~0%</td></tr>
+            <tr><td>AAA 公司债</td><td>≈ 4.7%</td><td>≈ 40 bp</td><td>&lt; 0.3%</td></tr>
+            <tr><td>BBB（投资级最低）</td><td>≈ 5.7%</td><td>≈ 140 bp</td><td>≈ 2–3%</td></tr>
+            <tr><td>BB（高收益起点）</td><td>≈ 7.5%</td><td>≈ 320 bp</td><td>≈ 8–10%</td></tr>
+            <tr><td>CCC（深度垃圾）</td><td>≈ 11%+</td><td>≈ 700 bp+</td><td>&gt; 35%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:var(--muted);">* 数字为 2024 年前后的代表性区间，不是任何一个时点的精确报价。** 历史违约率来自 Moody's / S&amp;P 长期统计的代表区间。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 2-1 · 信用利差（相对 UST 基准的额外补偿，示意）</p>
+          <div class="bar-row"><span>AAA</span><div class="bar" style="width:8%"></div><span>~40 bp</span></div>
+          <div class="bar-row"><span>BBB</span><div class="bar" style="width:25%"></div><span>~140 bp</span></div>
+          <div class="bar-row"><span>BB</span><div class="bar alt" style="width:50%"></div><span>~320 bp</span></div>
+          <div class="bar-row"><span>CCC</span><div class="bar alt2" style="width:95%"></div><span>~700 bp+</span></div>
+          <p class="figure-cap">信用利差是<em>非线性</em>的——评级从 AAA 降一档到 AA 影响不大，但跨越投资级/垃圾级边界（BBB → BB）会让利差跳一个量级。这也是为什么"评级下调"在 Mishkin 后面章节里是<strong>极重要</strong>的事件。</p>
+        </div>
+
+        <h3>流动性溢价：看得见摸不着的"卖得动"</h3>
+        <p>两张违约风险完全一样的债券，一张是 10Y UST（每天交易额几千亿美元），一张是某地方融资平台的私募债（每月成交几笔）。后者的 YTM 要高出几十到几百 bp——这部分溢价不是补违约，是补<em>你想卖时可能卖不出去</em>。2008 危机最猛的传染机制之一就是流动性溢价突然飙升：人们不是在质疑发行人还不还得起钱，是在质疑"我卖给谁"。</p>
+
+        <h3>税收溢价：被很多人忽略的一块</h3>
+        <p>美国市政债（municipal bonds）通常联邦免税，部分还州免税。所以一张 4% 的市政债，对高税率投资者来说<em>等效</em>名义 6%+ 的应税债。市场会把这个差异嵌入价格。中国国债利息免个人所得税，企业债不免——同样的逻辑。</p>
+
+        <div class="pullbox note">
+          <h4>中国对照：城投债的"信仰利差"</h4>
+          <p>中国的 AAA 评级几乎泛滥（发行人大多自我评级 AAA），所以国际评级里很关键的"违约风险溢价"在中国债市被压扁了。真正起作用的是<strong>"信仰利差"</strong>——市场对"地方政府最终会不会兜底"的预期。2023 年贵州茅台所在省份化债、2024 年若干弱省城投展期，"信仰利差"显著重定价：同样 AAA 的城投债，强省（江苏、浙江）和弱省（贵州、云南）的利差从过去几十 bp 拉到 200+ bp。这就是教材里"违约风险溢价"在中国语境的实际样态——它从"评级"转移到了"主权属性的隐含强度"。</p>
+        </div>
+      </section>
+
+      <!-- §5 Term Structure -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">期限结构与收益率曲线：曲线是市场预期的化石</h2>
+        <p>把同一发行人、同一信用、同一币种的债券按不同期限画在一张图上——X 轴是"到期年数"，Y 轴是 YTM——得到的就是<strong>收益率曲线（yield curve）</strong>。教材通常画 UST 曲线，因为它最干净（无违约 + 极强流动性）。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 2-2 · 三种典型 yield curve 形态（示意）</p>
+          <pre class="mono" style="white-space:pre;line-height:1.5;margin:0;font-size:13px;">
+                              YTM
+正常曲线 (upward sloping) ───  5%┤             ●─●─●  10Y/30Y
+                              ●─●            高
+                          ●●
+                       ●                     增长预期 + 期限溢价 > 0
+                     ●
+                  1%┤────────────────────
+                     0 1 2 3 5 7 10 20 30 年
+
+倒挂曲线 (inverted)         YTM
+                          5%┤●  短端高
+                            ●●
+                              ●─●
+                                  ●─●─●  长端低
+                          1%┤────────────
+                            短  中    长     市场预期未来降息/衰退
+
+平坦曲线 (flat)              YTM
+                          5%┤●──●──●──●──●  短=长
+                          1%┤────────────
+                                                  过渡阶段，方向不明</pre>
+          <p class="figure-cap">三种形态背后是市场对"未来短端利率路径"+"期限溢价"的联合定价。形态本身没有方向论，但<em>形态的变化</em>是宏观信号。</p>
+        </div>
+
+        <h3>三种理论怎么解释这条曲线</h3>
+        <p>教材会列三种解释，看似不同，其实是<strong>一组从严格到现实的逐步放松假设</strong>：</p>
+
+        <table>
+          <thead>
+            <tr><th>理论</th><th>核心假设</th><th>对曲线形态的解释</th><th>预测/缺陷</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>纯预期理论</strong><br>Pure Expectations</td>
+              <td>不同期限债券完全可替代；只关心总回报。</td>
+              <td>长端 = 预期未来短端的几何平均。曲线形态完全由"未来短端预期"决定。</td>
+              <td>能解释形态变化，但预测：长期 = 短期平均 → 实际中长端<em>系统性</em>高于短端平均，理论失败。</td>
+            </tr>
+            <tr>
+              <td><strong>市场分割</strong><br>Market Segmentation</td>
+              <td>不同期限有不同投资者群体（养老金只买长债、银行偏好短债），彼此不替代。</td>
+              <td>各期限利率由各自供需独立决定。曲线形态 = 各段供需平衡的拼图。</td>
+              <td>能解释为什么长端有"额外"溢价，但<em>过头了</em>——现实中投资者会跨期限套利，不可能完全分割。</td>
+            </tr>
+            <tr>
+              <td><strong>流动性溢价 / 优选栖息地</strong><br>Liquidity Premium / Preferred Habitat</td>
+              <td>投资者有期限偏好但可被价格说服；长债承担更多利率风险，需补偿。</td>
+              <td>长端 YTM = 预期短端平均 + 期限溢价（一般为正）。</td>
+              <td>目前的"标准答案"。把前两种理论的合理部分合起来。<em>但</em>期限溢价怎么测量、是否真的恒为正，至今仍是争论焦点。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>第三种是现在主流央行（包括 Fed）实际使用的框架。Fed 内部经常做"期限溢价分解"（如 Adrian-Crump-Moench 模型），把 10Y UST YTM 拆成 (a) 市场预期的未来短端利率路径 + (b) 期限溢价。这两块的相对变化解释了 90% 以上的曲线波动。</p>
+
+        <h3>倒挂为什么是衰退信号</h3>
+        <p>把纯预期理论作为起点：如果长端 < 短端，意味着市场预期<em>未来短端利率会下降</em>。短端是央行设的，央行什么时候会显著降息？答案几乎只有一个：<strong>经济不行了，需要救</strong>。所以曲线倒挂 = 市场集体相信未来某个时点央行会被迫宽松 = 衰退预期。</p>
+        <p>这个信号在 1969 年以来的美国所有衰退前都出现过（10Y-2Y 或 10Y-3M 倒挂），平均提前 12–18 个月。但<em>提前期波动很大</em>：2022 年 7 月倒挂，2024 年都没正式衰退。这不是"模型错了"，是模型告诉你的从来不是"几月几号衰退"，是"市场集体的概率分布偏向降息"。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>"倒挂 = 衰退" 是金融自媒体最爱的简化版。但<strong>反过来不成立</strong>：2007–2009、1990 之类的衰退确实有曲线倒挂前导，但 1959 年也倒挂过，并未真正衰退。<em>必要 vs 充分</em> 你要分清。更精确的说法：倒挂是"市场对未来降息高置信度"的表现，至于央行降息是出于衰退还是出于通胀回落（如 2024 反通胀降息周期），是另一个问题。把"是衰退信号"改成"是市场预期短端利率下行的强信号"，你会少踩 80% 的坑。</p>
+        </div>
+
+        <h3>市场效率与远期利率</h3>
+        <p>有效市场假说 [6] 在期限结构里的应用极漂亮：<strong>远期利率（forward rate）已经包含市场所有可用信息</strong>。所以"我预测 2 年后短端利率"这件事，市场已经替你做了——你能看到的远期利率就是"市场加权后的预期"。除非你比市场更懂，否则你的"利率走势预测"不会系统性跑赢曲线已经定价的部分。Shiller 1981 之后的工作 [7] 给出反例：曲线对未来利率的预测能力其实有限、波动太大，这成为"行为金融"挑战 EMH 的一个经典战场。</p>
+      </section>
+
+      <!-- §6 Policy vs Market -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">政策利率 ≠ 你的借贷利率——央行只能控短端，长端是市场预期</h2>
+        <p>很多人以为"Fed 加息 = 我房贷涨"，"人行降息 = 我贷款变便宜"。错——至少不那么直接。央行直接控制的是<strong>极短端利率</strong>（联邦基金利率、SHIBOR 隔夜 / 7 天等）。你房贷锚定的是 10 年甚至 30 年的利率结构，中间隔着整条 yield curve 的预期机制。</p>
+
+        <h3>Taylor 规则：政策利率不是拍脑袋</h3>
+        <p>Taylor 1993 给央行政策利率一个简明公式 [8][18]：</p>
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 2-6 · Taylor Rule（简化版）</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:14px;">
+i_policy  =  r*  +  πᵉ  +  α(π − π*)  +  β(y − y*)
+
+r*  = 自然实际利率（neutral rate）
+πᵉ  = 通胀预期
+π*  = 通胀目标（通常 2%）
+y, y* = 实际产出 vs 潜在产出
+α, β = 政策反应系数（典型 0.5 / 0.5）</pre>
+          <p class="figure-cap">这个公式不是要央行机械执行，是让市场<strong>预期</strong>央行会怎么走。预期形成了，长端利率才会自己调整，传导到你的房贷、车贷、信用卡。</p>
+        </div>
+
+        <p>Fed 自己每次议息会议都会公开这套规则的各种变体计算结果 [16]。原因不是 Taylor 神，是<strong>透明的规则锚定预期</strong>。这是 Mishkin 全书反复强调的"central bank credibility"——央行的力量不来自钱，来自市场相信它接下来会怎么做。</p>
+
+        <h3>短端 → 长端的传导链</h3>
+        <ol class="deep">
+          <li>央行调整政策利率（极短端，比如联邦基金利率）。</li>
+          <li>市场参与者更新"未来 1Y / 2Y / 5Y 短端利率路径"的预期。</li>
+          <li>根据期限结构理论，长端 = 未来短端预期的平均 + 期限溢价。长端 YTM 随之调整。</li>
+          <li>10Y UST 影响 30Y 房贷利率（美国房贷利率历史相关性 > 0.9）。</li>
+          <li>房贷利率变化 → 影响地产、消费、企业投资。</li>
+        </ol>
+        <p>每一步都<strong>不是必然</strong>。比如 2022–2023 Fed 急加息 500+ bp，但 30Y 抵押贷款利率传导得很彻底（从 3% 到 7%+）；而中国 5Y LPR 调整 → 房贷传导经常被各种"减点"打折扣。央行的算盘和你的还款单中间，有整条期限结构在过滤。</p>
+
+        <div class="pullbox idea">
+          <h4>核心洞察</h4>
+          <p>如果你只能从这一章带走一句话，就是这句：<strong>你看到的"利率"是一个 4 维向量的标量投影</strong>——时间偏好（实际利率）、通胀预期、风险溢价（违约/流动性/税）、期限溢价。新闻里说"利率涨了"几乎永远没说清是哪一维涨了。<em>问"哪一维"</em> 这一个习惯，会让你从读者变成分析师。</p>
+        </div>
+      </section>
+
+      <!-- §7 Three Principles -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">贯穿后面所有章节的三条原则</h2>
+
+        <h3>原则一：利率永远是相对价格，不是绝对水平</h3>
+        <p>"4% 高吗？"——这个问题没意义。和谁比？和 2%（2021）比是天高，和 1980 年代 15% 比是地板。<strong>所有利率分析都是横截面（vs 同期其他工具）或时间序列（vs 自己历史）的相对判断</strong>。教材后面讲到银行定价、政策评估、危机识别，全都建立在"利率 vs 某个基准"的对照上。看到任何一个利率数字，立刻问：相对什么？</p>
+
+        <h3>原则二：收益率曲线是全市场预期的"化石"——但化石不会自己变成预言</h3>
+        <p>曲线在每一时点都嵌入了市场对未来短端利率、通胀、风险的全部信息。这是 EMH 的强形式 [6]。<em>但</em>"嵌入"不等于"准确"——市场可以集体犯错，可以被情绪扰动 [7]。所以正确使用方式是：把曲线当作"<strong>市场目前的赌注</strong>"，而不是"未来真会发生什么"。如果你的判断和曲线显著不同，要么你是对的（市场错了），要么市场是对的（你错了）。第三种可能没有。</p>
+
+        <h3>原则三：政策利率 ≠ 你的借贷利率——中间隔着整条期限结构和风险结构</h3>
+        <p>央行只直接动短端、无违约的那一点。从那一点到你的房贷、企业贷、债券组合，要走整条曲线和整张风险表。Taylor 规则 [8][18] 之所以有用不是因为它精确，是因为它<em>稳定地锚定预期</em>，预期再去传导到所有终端利率。理解这条传导链，你才能在下次"Fed 加 25 bp"的新闻里，判断自己到底受多大影响。</p>
+
+        <div class="pullbox idea">
+          <h4>对照表：你下面 5 章会用这三条做什么</h4>
+          <table style="margin:8px 0;">
+            <thead><tr><th>章节</th><th>主要用到哪条原则</th></tr></thead>
+            <tbody>
+              <tr><td>ch3 资产 / EMH</td><td>原则二（曲线 = 信息化石）的资产价格版</td></tr>
+              <tr><td>ch4 金融结构</td><td>原则一（信用利差是信息成本的价格）</td></tr>
+              <tr><td>ch5 银行业</td><td>原则三（银行通过期限错配赚短长端利差）</td></tr>
+              <tr><td>ch6 货币供给</td><td>原则三（央行如何"按动"短端那一点）</td></tr>
+              <tr><td>ch7 货币政策</td><td>原则三（Taylor 规则 vs 相机抉择）</td></tr>
+              <tr><td>ch8 危机与 QE</td><td>原则三失效后央行如何"绕过"短端去压长端</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · 手算 YTM 并解释期限差异</h4>
+          <p>给你两张同一发行人的债券：(A) 5 年期，票面 4%，每年付息，今天市场价 98 元；(B) 10 年期，票面 4%，每年付息，今天市场价 92 元。面值都是 100。请：(1) 用试值法估算两者的 YTM（精度 0.1% 即可）；(2) 解释为什么 10 年期 YTM 显著高于 5 年期，至少给出两种独立的理由（提示：用 §5 的三种期限结构理论）；(3) 如果你预期未来 2 年央行会大幅降息，你会买 5Y 还是 10Y？为什么？</p>
+          <textarea placeholder="YTM(A) ≈ ___%，YTM(B) ≈ ___%。原因：(a) 期限溢价……(b) 预期路径……我会选 ___，因为……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 用三种 yield curve 理论解释 2024 年中美利差倒挂</h4>
+          <p>2024 年中美 10Y 国债利差曾倒挂到 −200 bp 以上（中国 10Y 约 2.3%，美国 10Y 约 4.3%）——这是过去 20 年从未出现的形态。请用 §5 三种期限结构理论<em>分别</em>解释这个利差：(1) 纯预期理论怎么解释？(2) 市场分割理论怎么解释？(3) 流动性溢价理论怎么解释？哪一种解释最让你信服？为什么？最重要的：这个利差倒挂对人民币汇率、对你的美元/人民币资产配置意味着什么？</p>
+          <textarea placeholder="纯预期 → ……；分割 → ……；流动性溢价 → ……；最信服 ___ 因为……；对我的配置 ……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 用 Fisher 方程审视你的房贷</h4>
+          <p>找出你（或假设你有）的房贷合同：名义年化利率 i = ___%，剩余期限 ___ 年，月供 ___ 元。然后做三件事：(1) 用历史 CPI 估算你过去 12 个月的<em>事后</em>实际利率 r = i − π。(2) 写下你对未来 5 年通胀的<em>预期</em>（高/中/低三档），分别算对应的实际利率。(3) 如果未来 5 年实际通胀显著高于你的预期（比如年均 5% vs 你预期的 2%），你的实际还款负担会变轻还是变重？变多少？这个练习的目的不是算准，是让你<em>第一次</em>认真把"通胀预期"放到自己资产负债表上。</p>
+          <textarea placeholder="i = ___%，过去 12 月 π ≈ ___%，r_事后 ≈ ___%。未来高/中/低通胀情景下 r 分别为 ___ / ___ / ___。如果通胀超预期……"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 一张 5 年期、面值 100、票面利率 5%、每年付息的债券。如果今天市场价从 100 涨到 105，则它的 YTM：</summary>
+          <p>A. 上升到约 6.1%。<br>B. 保持 5%（票面利率不变）。<br>C. 下降到约 3.9%。<br>D. 无法判断，要看通胀。</p>
+          <div class="answer"><strong>正确答案：C。</strong>债券价格和 YTM 在数学上是<em>恒等的反向关系</em>——P 是 PV 公式左边，C、F、n 都固定，P 上升必然意味着右边折现率 y 下降。粗略验证：原本平价（P=100）对应 YTM=票面=5%；溢价（P=105）意味着市场愿意接受低于票面的回报，YTM 应低于 5%。约 3.9% 是合理估算。这个 "价格 ↔ YTM 反向" 是债券市场最基础的一条规律，不懂这条后面所有内容都会卡。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. 关于 Fisher 方程 i ≈ r + πᵉ，下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. 实际利率 r 才是反映"购买力回报"的利率。<br>B. 央行政策最终关心的是 r，不是 i。<br>C. πᵉ 是<em>已发生</em>的通胀，可以直接用 CPI 算。<br>D. 高通胀环境下，应使用精确形式 (1+i)=(1+r)(1+πᵉ)，近似会失真。</p>
+          <div class="answer"><strong>正确答案：C。</strong>Fisher 方程里的 πᵉ 是<em>预期通胀</em>（expected inflation），不是已发生的通胀。预期不可直接观测——常用 breakeven inflation（名义国债 YTM 减 TIPS YTM）、调查（密歇根大学消费者通胀预期）或模型反推。把"预期通胀"等同于"过去通胀"是宏观分析里最常见的入门错误。A、B、D 都是对的：央行确实更看 r、高通胀下精确形式必要。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. 关于三种期限结构理论，下列哪个组合最准确？</summary>
+          <p>A. 纯预期理论假设不同期限债券完全可替代；市场分割假设期限间完全不可替代；流动性溢价理论介于两者之间。<br>B. 市场分割理论认为长债 YTM = 短债 YTM 的平均，与现实最吻合。<br>C. 流动性溢价理论否认期限偏好的存在。<br>D. 三种理论是历史阶段，纯预期适用于 19 世纪，市场分割适用于 20 世纪，流动性溢价仅适用于 21 世纪。</p>
+          <div class="answer"><strong>正确答案：A。</strong>三种理论本质是关于"不同期限债券之间替代性"的不同假设：纯预期（完全替代）、市场分割（完全不替代）、流动性溢价/优选栖息地（部分替代 + 期限风险溢价）。B 错：长债 = 短债平均是纯预期理论的预测，<em>且</em>与现实不符（长债系统性高于短债平均）。C 错：流动性溢价理论恰恰承认投资者有期限偏好。D 错：三种是<em>并存的解释框架</em>，不是历史阶段。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 同样是 10 年期 BBB 级美元公司债，A 公司发行的某债券 YTM 比 B 公司发行的同评级、同期限债券高出 80 bp。最可能的解释<strong>不</strong>是：</summary>
+          <p>A. A 公司债券交易量小、买卖价差大，存在流动性折价。<br>B. A 公司财务最近被下调展望，市场预期实际违约概率高于评级公示水平。<br>C. A 公司债券免联邦税而 B 公司不免，所以税前 YTM 看上去更高。<br>D. A 公司债券剩余期限实际为 8 年，B 公司剩余期限实际为 10 年。</p>
+          <div class="answer"><strong>正确答案：C。</strong>美国公司债<em>都</em>是应税的——免联邦税是市政债（munis）的特征。A、B、D 都是合理解释：A 是流动性溢价、B 是市场对违约风险的修正（评级是滞后信号）、D 是期限差异（剩余期限短的债券通常 YTM 更低，但要看曲线形态）。这道题考你能否<em>把利差分解到具体的溢价来源</em>——这是债券分析师每天做的事，也是 §4 的核心训练。</div>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版，第 3–6 章 "Understanding Interest Rates" / "The Behavior of Interest Rates" / "Risk and Term Structure"）。</li>
+          <li><span class="tag">理论</span>[6] Fama, E.F. (1970). "Efficient Capital Markets: A Review of Theory and Empirical Work." <em>Journal of Finance</em> 25(2): 383–417.</li>
+          <li><span class="tag">理论</span>[7] Shiller, R.J. (2003). "From Efficient Markets Theory to Behavioral Finance." <em>Journal of Economic Perspectives</em> 17(1): 83–104.</li>
+          <li><span class="tag">实证</span>[8] Taylor, J.B. (1993). "Discretion versus Policy Rules in Practice." <em>Carnegie-Rochester Conf. Series on Public Policy</em> 39: 195–214.</li>
+          <li><span class="tag">案例</span>[14] Reinhart, C.M. &amp; Rogoff, K.S. (2009). <em>This Time Is Different: Eight Centuries of Financial Folly</em>. Princeton University Press.（用于理解利率剧变时的危机历史背景）</li>
+          <li><span class="tag">延伸</span>[16] Federal Reserve Board. "Policy Rules and How Policymakers Use Them."（Fed 自己发布的 Taylor 规则及其变体的实时计算与解释）</li>
+          <li><span class="tag">延伸</span>[18] San Francisco Fed. "What is Taylor's Rule?" Doctor Econ (1998).</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 3 章把同样的折现思维推广到所有金融资产，引入 EMH，并把"为什么价格会偏离基本面"这个问题正式扔到桌面上。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

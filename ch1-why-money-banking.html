@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么学货银 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">01</p>
+      <p class="ch-title">为什么学货银</p>
+      <p class="ch-sub">Financial system, frictions, and your life</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>金融体系到底在做什么</span></a>
+        <a href="#s2"><span class="num">§2</span><span>直接金融 vs 间接金融</span></a>
+        <a href="#s3"><span class="num">§3</span><span>三个摩擦：交易成本/风险/信息</span></a>
+        <a href="#s4"><span class="num">§4</span><span>钱的功能与定义</span></a>
+        <a href="#s5"><span class="num">§5</span><span>为什么 2008 让所有人都得学这门课</span></a>
+        <a href="#s6"><span class="num">§6</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 1 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">钱从来不是你以为的那个东西。</h1>
+      <p class="lead-sub">这门课不是讲怎么炒股，也不是教你抄 Fed 的作业。它是把"资金从有的人手里流到能用的人手里"这条管道拆开看——看清楚之后，你会发现自己每天都被这条管道定价。</p>
+
+      <div class="quote">
+        我们把金融体系看作整个经济的"循环系统"——它把储蓄输送到最有生产力的地方。但和血液不同，这条循环系统会自己制造泡沫、会突然停跳、还会反复忘记上一次心梗。
+        <cite>— 改写自 Reinhart &amp; Rogoff（2009）核心论点 [14]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么不能把这章当导论跳过</h2>
+        <p>你拿着这本教材，多半是因为：（a）课程要求；（b）想看懂 Fed 加息、人行降准对你工资和房贷的意义；（c）想自己投资，但发现连"为什么有股市"都说不利索。</p>
+        <p>不管哪一种动机，第 1 章决定了你后面 25 章读得有多累。如果你只把它当"什么是金融"，你会被后面所有的模型反复打脸。真正要在这一章建立的是一个<strong>结构图</strong>：谁是借方、谁是贷方、钱怎么走、为什么需要中介、为什么会出事。</p>
+        <p>Mishkin 这本书最大的隐藏陷阱是它<em>看起来太顺</em>。它把一切都装进"金融体系运转良好 → 经济增长"的因果链，让你忘了——这条链每隔十几年就断一次。你的任务不是把书背下来，而是先建模、再用近 200 年的危机史去压力测试这个模型。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>把"金融体系"画成一张图，谁是节点、谁是边？为什么有些资金走直接金融、有些走银行？</li>
+            <li>如果信息完美、交易零成本，那银行还有理由存在吗？为什么？</li>
+            <li>"M2 同比增速放缓"和"你下个月房贷涨了 300 块"——这两个事实之间至少有几个传导环节？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">金融体系到底在做什么——把"有钱没项目的人"接到"有项目没钱的人"</h2>
+        <p>把整个经济画成两类家庭/企业：</p>
+        <ul class="deep">
+          <li><strong>盈余单位（surplus unit）</strong>：收入大于支出。比如打工攒钱的你、留存利润超过资本开支的企业、贸易顺差国。</li>
+          <li><strong>赤字单位（deficit unit）</strong>：支出大于收入。买房贷款的家庭、扩产融资的公司、财政赤字的政府。</li>
+        </ul>
+        <p>整个金融体系存在的唯一意义，是把第一类的钱搬到第二类手上——前提是搬过去能<strong>增加社会产出</strong>，否则只是徒增风险的击鼓传花。Mishkin 教材通篇都在围绕这件事展开 [1]。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 1-1 · 资金的两条通路</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.45;margin:0;font-size:13.5px;">
+盈余单位 ───── 直接金融 ─────▶ 赤字单位
+   │                              ▲
+   │       ┌─ 金融市场 (股/债) ─┘
+   │       │
+   └──▶ 金融中介 (银行/基金/保险) ──▶ 赤字单位
+            ▲ 间接金融
+          </pre>
+          <p class="figure-cap">两条通路：直接金融通过市场把资金对接给最终使用者；间接金融通过中介机构转一道手。两者并存，不是替代关系。</p>
+        </div>
+
+        <p>注意一个常被忽视的点：这两条通路对应的不是不同的"钱"，而是不同的<strong>信息处理方式</strong>。直接金融把信息处理外包给市场价格；间接金融把信息处理外包给银行的信贷员。这一区分会在第 4 章变成你理解"金融结构"的核心。</p>
+      </section>
+
+      <!-- §2 -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">直接金融 vs 间接金融：为什么世界上大部分钱走的是"间接"那条路</h2>
+        <p>如果只看股市新闻和财经自媒体，你会以为"直接金融"是主角。错了——在几乎所有国家，间接金融（银行 + 非银中介）的体量都远大于直接金融。</p>
+
+        <table>
+          <thead>
+            <tr><th>维度</th><th>直接金融</th><th>间接金融</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>典型工具</td><td>股票、债券、商票</td><td>银行存款 + 贷款、保单、基金份额</td></tr>
+            <tr><td>信用风险承担</td><td>投资者自担</td><td>中介承担一部分（如银行存款保险）</td></tr>
+            <tr><td>信息成本</td><td>高（你要自己读财报）</td><td>低（中介替你筛选）</td></tr>
+            <tr><td>谁能用</td><td>大企业 / 国家</td><td>小企业 / 家庭也能用</td></tr>
+            <tr><td>中国占比（社融存量）</td><td>债券 + 股票 ≈ 25%</td><td>人民币贷款 + 表外信贷 ≈ 70%+</td></tr>
+          </tbody>
+        </table>
+
+        <p>这张表能解释为什么 Mishkin 全书有近一半篇幅在讨论银行——不是因为银行性感，而是因为它实际上承担了大部分资金中介的工作。</p>
+
+        <div class="pullbox idea">
+          <h4>记住这条不对称</h4>
+          <p>大企业有发债的能力（信息透明、规模大），小企业没有。所以中国 90% 中小企业的融资是银行贷款，<em>不是</em>因为债券市场"不发达"，而是因为信息不对称在小企业身上格外严重——这是结构问题，不是政策问题。Mishkin 第 8 章会把这套逻辑拆开。</p>
+        </div>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>你可能下意识觉得"美国是直接金融为主、中国是间接金融为主"。事实上，即使是美国，2023 年家庭与企业部门对银行/基金等中介的资金依赖仍占主导。"美国是市场主导"这个论断说的是<em>定价机制</em>而不是<em>资金量</em>。区分清楚，下次别再被自媒体带歪。</p>
+        </div>
+      </section>
+
+      <!-- §3 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">三个摩擦：交易成本、风险、信息——金融体系真正在卖什么</h2>
+        <p>来做一个反事实：如果信息完美、交易零成本、所有资产都可以自由组合对冲风险——会怎样？</p>
+        <p>Modigliani &amp; Miller 1958 年的答案是："公司怎么融资都一样，资本结构无关紧要" [4]。换句话说，在那个理想世界里，<strong>金融中介没有存在的必要</strong>。每个储蓄者可以直接、零成本地把钱借给任何企业，企业的价值跟它发股发债无关。</p>
+        <p>但现实是：</p>
+
+        <ol class="deep">
+          <li><strong>交易成本</strong>：你想把 5 万块钱借给 10 家企业每家 5000，做尽调、签合同、追账的成本能把利息全吃掉。中介通过规模经济把单位交易成本压下来。</li>
+          <li><strong>风险分担与流动性</strong>：你一个人借不起一笔大的不动产，也不愿意把所有钱放一家公司。中介集合大量储户的资金、做组合投资、再把"流动性"重新打包给你——这就是银行存款"随时可取"的来源。Diamond &amp; Dybvig 1983 用一个简洁模型证明，这种"短期负债 + 长期资产"的安排在信息对称下也是社会最优的 [2][17]。第 5 章我们会拆这个模型。</li>
+          <li><strong>信息不对称</strong>：借款人比贷款人更清楚自己的项目质量。Akerlof 1970 用二手车市场（lemons market）证明，一旦这个问题严重到一定程度，<em>整个市场会消失</em> [3]。中介存在的核心理由之一就是把信息处理专业化，否则资金根本流不动。</li>
+        </ol>
+
+        <div class="pullbox note">
+          <h4>中国对照</h4>
+          <p>2013 年开始爆发的 P2P 行业最后基本团灭，<em>不是因为商业模式不好</em>，而是因为它声称把"信息处理"扔回给个人投资者——让你自己评估借款人。结果就是 Akerlof 的"柠檬"机制全面起作用：劣币驱良币、违约率飙升、平台跑路。你在第 1 章看不出来，但金融中介之所以脏活累活全干，是因为<em>这件事就是难</em>，不能轻易绕过。</p>
+        </div>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 1-2 · 三个摩擦的相对重量（示意）</p>
+          <div class="bar-row"><span>交易成本</span><div class="bar" style="width:40%"></div><span>中度</span></div>
+          <div class="bar-row"><span>风险/流动性</span><div class="bar alt" style="width:65%"></div><span>较重</span></div>
+          <div class="bar-row"><span>信息不对称</span><div class="bar alt2" style="width:90%"></div><span>最重</span></div>
+          <p class="figure-cap">真正决定金融体系样貌的不是交易成本——那个已经被技术压得很低了。是<strong>信息不对称</strong>。后面 5/6/8 章你会反复看到这条线。</p>
+        </div>
+      </section>
+
+      <!-- §4 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">钱的功能与定义——M0、M1、M2 这些怪东西到底指什么</h2>
+        <p>课本通常给"钱"三个功能：交易媒介、记账单位、价值储藏。背一遍很简单。但你真正要弄明白的是：<strong>为什么我们要为"钱"设几个不同的统计口径</strong>，而不是一个？</p>
+        <p>答案：因为不同的资产"作为钱被使用"的程度不同。央行需要分层观测，才能判断金融状况。</p>
+
+        <table>
+          <thead>
+            <tr><th>口径</th><th>包含</th><th>"花起来"有多顺手</th><th>谁在意</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>M0</td><td>流通中现金</td><td>最顺手</td><td>反洗钱、零售支付</td></tr>
+            <tr><td>M1</td><td>M0 + 活期存款（中国还包括单位活期）</td><td>极顺手</td><td>短期消费、企业流动性</td></tr>
+            <tr><td>M2</td><td>M1 + 定期存款 + 储蓄存款 + 部分货币基金</td><td>需要解锁</td><td>整体货币条件、信贷扩张</td></tr>
+            <tr><td>M3（部分国家）</td><td>M2 + 大额存单 + 回购</td><td>需要再加工</td><td>批发市场流动性</td></tr>
+          </tbody>
+        </table>
+
+        <p>关键洞察：<strong>"什么算钱"的边界是漂的</strong>。1980 年代美国货币基金兴起后，M1 不再能稳定预测通胀，Fed 重心逐渐转向 M2。中国 2018 年起把现金管理类理财部分纳入广义货币观察，也是同一逻辑。教材里讲"M1/M2 定义"，听上去机械，背后其实是央行模型在和金融创新赛跑。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>问自己一个让经济学博士都答不利索的问题：稳定币（USDT、USDC）算不算 M1？算不算 M2？算不算钱？如果你的第一反应是"不算，那是加密货币"，再想想。Mishkin 这本书 2018 版起开始讨论数字货币，但教材的 M 口径还是 1980 年代搭的框架——你需要意识到框架本身的局限。</p>
+        </div>
+      </section>
+
+      <!-- §5 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">为什么 2008 让所有人都得学这门课——危机的复发性是常态，不是意外</h2>
+        <p>Mishkin 自己 2006–2008 在 Fed 任理事，正好赶上次贷危机。这本书 2008 之后的版本都用整整一章重新组织危机叙事。这不是营销噱头——他本人在政策房间里看到的是模型失效的现场。</p>
+        <p>Reinhart 和 Rogoff 2009 用 800 年、66 国的数据告诉你一件残酷的事：金融危机不是黑天鹅，是<strong>循环现象</strong>。资本充足时人们说"这次不一样"，然后银行扩表、资产价格涨、杠杆上升、最后断裂——周期上一次 [14]。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 1-3 · 美国主要金融危机时间轴（简化）</p>
+          <pre class="mono" style="white-space:pre;line-height:1.45;margin:0;font-size:13px;">
+1907  ── 银行恐慌（信托危机）→ 1913 Fed 成立
+1929  ── 大萧条（货币紧缩 + 银行连环倒）→ Friedman/Schwartz [5]
+1980s ── S&amp;L 储贷危机
+1998  ── LTCM 对冲基金救助
+2008  ── 次贷危机 / Lehman 倒闭 → 全球金融危机
+2020  ── COVID 流动性冲击 + Fed 紧急工具上线
+2023  ── SVB 倒闭 + 区域银行危机
+          </pre>
+          <p class="figure-cap">从 Fed 成立到现在的 110+ 年，平均不到 20 年就有一次系统性危机。"这次不一样"——每次都被这句话打脸。详见 [14][19]。</p>
+        </div>
+
+        <p>所以你学这门课不是为了"懂金融"——是为了：(1) 看懂下一次危机来临时报刊上的术语；(2) 在恐慌时能区分"模型说的"和"模型外的"；(3) 不至于在被收割时还以为自己很聪明。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>主流教材（包括 Mishkin）经常被批评为"无法想象除当前 Fed 中心制度外的安排" [20]。读这本书时你要时不时跳出来问：如果换一个货币制度（金本位？数字法币？双货币体系？），现在书里这条结论还成立吗？至少有一半的"必然"会消失。</p>
+        </div>
+      </section>
+
+      <!-- §6 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">三条贯穿全书的原则——记住这三条，后面所有章节都是变体</h2>
+
+        <h3>原则一：资金永远在追求"风险调整后回报"</h3>
+        <p>无论你看的是个人存款、企业并购、还是央行干预，背后都是"在给定风险下追求更高回报"或"在给定回报下追求更低风险"。第 2/3 章会用利率和资产定价把这条变得严密。</p>
+
+        <h3>原则二：金融体系的稳定性来自信息处理能力，不是来自"钱够多"</h3>
+        <p>如果信息处理崩溃（如 2008 影子银行不透明、2023 SVB 储户瞬间发现风险），即使钱多得溢出来，体系照样会卡。第 4/5/8 章是这条原则的展开。</p>
+
+        <h3>原则三：央行不是"金融体系的开关"，是"预期管理者"</h3>
+        <p>真正决定政策效力的不是基准利率本身，而是这个利率改变了多少人对未来的看法。Taylor 1993 的政策规则之所以重要，不是因为它真的被机械执行了，而是因为它<em>锚定了预期</em> [8][18]。第 7/8 章详细拆。</p>
+
+        <div class="pullbox idea">
+          <h4>对照表：你下面 7 章会用这三条做什么</h4>
+          <table style="margin:8px 0;">
+            <thead><tr><th>章节</th><th>主要用到哪条原则</th></tr></thead>
+            <tbody>
+              <tr><td>ch2 利率</td><td>原则一（风险调整回报的定价）</td></tr>
+              <tr><td>ch3 资产/EMH</td><td>原则一 + 原则二（信息如何嵌入价格）</td></tr>
+              <tr><td>ch4 金融结构</td><td>原则二（信息不对称是根问题）</td></tr>
+              <tr><td>ch5 银行业</td><td>原则二（流动性创造 = 信息处理）</td></tr>
+              <tr><td>ch6 货币供给</td><td>原则三（央行通过资产负债表传导）</td></tr>
+              <tr><td>ch7 货币政策</td><td>原则三（规则 vs 相机）</td></tr>
+              <tr><td>ch8 危机与 QE</td><td>三条全部失效时怎么办</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · 把你自己画进金融体系</h4>
+          <p>列出过去 3 个月你与金融体系交互的所有方式（工资到账、消费付款、理财、贷款、保险、退休账户……）。每一项标注：(a) 这是直接金融还是间接金融？(b) 哪个机构在替你处理信息？(c) 如果该机构突然倒闭，多久会影响到你的现金流？</p>
+          <textarea placeholder="例：工资到账（银行间接金融，中介=工资行……如果该行倒闭，约 5–14 天内……）"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · M-M 反事实</h4>
+          <p>假设 Modigliani–Miller 的理想世界真的存在（信息完美、零交易成本、所有风险可对冲）。请列出至少 4 个会在现实中消失的金融机构或金融产品，并各用一句话解释为什么它们的存在依赖于现实中的摩擦。</p>
+          <textarea placeholder="例：商业银行 → 流动性转换不再必需……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 危机的预警还是事后</h4>
+          <p>找一篇关于 2023 年 SVB 倒闭的报道，至少标出 3 个本章提到的概念（如"流动性 vs 偿付能力"、"信息不对称"、"挤兑"）。然后问自己：这些预警在 SVB 倒闭<em>之前</em>有多少人公开说过？为什么大多数人是事后才"看出来"？这告诉你模型和现实之间的什么落差？</p>
+          <textarea placeholder="链接 / 报道标题 + 你识别出的概念 + 时点反思……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 4 · 用第二人称重新讲一遍</h4>
+          <p>不看书，用 5 分钟向一个完全没学过经济学的朋友解释："为什么金融体系存在，以及为什么它有时候会出问题。"录音或写下来。然后回看：你解释得越流畅，越要警惕——你可能在用类比代替机制。把每一处"就好像 X 一样"的地方挑出来，问自己背后真正的机制是什么。</p>
+          <textarea placeholder="解释稿 + 自我审计……"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 关于"直接金融"和"间接金融"，下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. 直接金融下，投资者直接承担信用风险。<br>B. 间接金融下，金融中介通过规模经济降低单位信息成本。<br>C. 美国经济中直接金融的<em>资金存量</em>大于间接金融。<br>D. 中小企业更依赖间接金融。</p>
+          <div class="answer"><strong>正确答案：C。</strong>"美国市场主导"是说定价机制和资本市场的相对发达，<em>不是</em>资金存量。即使在美国，银行和非银中介承载的资金量也大于直接金融市场。这是教材常被读者误读的一点。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. Akerlof（1970）"lemons market"模型最直接说明：</summary>
+          <p>A. 信息越多越好，市场会自动收集信息。<br>B. 信息不对称会导致逆向选择，严重时整个市场可能消失。<br>C. 政府监管是解决信息问题的唯一办法。<br>D. 二手车市场比新车市场效率高。</p>
+          <div class="answer"><strong>正确答案：B。</strong>核心结论是 adverse selection 会让劣质品驱逐优质品，最终好货退出、市场萎缩甚至崩溃。这也是后面几章解释"为什么需要银行"和"为什么金融监管必要"的理论基石 [3]。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. 下列哪种"钱"<strong>不</strong>包含在中国的 M2 中？</summary>
+          <p>A. 你银行卡里的活期存款。<br>B. 你妈妈三年定存。<br>C. 你企业账户里的人民币活期。<br>D. 你持有的 1 万元股票。</p>
+          <div class="answer"><strong>正确答案：D。</strong>股票既不是 M1 也不是 M2 ——它是金融资产但不是"货币"。M2 是流动性较高、可较快用于支付的金融工具集合。区分"资产价值"和"货币量"是金融素养的第一道关。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. Mishkin 教材最常被批评的一点是：</summary>
+          <p>A. 数学过于复杂。<br>B. 缺乏对美国之外金融体系的描述。<br>C. 把"信用必须来自既有存量储蓄"作为隐含前提，未充分讨论银行内生货币创造的理论。<br>D. 对监管太宽容。</p>
+          <div class="answer"><strong>正确答案：C。</strong>这是 Goodreads 和学术评论中反复出现的核心批评 [20]：教材采用 Schumpeter 所称"money theories of credit"框架，把银行视为"中介既有储蓄"的机构，而非"通过贷款创造存款"。这在主流教材里几乎是默认前提，但近 15 年的内生货币学派、MMT、Bank of England 2014 那篇著名 working paper 都对此提出了挑战。读这本书时，<em>把这个前提显式化</em>，你会发现很多"必然"其实是建模选择。</div>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版）。</li>
+          <li><span class="tag">理论</span>[2] Diamond, D.W. &amp; Dybvig, P.H. (1983). "Bank Runs, Deposit Insurance, and Liquidity." <em>Journal of Political Economy</em> 91(3): 401–419.</li>
+          <li><span class="tag">理论</span>[3] Akerlof, G.A. (1970). "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism." <em>Quarterly Journal of Economics</em> 84(3): 488–500.</li>
+          <li><span class="tag">理论</span>[4] Modigliani, F. &amp; Miller, M.H. (1958). "The Cost of Capital, Corporation Finance and the Theory of Investment." <em>AER</em> 48(3): 261–297.</li>
+          <li><span class="tag">实证</span>[5] Friedman, M. &amp; Schwartz, A.J. (1963). <em>A Monetary History of the United States, 1867–1960</em>. Princeton/NBER.</li>
+          <li><span class="tag">实证</span>[8] Taylor, J.B. (1993). "Discretion versus Policy Rules in Practice." <em>Carnegie-Rochester Conf. Series on Public Policy</em> 39: 195–214.</li>
+          <li><span class="tag">案例</span>[14] Reinhart, C.M. &amp; Rogoff, K.S. (2009). <em>This Time Is Different: Eight Centuries of Financial Folly</em>. Princeton University Press.</li>
+          <li><span class="tag">延伸</span>[17] Federal Reserve Bank of Richmond. "Banks and Liquidity Creation: A Simple Exposition of the Diamond-Dybvig Model." <em>Economic Quarterly</em> (2007).</li>
+          <li><span class="tag">延伸</span>[18] San Francisco Fed. "What is Taylor's Rule?" Doctor Econ (1998).</li>
+          <li><span class="tag">延伸</span>[19] Federal Reserve History. "The Great Recession and Its Aftermath."</li>
+          <li><span class="tag">书评</span>[20] Goodreads 评价合集. "The Economics of Money, Banking and Financial Markets."</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 2 章把"利率"拆成三个独立维度（时间 / 风险 / 期限），并教你用现值思维重新看你的房贷和年金。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

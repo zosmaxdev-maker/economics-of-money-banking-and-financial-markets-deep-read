@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>危机与非常规政策 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">08</p>
+      <p class="ch-title">危机与非常规政策</p>
+      <p class="ch-sub">Financial accelerator, QE, beyond the textbook</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>金融危机的解剖学（7 阶段）</span></a>
+        <a href="#s2"><span class="num">§2</span><span>信贷渠道与金融加速器</span></a>
+        <a href="#s3"><span class="num">§3</span><span>影子银行：D-D 模型管不到的地方</span></a>
+        <a href="#s4"><span class="num">§4</span><span>非常规货币政策工具</span></a>
+        <a href="#s5"><span class="num">§5</span><span>QE 的传导机制与实证争论</span></a>
+        <a href="#s6"><span class="num">§6</span><span>教材没教完的事</span></a>
+        <a href="#s7"><span class="num">§7</span><span>2008 之后的世界 vs 教材剧本</span></a>
+        <a href="#s8"><span class="num">§8</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 8 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">标准模型 2008 失灵了——你必须看到框架的边界。</h1>
+      <p class="lead-sub">前 7 章给了你一套工具。这一章告诉你这套工具在什么条件下不够用——以及如何在不够用时还能思考。</p>
+
+      <div class="quote">
+        我们经历的不是一次"普通衰退里加点金融噪声"——而是一次实质上的影子银行挤兑。传统的存款保险救不了它，因为它根本不在 deposit insurance 的覆盖里。
+        <cite>— 改写自 Bernanke 2009 LSE Stamp Lecture 与 2009 NABE 演讲的核心论断 [12][13]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么这一章不能用前 7 章的语气讲</h2>
+        <p>前 7 章你学的是<strong>体系运转良好时</strong>的故事：利率怎么定价、银行怎么中介信息、Fed 怎么用联邦基金利率传导预期。Mishkin 把这套故事讲得圆，是因为他在 2006–2008 之前的世界里写这本书 [1]。然后世界翻车了——他本人就在 Fed 理事会的房间里看着模型一个接一个失效。</p>
+        <p>这一章的任务不是"再讲一遍危机故事"，而是<strong>给前 7 章打补丁，并且把你不应该再相信的那部分指出来</strong>。具体说：</p>
+        <ul class="deep">
+          <li>第 1–7 章里"银行资产负债表"是一张静态报表；第 8 章里它是一台正反馈放大器（金融加速器）[10]。</li>
+          <li>第 5 章 Diamond-Dybvig 解释了存款挤兑；2008 的挤兑发生在<em>没有存款</em>的影子银行里 [2][12]。</li>
+          <li>第 6/7 章把货币政策讲成"调利率 → 调投资 → 调产出"；2008 之后利率撞地板，Fed 直接动资产负债表的资产端 [13]。</li>
+          <li>教材里央行像一个独立外生的机构；危机后的现实是央行被迫扩表数倍、买国债买 MBS、做财政意义上的转移支付。</li>
+        </ul>
+        <p>你不需要扔掉前 7 章的工具——它们 80% 的时间还能用。但你必须知道剩下 20% 的时间它们不够用，以及那 20% 在你这辈子会发生<strong>很多次</strong>。Reinhart-Rogoff 用 800 年 / 66 国的数据告诉过你：危机不是黑天鹅，是循环现象 [14]。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>金融加速器是什么？为什么它能把"住房市场的中等麻烦"放大成"全球银行业崩溃"？</li>
+            <li>Bernanke 为什么坚持把 Fed 做的事叫 <em>credit easing</em>，而<strong>不</strong>叫 <em>quantitative easing</em>？这两个词的区别有什么政策含义？</li>
+            <li>教材关于"银行通过乘数把准备金放大成存款"的叙事，在 QE 时代为什么至少要打三个折扣？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">金融危机的解剖学——把 800 年压缩成 7 步</h2>
+        <p>Reinhart &amp; Rogoff 在 <em>This Time Is Different</em> 里做了一件残忍的事：把 8 个世纪、66 个国家的金融危机摊在一张表上，让你看清楚<strong>模式是相同的</strong> [14]。每一次危机前夜，市场参与者都说"这次不一样"——监管更聪明了、金融工程更先进了、央行更称职了——然后剧本照演。</p>
+        <p>这是 7 阶段模式。它不是经济学家发明的，是从历史里反复出土的：</p>
+
+        <table>
+          <thead>
+            <tr><th>阶段</th><th>机制</th><th>2008 美国</th><th>2015 中国 A 股</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(a) 资产价格繁荣 + 信贷扩张</td>
+              <td>低利率 + 金融创新 + 监管松懈 → 信用扩张，杠杆铺向某类资产</td>
+              <td>2002–2006 房价 / MBS / 私人标签证券化爆发；次级贷款规模翻番</td>
+              <td>2014–2015 上半年 A 股从 2000 涨到 5178；场外配资规模据估计 1–2 万亿</td>
+            </tr>
+            <tr>
+              <td>(b) 资产价格转折 + 抵押品贬值</td>
+              <td>资产掉头向下，抵押物市值缩水触发追保 / 强平</td>
+              <td>2006Q2 房价见顶，2007 次级违约率跳升</td>
+              <td>2015-06-12 见顶 5178，几周内跌 30%+，配资盘强平</td>
+            </tr>
+            <tr>
+              <td>(c) 银行 / 影子银行资产负债表恶化</td>
+              <td>损失吃掉权益，资本充足率压力上升，部分机构事实上资不抵债</td>
+              <td>Bear Stearns 两只对冲基金 2007-07 倒，2008-03 BS 自己被 JPM 接走；Lehman 2008-09</td>
+              <td>券商两融余额从 2.27 万亿快速下降；信托 / 伞形配资连环爆仓</td>
+            </tr>
+            <tr>
+              <td>(d) Fire sale + 流动性蒸发</td>
+              <td>所有人同时减仓 → 抛售相互推低价格 → 即使健康资产也卖不出去</td>
+              <td>ABCP / 回购市场 2007-08 起断裂；2008-09 MMF "breaking the buck"</td>
+              <td>2015-07 跌停板上千只，停牌潮 → 流动性虚假"消失"，跌不下来也卖不出去</td>
+            </tr>
+            <tr>
+              <td>(e) 信贷紧缩</td>
+              <td>幸存机构提高融资溢价、收回授信，借不到钱的企业被动出清</td>
+              <td>商业票据利差爆开；非金融企业借贷成本飙升</td>
+              <td>新增社融骤降，民营企业融资成本上行（虽然政策利率在降）</td>
+            </tr>
+            <tr>
+              <td>(f) 实体冲击</td>
+              <td>消费 / 投资 / 就业下行，财富效应 + 信贷渠道双向打击</td>
+              <td>美国 GDP 2008Q4–2009Q2 累计跌 4%+；失业率 10%</td>
+              <td>居民财富缩水 → 消费走弱；股权融资管道关闭</td>
+            </tr>
+            <tr>
+              <td>(g) 政策响应</td>
+              <td>央行 LOLR / 财政救助 / 监管重写</td>
+              <td>TAF / TSLF / PDCF / TARP / LSAP1-3 / Dodd-Frank [13][19]</td>
+              <td>"国家队"入场买股、IPO 暂停、降准降息、汇率改革</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>你应该注意三件事：(1) 每一次危机的<em>触发点</em>不同，但<em>模式</em>相同；(2) 政策响应永远是事后的——因为政策制定者也信"这次不一样"；(3) 学过这套阶段图之后，你对下一次危机不会更"准确预测"，但你会在<strong>事中</strong>比 95% 的人更早看清自己在哪个阶段。</p>
+
+        <div class="pullbox idea">
+          <h4>核心洞察 · 危机周期 &lt; 你的从业周期</h4>
+          <p>从 1907 银行恐慌到 2023 SVB，平均不到 20 年就有一次系统性金融危机。如果你打算工作 40 年，<strong>至少会撞见 2 次</strong>。这意味着金融危机不是"小概率事件"——是常态背景。你的财务规划如果假设"运气好不会撞上"，是把<em>必然</em>当成<em>偶然</em>在赌。</p>
+        </div>
+      </section>
+
+      <!-- §2 -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">信贷渠道与金融加速器——为什么"中等麻烦"被放大成"全球崩溃"</h2>
+        <p>第 7 章教材给你的货币政策传导是<strong>利率渠道</strong>：Fed 降利率 → 企业实际融资成本降 → 投资 ↑ → 产出 ↑。模型干净、教科书友好、但<em>缺了一半故事</em>。Bernanke &amp; Gertler 1995 那篇 JEP 用一个具有讽刺性的标题打开了黑盒："Inside the Black Box" [9]。他们论证：利率渠道之外还有<strong>信贷渠道</strong>，它由两个子渠道组成。</p>
+
+        <h3>子渠道 (i)：银行可贷资金渠道（bank lending channel）</h3>
+        <p>当 Fed 收紧准备金供给（或对银行资本要求趋严），银行可贷资金减少 → 依赖银行贷款的借款人（中小企业、家庭）首当其冲。注意这条渠道<strong>只对那些没有替代融资途径的借款人有效</strong>：大企业可以发债绕开银行，中小企业不行。这就是为什么紧缩政策对中小企业冲击更剧烈 [9]。</p>
+
+        <h3>子渠道 (ii)：资产负债表渠道（balance sheet channel）</h3>
+        <p>核心变量是借款人的<strong>净值</strong>（net worth）。借款人净值越低，外部融资溢价（external finance premium）越高——因为抵押物少、信息不对称严重、贷款人要更多风险补偿。Fed 收紧 → 资产价格降 + 利息支出升 → 借款人净值降 → 外部融资溢价升 → 投资降 → 产出降。这条渠道把<em>利率小变化</em>放大成<em>投资大变化</em>。</p>
+
+        <h3>金融加速器（Financial Accelerator）</h3>
+        <p>Bernanke, Gertler &amp; Gilchrist 1999 把上面的逻辑写成定量 DSGE 模型 [10]。关键是<strong>正反馈</strong>：净值下降 → 外部融资溢价上升 → 投资下降 → 产出 / 资产价格进一步下降 → 净值进一步下降 → ……Bernanke 2007 自己在 Atlanta Fed 的演讲里把这个机制讲得最清楚 [11]——讽刺的是，那时候次贷已经在发作，但他在公开场合还在用学术化的语气讲。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 8-1 · 金融加速器正反馈环（简化）</p>
+          <pre class="mono" style="white-space:pre;line-height:1.45;margin:0;font-size:13px;">
+                ┌──────────────────────────────────────────┐
+                ▼                                          │
+        资产价格 ↓ ──▶ 抵押物价值 ↓ ──▶ 借款人净值 ↓        │
+              │                                            │
+              │                                            │
+              ▼                                            │
+   外部融资溢价 ↑ ──▶ 借款 ↓ ──▶ 投资 ↓ ──▶ 产出 ↓ ────────┘
+                                          │
+                                          ▼
+                                  ……再一轮压低资产价格
+
+   破坏方向：上面这套环路在繁荣期反向运转（净值升 → 溢价降 → 借款升 →
+   资产价格升），它在两端都是正反馈，所以叫"加速器"。
+          </pre>
+          <p class="figure-cap">关键不是"哪个箭头先动"，而是"这是一个闭环"。一旦初始扰动足够大（如 2006 房价见顶），系统进入下行螺旋。BGG 1999 [10] 把它定量化为 DSGE 模块；Bernanke 2007/2009 三场演讲 [11][12][13] 都在解释这同一个反馈结构。</p>
+        </div>
+
+        <p>这就是为什么 2008 不是"住房市场出了点问题"——是住房市场的初始损失通过加速器在银行 / 影子银行资产负债表上放大了 5–10 倍，再通过信贷紧缩反传染回实体。教材如果只讲利率渠道，你永远理解不了"为什么次贷区区几千亿规模能放倒全球银行业"。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己 · 标准模型为什么把次贷漏掉</h4>
+          <p>2007 年初，大多数主流宏观模型（包括 Fed 内部用的）算出来"次级抵押贷款的<em>总损失上限</em>可能 1500–3000 亿美元"——大约相当于美股一两天的波动。所以 Bernanke 自己 2007 年 5 月公开说"次贷问题对整体经济和金融市场的影响似乎是可控的"。问题不是数字算错了，是<em>模型里没有放大器</em>。一旦你把金融加速器 [10] 加进去，3000 亿在银行资本端的损失会触发去杠杆 → 资产价格下行 → 更多净值损失 → 更多去杠杆。最终实际损失（包括 GDP 缺口）以万亿美元计。教材如果不显式讲这个机制，你下一次也会和 2007 年的 Bernanke 一样估错数量级。</p>
+        </div>
+      </section>
+
+      <!-- §3 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">影子银行——Diamond-Dybvig 模型管不到的地方</h2>
+        <p>第 5 章你学过 Diamond-Dybvig 1983 [2]：银行通过"短期负债 + 长期资产"创造流动性；这种结构在好时候是社会最优的，但内在带有挤兑可能；存款保险 + LOLR 可以稳定这个结构。结论干净。问题是<strong>这套结论只对受监管的存款机构成立</strong>。</p>
+        <p>2007–08 的挤兑没发生在 Citigroup 的零售存款窗口，发生在<strong>影子银行</strong>。Bernanke 自己 2009 LSE 演讲里说得很直接：这是一场影子银行挤兑（a run on the shadow banking system）[12]。</p>
+
+        <h3>什么是影子银行？</h3>
+        <p>"影子银行"不是某一类机构，是一个<em>功能</em>组合——任何在<strong>受监管存款体系之外</strong>做"短期负债 + 长期资产"流动性转换的安排，都叫影子银行。主要组件：</p>
+
+        <table>
+          <thead>
+            <tr><th>组件</th><th>它的"负债"是什么</th><th>它的"资产"是什么</th><th>它怎么挤兑</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>货币市场基金（MMF）</td>
+              <td>类活期份额（"美元一对一"承诺）</td>
+              <td>商业票据、回购、短期国债</td>
+              <td>NAV 跌破 1（"break the buck"）后赎回潮，如 2008-09-16 Reserve Primary Fund</td>
+            </tr>
+            <tr>
+              <td>资产支持商业票据（ABCP）</td>
+              <td>1–270 天票据</td>
+              <td>长期 MBS / ABS 资产池</td>
+              <td>市场拒绝展期，发起银行被迫吞回资产</td>
+            </tr>
+            <tr>
+              <td>结构化投资工具（SIV）</td>
+              <td>ABCP + 中期票据</td>
+              <td>长期高评级证券化资产</td>
+              <td>同上，2007-08 SIV 整批被发起银行回表</td>
+            </tr>
+            <tr>
+              <td>回购市场（repo）</td>
+              <td>隔夜 / 短期抵押融资</td>
+              <td>各类证券抵押品</td>
+              <td>对手方上调 haircut → 等价于挤兑（Gorton 称之为 "haircut run"）</td>
+            </tr>
+            <tr>
+              <td>投行（Bear/Lehman/Merrill）</td>
+              <td>回购 + 短期同业 + prime broker 余额</td>
+              <td>长期证券、衍生品</td>
+              <td>同业一旦怀疑，融资瞬间收紧（Bear 一周完蛋，Lehman 几个月）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>这张表想让你看出一件事：影子银行做的是<em>和银行一模一样的事</em>——把短期负债放大成长期资产，赚期限利差。但它没有：</p>
+        <ul class="deep">
+          <li>FDIC 存款保险（所以它必然有挤兑可能）；</li>
+          <li>Fed 的贴现窗口（所以危机时没有合法 LOLR）；</li>
+          <li>资本充足率监管（所以杠杆可以高得离谱，Bear 2007 杠杆 30+ 倍）；</li>
+          <li>"too big to fail" 的明示承诺（实际上有，但事先不能说）。</li>
+        </ul>
+        <p>Bernanke 2009 在 LSE 把这一段说得很重 [12]：传统教材里"D-D 模型 + 存款保险"这一套救生衣，对 2008 的影子银行<strong>没有覆盖</strong>。Fed 不得不一边救火一边发明新工具——它在 2008 年所做的事，本质上是把 LOLR 从传统商业银行扩展到非银金融机构，而这件事在<em>教材里没有理论依据</em>，只有事实依据。</p>
+
+        <div class="pullbox idea">
+          <h4>把 D-D 模型扩展回去</h4>
+          <p>2008 之后，学界把 D-D 模型重新打开，把"存款"换成"短期批发融资"，结论几乎一样：任何机构只要做期限转换、又没有可信的兜底安排，都内生地有挤兑可能。这不是影子银行的<em>制度缺陷</em>——是<em>结构必然</em>。所以监管的方向只有两条：要么禁止这种期限转换（不可能），要么把兜底安排扩展到这些机构（事实上 Fed 在做，但每次都要重新证明合法性）。</p>
+        </div>
+      </section>
+
+      <!-- §4 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">非常规货币政策工具——当利率撞地板，Fed 怎么动</h2>
+        <p>2008-12 联邦基金利率目标降到 0–0.25%。教材里的"调利率"那条主战工具失效（zero lower bound, ZLB）。Fed 被迫往两个方向开新工具：(A) <strong>把 LOLR 扩到非银</strong>、(B) <strong>直接操作资产负债表的资产端</strong>。Bernanke 2009-02 在 NABE 那场演讲是最清楚的一次政策自陈 [13]。</p>
+
+        <h3>LOLR 升级（针对流动性问题）</h3>
+        <table>
+          <thead>
+            <tr><th>工具</th><th>启动</th><th>面向</th><th>解决什么</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>TAF（Term Auction Facility）</td><td>2007-12</td><td>存款机构</td><td>贴现窗口"污名"问题——用拍卖方式把流动性投出去</td></tr>
+            <tr><td>TSLF（Term Securities Lending Facility）</td><td>2008-03</td><td>一级交易商</td><td>用国债换非流动性 MBS / ABS，恢复抵押品流通</td></tr>
+            <tr><td>PDCF（Primary Dealer Credit Facility）</td><td>2008-03</td><td>一级交易商（投行）</td><td>把贴现窗口直接开给非银——前所未有</td></tr>
+            <tr><td>AMLF / CPFF / MMIFF</td><td>2008-09 至 -10</td><td>MMF、商票市场</td><td>稳定 MMF 不破 1、保住商票市场</td></tr>
+            <tr><td>TALF（Term Asset-Backed Securities Loan Facility）</td><td>2008-11 / 2009</td><td>ABS 市场</td><td>重启信用卡 / 汽车 / 学生贷款 ABS 市场</td></tr>
+          </tbody>
+        </table>
+
+        <h3>资产端操作（针对信贷溢价问题）</h3>
+        <table>
+          <thead>
+            <tr><th>工具</th><th>窗口期</th><th>规模</th><th>政策意图</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>LSAP1（俗称 QE1）</td><td>2008-11 至 2010-03</td><td>~1.75 万亿（含 1.25 万亿 MBS + 3000 亿国债 + 1750 亿机构债）</td><td>修复 MBS / 抵押贷款市场功能；压低长端利率</td></tr>
+            <tr><td>LSAP2（QE2）</td><td>2010-11 至 2011-06</td><td>~6000 亿美元国债</td><td>对抗通缩风险，压低长端利率</td></tr>
+            <tr><td>Operation Twist</td><td>2011-09 至 2012-12</td><td>~6670 亿，存量重组</td><td>不扩表，把短端国债换成长端，压低长端利率</td></tr>
+            <tr><td>LSAP3（QE3）</td><td>2012-09 至 2014-10</td><td>开放式，月购 400–850 亿，最终累计 ~1.6 万亿</td><td>"open-ended"——直到劳动力市场实质改善</td></tr>
+            <tr><td>Forward Guidance</td><td>2003 起萌芽，2008 后系统化</td><td>语言而非数量</td><td>承诺低利率维持时间，压低长端利率预期</td></tr>
+            <tr><td>QE-Lite / 滚动再投资</td><td>2014–2017、2019–2020</td><td>变动</td><td>把到期收益再投资，维持资产负债表规模</td></tr>
+            <tr><td>2020 COVID 工具包</td><td>2020-03 起</td><td>~4 万亿增量</td><td>同时做 LOLR + LSAP + 信用工具；扩到企业债（PMCCF/SMCCF）、市政债（MLF）</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Credit Easing vs Quantitative Easing</h3>
+        <p>Bernanke 在 2009 NABE 那场演讲里花了相当篇幅做一个澄清——而且他<strong>坚持</strong>这个区分 [13]：</p>
+        <ul class="deep">
+          <li><strong>Quantitative Easing（日本央行 2001–06 那种）</strong>：政策目标是<em>准备金数量本身</em>。央行盯着资产负债表负债端的规模。底层假设是"准备金多 → 货币乘数 → 信贷扩张"。</li>
+          <li><strong>Credit Easing（Bernanke 给 Fed 做的事贴的标签）</strong>：政策目标是<em>资产端的组合</em>——买什么资产、改变哪个市场的信贷条件。底层假设是"修复特定市场的流动性和定价"。准备金数量是副产品，不是目标。</li>
+        </ul>
+        <p>这个区分不是文字游戏。它告诉你 Bernanke 不相信"准备金 × 乘数 = 货币 = 信贷"这条教材链条——因为危机里这条链条<strong>断了</strong>，准备金扩了 5 倍但 M2 没爆炸、CPI 没飞升。如果你真信乘数模型，2009 年应该全力做空美元、做多通胀；事实上做空的人输得最惨。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己 · 教材里的乘数模型还能信吗</h4>
+          <p>Mishkin 教材第 14–15 章把"准备金 → 货币乘数 → 货币供给"讲得整齐 [1]。但 2008–2014 Fed 准备金从 ~400 亿扩到 ~2.7 万亿，扩了 60 倍。如果乘数模型成立，M2 应该爆炸，通胀应该飞升。<em>都没发生</em>。原因：(1) 银行不再受准备金约束（受资本约束）；(2) 超额准备金支付利息（IOER），银行宁愿存 Fed；(3) 借款需求才是约束。这告诉你教材的乘数叙事在 ZLB + 充裕准备金体制下<strong>失效</strong>。它不是"错"，是<strong>适用条件被改变了</strong>，而教材没把这件事写出来。</p>
+        </div>
+
+        <div class="pullbox note">
+          <h4>中国对照 · PBOC 的工具箱</h4>
+          <p>(1) <strong>2015 救市</strong>：央行通过证金公司提供"无限"流动性买股，本质是把 LOLR 从银行扩到股市；(2) <strong>2020 不可抗力工具</strong>：SLF / MLF / 普惠小微再贷款 + 直达工具——结构性、定向，更接近 Bernanke 的 credit easing 而非 QE；(3) <strong>2023 美国区域银行危机</strong>：Fed 推出 BTFP（Bank Term Funding Program）把"按面值估值"的国债当抵押——这是把利率风险变成 Fed 资产负债表的隐性补贴；(4) <strong>PBOC 资产负债表</strong>：2010–2024 中国央行扩表节奏远比 Fed 温和（占 GDP 比例下降），结构上更依赖再贷款 / 政策性工具。这告诉你"非常规"不等于"美式 QE"——同一个目标可以用不同制度实现，教材里只讲了一种。</p>
+        </div>
+      </section>
+
+      <!-- §5 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">QE 怎么"传导"——三个候选机制 + 实证打折</h2>
+        <p>假设 Fed 买了 1 万亿美元长期国债。这件事到底怎么影响实体经济？教科书会给你模型化的答案，但你必须知道<strong>三条互相竞争的候选机制</strong>，因为它们的政策含义完全不同。</p>
+
+        <h3>(1) Portfolio Rebalance Channel（组合再平衡渠道）</h3>
+        <p>Fed 买走了长期国债 → 私人部门手里现金多了、长债少了 → 为了维持原来的久期 / 风险组合，私人部门买长期公司债 / MBS / 股票 → 这些资产价格上涨 → 长端利率下降 → 信贷成本下降 → 投资 / 消费 ↑。这条渠道假设资产<strong>不是完全替代品</strong>（如果是，就回到 M-M / Wallace 中性，QE 无效）。</p>
+
+        <h3>(2) Signaling Channel（信号渠道）</h3>
+        <p>Fed 大规模买长债，等于承诺"未来很长时间不会加息"——因为加息会让 Fed 自己的资产负债表浮亏。市场据此调低对未来短期利率的预期 → 长端利率下降。这条渠道<strong>不需要资产替代假设</strong>，但需要市场相信 Fed 的承诺。Forward guidance 是它的直接表达。</p>
+
+        <h3>(3) Term Premium Channel（期限溢价渠道）</h3>
+        <p>Fed 吸收了长债的久期风险 → 私人部门承担的久期风险下降 → 期限溢价下降 → 长端利率下降。这条渠道和 (1) 在数学上有交集，但强调的是<em>风险量</em>而非<em>资产组合</em>。</p>
+
+        <h3>实证：QE1 vs QE2/3 的边际递减</h3>
+        <p>大量实证研究（Gagnon 2011、Krishnamurthy &amp; Vissing-Jorgensen 2011、Mishkin 2011 综述 [15] 等）给出一个一致结论：</p>
+        <ul class="deep">
+          <li><strong>QE1（2008-11 至 2010）效果最强</strong>：因为当时 MBS / 抵押贷款市场实际上是<em>失灵</em>的——Fed 入场修复了市场功能本身，不仅压低利率，更重要的是让交易能进行。这是 credit easing 思路的胜利。</li>
+          <li><strong>QE2（2010 末–2011）效果中等</strong>：市场已经恢复运转，主要靠组合再平衡 + 信号渠道。压低长端利率约 15–30 个基点（估计带宽很宽）。</li>
+          <li><strong>QE3（2012–2014）效果最弱</strong>：open-ended 设计使信号效应被前置消化，边际购买的实际效果难以测度。</li>
+        </ul>
+        <p>这个边际递减的实证发现，本身就是对教材式"工具一上就有效"想法的修正。它告诉你<strong>非常规工具的效力强烈依赖于初始条件</strong>——市场越坏，credit easing 越有效；市场越好，QE 越像"信号秀"。</p>
+
+        <h3>Mishkin 自己的 PostMortem（NBER WP 16755）</h3>
+        <p>Mishkin 2011 这篇 NBER WP 16755 是他离开 Fed 后写的"自我交代" [15]。几条关键教训：</p>
+        <ol class="deep">
+          <li>"价格稳定 + 产出稳定" 的两支柱目标不足以保证金融稳定——金融稳定必须显式进入政策目标。</li>
+          <li>泡沫期不行动、危机期再大力——这种"清扫式"策略代价过大；央行应该有更主动的金融稳定工具（即<em>宏观审慎</em>）。</li>
+          <li>ZLB 比之前想象的容易撞到，所以通胀目标可能需要从 2% 调高一点，给政策留 buffer。</li>
+          <li>沟通和 forward guidance 比想象的更重要——预期管理是 ZLB 下的核心工具。</li>
+          <li>跨境溢出 / 国际协调被低估——单一央行的视角不够。</li>
+        </ol>
+        <p>注意：Mishkin <em>写这本书</em>时的语气和他<em>事后写 NBER WP</em> 时的语气有明显的区别。教材里他必须给学生一个"体系运转良好"的模型；WP 里他承认这个模型的边界。<strong>把两个版本对照着读</strong>，是这门课最划算的元学习练习。</p>
+      </section>
+
+      <!-- §6 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">教材没教完的事——Mishkin 体系的 5 个边界</h2>
+        <p>到这里你已经掌握了 Mishkin 系统的核心。现在轮到识别<strong>这个系统没有教你的事</strong>。Goodreads 长期评价里最尖锐的一条就是："这本书无法想象除当前 Fed 中心体制外的其他安排" [20]。下面 5 项是教材的硬边界——你必须知道它们存在，否则你会把<em>建模选择</em>当成<em>客观事实</em>。</p>
+
+        <h3>(1) 内生货币观（Endogenous Money）</h3>
+        <p>教材叙事：央行投放准备金 → 银行通过乘数放大成存款 → 信贷扩张。隐含前提：<strong>贷款来自既有存款</strong>。</p>
+        <p>内生货币观（Bank of England 2014 那篇广为流传的 Working Paper 是这个观点的官方权威版本）反过来：<strong>贷款创造存款</strong>——银行发放贷款时同时在借款人账户里创造一笔等额存款，准备金是事后管理出来的。这意味着乘数模型是颠倒因果的：不是"准备金 → 贷款"，而是"贷款需求 → 银行放贷 → 准备金随后由央行配合提供"。</p>
+        <p>这个观点对教材构成根本挑战 [20]：如果它对，那 Mishkin 第 14–15 章关于货币创造的那套数学全部需要重写。教材里偶尔会提到 "deposits created by lending"，但从不展开。<strong>你不需要立刻选边</strong>——但你必须知道这个分歧存在，并知道你在用哪个模型。</p>
+
+        <h3>(2) Minsky 金融不稳定假说</h3>
+        <p>Hyman Minsky（1919–1996）的核心命题：<strong>稳定本身制造不稳定</strong>。经济稳定期 → 风险溢价下降 → 杠杆上升 → 从对冲型融资（hedge finance）演化为投机型（speculative）→ 庞氏型（Ponzi）→ "Minsky moment"——杠杆链断裂。</p>
+        <p>这套理论对 2008 的解释力比任何主流模型都强（Krugman、Roubini 都公开承认）。但 Mishkin 教材里 Minsky 几乎不出现——为什么？因为它<em>没法被写成 DSGE</em>，所以主流宏观把它边缘化了。你需要知道：教材里没有 Minsky 不是因为他错了，是因为他不适配主流建模偏好。这是<strong>方法论选择</strong>，不是<strong>真理筛选</strong>。</p>
+
+        <h3>(3) 宏观审慎政策的崛起</h3>
+        <p>2008 之后，"对单个银行做微观审慎监管"被发现不足以保证系统稳定——单个银行健康，系统仍可能崩。<strong>宏观审慎</strong>（macroprudential）应运而生：逆周期资本缓冲、贷款价值比上限、银行总损失吸收能力（TLAC）、压力测试、系统重要性附加资本要求……Mishkin 自己 2011 [15] 明确呼吁要把宏观审慎做成第二支柱。</p>
+        <p>教材新版会提，但讲得浅。你应该意识到，从 2010 年 Basel III 以来，<strong>金融监管的重心已经从微观审慎转向宏观审慎</strong>——这是制度层面的重大转变，教材的章节结构还没追上。</p>
+
+        <h3>(4) 财政依赖（Fiscal Dominance）</h3>
+        <p>Fed 资产负债表 2008 ~9000 亿，2014 ~4.5 万亿，2022 高点 ~9 万亿。每一次扩表，央行都买了大量国债 + MBS。一个不容易问出口的问题：<strong>央行扩表是否变成了对财政赤字的隐性融资</strong>？</p>
+        <p>极端版本叫 fiscal dominance：当政府债务高到货币政策不得不照顾财政可持续性时，央行的独立性事实上消失。Sims、Cochrane 等人提出的"财政价格水平理论"（FTPL）从理论层面追问这件事。教材完全不讨论。你不需要立刻接受 FTPL，但要意识到：央行的"独立性"是<em>制度安排</em>，不是<em>物理规律</em>，它在某些条件下会被破坏。</p>
+
+        <h3>(5) 数字货币与 CBDC</h3>
+        <p>稳定币、CBDC（中国数字人民币、欧央行 digital euro、Fed 一直在研究）改变什么？至少三件事：(a) 货币的<em>定义边界</em>会被重画——M1/M2 怎么算 USDT？(b) 货币<em>传导路径</em>会被改变——CBDC 让央行可以绕过商业银行直接向家庭 / 企业操作；(c) 银行<em>挤兑速度</em>会加快——数字账户的转账速度是 D-D 模型从未假设过的。</p>
+        <p>Mishkin 教材最新版才刚开始讨论，体系上还没消化。你在读到任何"货币定义"或"货币创造"段落时，都要在心里加一个脚注：<em>这套体系在 CBDC 普及后可能要重写</em>。</p>
+      </section>
+
+      <!-- §7 -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">2008 之后的世界 vs 教材的预测——账要算清</h2>
+        <p>2009 年很多评论员（不只是经济学新手——包括一些拿过 Nobel 的）根据"准备金 × 乘数"叙事预测 Fed 扩表必然导致恶性通胀、美元崩溃、利率正常化轻松完成。15 年过去，几乎每一条都<strong>没按教材剧本演出</strong>。把账列出来：</p>
+
+        <table>
+          <thead>
+            <tr><th>命题</th><th>教材 / 主流预测</th><th>2009–2024 实际</th><th>含义</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>QE → 恶性通胀</td>
+              <td>准备金扩 5–10 倍 → M2 爆炸 → CPI 飞升</td>
+              <td>2009–2020 CPI 多数时间低于 2%；2021–22 才大幅上行，且公认主因是供给冲击 + 财政刺激而非 QE 本身</td>
+              <td>乘数模型在 ZLB / IOER 体制下失效</td>
+            </tr>
+            <tr>
+              <td>QE 退出 / 缩表轻松</td>
+              <td>Fed 撤掉非常规工具，资产负债表回归常态</td>
+              <td>2013 "Taper Tantrum"；2017–19 缩表才到一半就被 2019-09 回购市场震动逼停；2022 启动新一轮缩表又被 2023 银行危机干扰</td>
+              <td>非常规工具一旦上去就<em>下不来</em>——市场结构已经被改造</td>
+            </tr>
+            <tr>
+              <td>利率正常化</td>
+              <td>2010–11 起 Fed 加息，长端利率回归历史均值</td>
+              <td>2008–2015 零利率；2015 起缓慢加息；2020 重回零；2022 暴力加息但仍低于 1970s 高点；R*（自然利率）的估算被反复下修</td>
+              <td>低利率不是政策选择，是均衡水平变了</td>
+            </tr>
+            <tr>
+              <td>美元崩溃</td>
+              <td>扩表 → 美元贬值 → 储备货币地位动摇</td>
+              <td>美元指数大体在区间内运行；2022 强势期甚至创多年新高</td>
+              <td>储备货币地位有<em>结构性粘性</em>，单靠扩表撼不动</td>
+            </tr>
+            <tr>
+              <td>影子银行被规范</td>
+              <td>Dodd-Frank / Volcker Rule 后影子银行萎缩</td>
+              <td>2010–2024 影子银行（私人信贷、对冲基金、MMF、稳定币）规模反而扩大，金融活动从银行迁出</td>
+              <td>监管和市场是猫鼠游戏；监管收紧某一处，活动就跑到别处</td>
+            </tr>
+            <tr>
+              <td>金融危机间隔变长</td>
+              <td>监管改革后，下一次危机会更远</td>
+              <td>2008 → 2020 COVID 流动性危机 → 2023 SVB / 区域银行危机；间隔甚至缩短</td>
+              <td>系统复杂度 + 监管套利让 Reinhart-Rogoff [14] 的 800 年规律继续生效</td>
+            </tr>
+            <tr>
+              <td>中国"政策空间大"</td>
+              <td>低杠杆 + 高储蓄 → 中国可以避开西方危机</td>
+              <td>2015 股灾 + 2016 资本流出 + 2018 去杠杆 + 2021 房地产连环爆 + 2024 通缩压力</td>
+              <td>"这次不一样"中文版同样失败</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>这张表的意义不是"教材都错了"——很多预测错的是当时主流共识，不只是教材。意义是：<strong>当现实和模型大规模偏离时，你必须重新审视模型的边界条件，而不是用"市场暂时非理性"来解释</strong>。如果你在 2010 年就听信"QE 必然引发恶性通胀"做了仓位，15 年后的回报会是灾难性的——这不是运气问题，是把模型当圣经的代价。</p>
+      </section>
+
+      <!-- §8 Three principles wrap -->
+      <section class="unit" id="s8">
+        <p class="unit-eyebrow">§8</p>
+        <h2 class="unit-h">三条贯穿这一章的原则——回到第 1 章那三条原则的"危机版本"</h2>
+
+        <h3>原则一（危机版）：风险定价在加速器作用下是非线性的</h3>
+        <p>第 1 章的"风险调整后回报"在繁荣期是平滑函数；危机里它是<strong>跳跃函数</strong>——外部融资溢价可以在几周内翻 5 倍。金融加速器 [10] 的存在让"边际定价"和"系统性定价"不是同一回事。你在做投资决策时，<em>必须</em>留出"加速器开机"那个尾部场景的资本缓冲。</p>
+
+        <h3>原则二（危机版）：信息处理不仅会崩溃，还会"重新分配"</h3>
+        <p>第 1 章的"信息处理能力"假设处理者稳定。危机里影子银行 → 监管银行 → 央行的信息处理职能被迫重组——央行替市场承担定价（QE）、替银行承担信用（信贷工具）、替政府承担转移支付（紧急贷款）。<strong>每一次危机都让央行接管更多原本属于市场的功能</strong>，这不是阴谋，是 D-D 模型在影子银行扩展版下的必然 [2][12]。</p>
+
+        <h3>原则三（危机版）：央行不是预期管理者，是<em>"预期市场"的做市商</em></h3>
+        <p>第 1 章你学的是 Taylor rule [8] 那种"用利率锚定预期"。危机里央行不再只是发信号——它直接进场做对手方（买 MBS、买股票 ETF、给企业贷款）。这意味着央行的资产负债表本身变成了金融体系的核心定价机制之一。你做宏观判断时，看<strong>资产负债表的资产端组合</strong>比看<strong>利率水平</strong>更重要。Bernanke 在 2009 NABE 演讲 [13] 反复强调的就是这件事。</p>
+
+        <div class="pullbox idea">
+          <h4>把 8 章合成一张图</h4>
+          <p>第 1 章告诉你金融体系做什么；第 2–3 章告诉你它怎么定价；第 4–5 章告诉你它为什么需要中介；第 6–7 章告诉你央行怎么影响它；第 8 章告诉你<em>它崩溃时会怎样</em>，以及<em>主流模型的边界在哪里</em>。下面这本书你已经读完了——但更重要的是，你已经知道这本书<strong>没告诉你的</strong>部分大概在哪。这才是真正"读完了"。</p>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · 用金融加速器拆 2008</h4>
+          <p>用金融加速器框架 [10] 把"2006 美国房价见顶 → 2008 全球金融危机"画成一张反馈图。至少标出 5 个节点（如：房价、家庭净值、银行资本、外部融资溢价、投资），以及它们之间的因果方向。然后回答：如果 Fed 2007 年初已经看清这套加速器的存在，<em>它能做什么</em>来打断反馈？为什么实际上没做？</p>
+          <textarea placeholder="加速器反馈图 + 5 个节点 + 政策反事实分析……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 为什么 Bernanke 坚持区分 credit easing 和 QE</h4>
+          <p>比较 credit easing（Bernanke 给 Fed 贴的标签）和 quantitative easing（日本央行 2001–06 那种）[12][13] 的传导差异：(a) 政策目标分别盯什么；(b) 资产负债表哪一端是政策变量；(c) 隐含的货币 / 信贷理论是什么；(d) 实证上哪一种在 2008–09 更可能有效，为什么。最后论证：Bernanke 为什么坚持区分这两个词——这背后是技术问题还是政治问题？</p>
+          <textarea placeholder="四个对比维度 + 技术 vs 政治分析……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 影子银行 + 加速器 in The Big Short</h4>
+          <p>找一段 2007–08 危机叙述（电影 <em>The Big Short</em>、纪录片 <em>Inside Job</em>、或 Bernanke 2009 LSE 演讲文本 [12] 也可），识别<strong>至少 3 处</strong>本章讨论的影子银行 / 金融加速器机制（例如：repo haircut 上调 = 挤兑、ABCP 展期失败、MBS 评级被下调 → 银行净值跳水 → 再融资困难）。每一处用一句话说明它对应本章哪个机制。</p>
+          <textarea placeholder="来源 + 3 处机制识别 + 对应概念……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 4 · 评估货币乘数模型在 QE 时代的教学价值</h4>
+          <p>论题："教材关于货币创造的乘数模型在 QE 时代是否仍有教学价值？" 列出<strong>至少 3 个保留它的理由</strong>（如：仍能描述货币紧缩传导；作为内生货币的对照模型；考试要考……）和<strong>至少 3 个废弃它的理由</strong>（如：与 2008–2024 实证不符；颠倒了贷款与存款的因果方向 [20]；让学生形成错误的政策直觉……）。最后给出你的判断：保留、修订还是替换？为什么？</p>
+          <textarea placeholder="3 保留 + 3 废弃 + 你的判断……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 5 · 为什么"这次不一样"永远回来</h4>
+          <p>Reinhart-Rogoff 用 800 年数据证明金融危机是循环现象 [14]——而每次危机后"这次不一样"这种直觉为什么又回来？请从 (a) 人类记忆衰减、(b) 制度变迁制造新的盲点、(c) 监管套利让风险换形式、(d) 政策成功本身降低了对风险的警觉性 这四个角度分别给出至少一个具体例子（不要写抽象论述）。最后回答：作为个人投资者，你能采取什么<em>结构性</em>而非<em>纪律性</em>的安排来抵御自己未来某天也会"这次不一样"？</p>
+          <textarea placeholder="四个角度各一个具体例子 + 你的结构性安排……"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 金融加速器（Bernanke-Gertler-Gilchrist 1999）的核心机制是什么？</summary>
+          <p>A. 央行通过货币乘数把准备金放大成存款。<br>B. 借款人净值下降 → 外部融资溢价上升 → 投资下降 → 进一步压低净值的正反馈。<br>C. 金融市场的有效假说在危机中失效。<br>D. 影子银行因没有存款保险而易挤兑。</p>
+          <div class="answer"><strong>正确答案：B。</strong>金融加速器特指<em>净值 → 外部融资溢价 → 投资</em>这条带正反馈的链 [10]。A 是货币乘数（在 QE 时代已失效）；C 是 Fama / Shiller 那条争论 [6][7]；D 是影子银行问题，<em>常和</em>加速器一起出现，但不是加速器本身。区分清楚机制是这一章的基本功。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. 关于信贷渠道 vs 利率渠道，下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. 利率渠道假设资本市场完美，借款人可以无差别地融资。<br>B. 信贷渠道由"银行可贷资金渠道"和"资产负债表渠道"两个子渠道组成 [9]。<br>C. 信贷渠道对中小企业的冲击通常比对大企业更剧烈，因为中小企业难以绕开银行融资。<br>D. 信贷渠道是利率渠道的<em>替代</em>——只要存在信贷渠道，利率渠道就不再有效。</p>
+          <div class="answer"><strong>正确答案：D。</strong>信贷渠道是利率渠道的<em>放大器</em>，不是替代 [9]。Bernanke-Gertler 1995 那篇 JEP 的主旨是把利率渠道的"黑盒"打开，加上信贷因子，让传导效应被放大——尤其对资产负债表脆弱的借款人。两条渠道<strong>同时</strong>起作用，相加而非相减。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. Bernanke 坚持把 Fed 2008–09 的政策叫 <em>credit easing</em> 而不是 <em>quantitative easing</em>，主要原因是：</summary>
+          <p>A. 因为"QE"听上去太激进，公众容易恐慌。<br>B. 因为 Fed 操作的政策变量是资产负债表的<em>资产端组合</em>（买哪些资产、修复哪个市场），而不是负债端的准备金<em>数量</em> [13]。<br>C. 因为日本央行 2001–06 的 QE 失败了，Fed 想撇清关系。<br>D. 因为 credit easing 完全不扩表，QE 才扩表。</p>
+          <div class="answer"><strong>正确答案：B。</strong>Bernanke 2009 NABE 演讲 [13] 明确说：QE（日本 2001–06）盯准备金<em>数量</em>，背后逻辑是货币乘数；credit easing 盯资产端<em>组合</em>，目标是修复特定市场（如 MBS / 商票）的流动性和定价。这个区分背后是 Bernanke 不相信乘数模型——准备金扩 5 倍但 M2 没爆炸，证明他对了。A / C 有政治考虑但不是主因；D 是误解——credit easing 也扩表，只是扩表是<em>副产品</em>。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 关于 QE 的传导机制，下列哪个说法最准确？</summary>
+          <p>A. 只有一条机制：portfolio rebalance channel。<br>B. 三条候选机制（组合再平衡、信号、期限溢价）并存；实证上 QE1 最有效，因为它同时承担了"修复市场功能"的 credit easing 角色，QE2/3 边际递减 [15]。<br>C. QE 是货币乘数的现代表达，准备金扩 N 倍则 M2 扩 N 倍。<br>D. QE 在 ZLB 下完全无效，纯粹是仪式动作。</p>
+          <div class="answer"><strong>正确答案：B。</strong>三条机制并存，实证文献（包括 Mishkin 2011 NBER WP 16755 [15]）一致显示 QE1 效果最强、QE2/3 边际递减——因为初始市场失灵程度决定了 credit easing 部分的有效性。A 漏机制；C 是 §4 拆过的乘数错误；D 是另一个极端——长端利率确实被压低了，只是效果有限。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q5. "教材关于货币创造的乘数模型在 QE 时代失效" 这一批评，最接近教材局限的哪一项？</summary>
+          <p>A. 内生货币观（贷款创造存款，而非存款创造贷款）[20]。<br>B. Minsky 金融不稳定假说（稳定本身制造不稳定）。<br>C. 影子银行体系（D-D 模型外的期限转换）。<br>D. 财政依赖（央行扩表事实上为财政融资）。</p>
+          <div class="answer"><strong>正确答案：A。</strong>乘数模型的核心隐含前提是"存款是贷款的<em>来源</em>"——这正是内生货币学派要颠覆的对象 [20]。Bank of England 2014 Working Paper 是这个观点最有权威的官方版本之一：贷款<em>创造</em>存款，准备金是央行事后配合。B / C / D 都是教材的硬边界，但"乘数失效"问题最直接对应内生货币这一支。区分清楚每个边界对应的批评流派，是阅读 Mishkin 时保持清醒的关键。</div>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版）。</li>
+          <li><span class="tag">理论</span>[2] Diamond, D.W. &amp; Dybvig, P.H. (1983). "Bank Runs, Deposit Insurance, and Liquidity." <em>Journal of Political Economy</em> 91(3): 401–419.</li>
+          <li><span class="tag">理论</span>[6] Fama, E.F. (1970). "Efficient Capital Markets: A Review of Theory and Empirical Work." <em>Journal of Finance</em> 25(2): 383–417.（quiz 区分加速器 vs EMH 争论）</li>
+          <li><span class="tag">理论</span>[7] Shiller, R.J. (2003). "From Efficient Markets Theory to Behavioral Finance." <em>JEP</em> 17(1): 83–104.（quiz 区分加速器 vs EMH 争论）</li>
+          <li><span class="tag">实证</span>[8] Taylor, J.B. (1993). "Discretion versus Policy Rules in Practice." <em>Carnegie-Rochester CSPP</em> 39: 195–214.（对照"正常时期框架"）</li>
+          <li><span class="tag">理论</span>[9] Bernanke, B.S. &amp; Gertler, M. (1995). "Inside the Black Box: The Credit Channel of Monetary Policy Transmission." <em>Journal of Economic Perspectives</em> 9(4): 27–48.</li>
+          <li><span class="tag">理论</span>[10] Bernanke, B.S., Gertler, M. &amp; Gilchrist, S. (1999). "The Financial Accelerator in a Quantitative Business Cycle Framework." <em>Handbook of Macroeconomics</em>, Vol. 1C, Ch. 21.</li>
+          <li><span class="tag">案例</span>[11] Bernanke, B.S. (2007). "The Financial Accelerator and the Credit Channel." Speech, Federal Reserve, June 15.</li>
+          <li><span class="tag">案例</span>[12] Bernanke, B.S. (2009). "The Crisis and the Policy Response." Stamp Lecture, LSE, January 13.</li>
+          <li><span class="tag">案例</span>[13] Bernanke, B.S. (2009). "Federal Reserve Policies to Ease Credit and Their Implications for the Fed's Balance Sheet." Speech, NABE, February 18.</li>
+          <li><span class="tag">案例</span>[14] Reinhart, C.M. &amp; Rogoff, K.S. (2009). <em>This Time Is Different: Eight Centuries of Financial Folly</em>. Princeton University Press.</li>
+          <li><span class="tag">实证</span>[15] Mishkin, F.S. (2011). "Monetary Policy Strategy: Lessons from the Crisis." NBER Working Paper 16755.</li>
+          <li><span class="tag">延伸</span>[19] Federal Reserve History. "The Great Recession and Its Aftermath."</li>
+          <li><span class="tag">书评</span>[20] Goodreads 评价合集. "The Economics of Money, Banking and Financial Markets."</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">这一章是 8 章深读的终点——但终点的意义不是"学完了"，是"知道边界在哪了"。下一步：把这本书放下，拿起 Kindleberger &amp; Aliber《Manias, Panics, and Crashes》或 Reinhart-Rogoff [14]，用<em>叙事派</em>的视角再过一遍同样的素材。两套语言对照着用，你才算真正掌握。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

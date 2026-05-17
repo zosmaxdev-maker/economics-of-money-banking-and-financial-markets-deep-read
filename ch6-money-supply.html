@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>货币供给与央行 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">06</p>
+      <p class="ch-title">货币供给与央行</p>
+      <p class="ch-sub">Monetary base, multiplier, central bank balance sheet</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>央行资产负债表解剖</span></a>
+        <a href="#s2"><span class="num">§2</span><span>基础货币 MB 与 OMO</span></a>
+        <a href="#s3"><span class="num">§3</span><span>简单乘数与完整乘数</span></a>
+        <a href="#s4"><span class="num">§4</span><span>2008 后乘数为什么失效</span></a>
+        <a href="#s5"><span class="num">§5</span><span>Friedman-Schwartz 与 Bernanke</span></a>
+        <a href="#s6"><span class="num">§6</span><span>外生 vs 内生货币之争</span></a>
+        <a href="#s7"><span class="num">§7</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 6 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">钱到底是谁造的——不是你想的那个答案。</h1>
+      <p class="lead-sub">教材的"乘数模型"漂亮但已过时。QE 之后我们生活在一个没有准备金硬约束的世界——你必须知道新世界和旧世界的差别在哪。</p>
+
+      <div class="quote">
+        如果说 1929–1933 年间货币存量的崩塌"只是被动跟随经济衰退"，那么 Fed 在那几年的不作为就是无害的。我们的证据正好相反：货币紧缩是这场萧条的主要原因，而不是结果。
+        <cite>— 改写自 Friedman &amp; Schwartz《A Monetary History of the United States》核心论点 [5]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么"央行印钱"这个说法既对又错</h2>
+        <p>大众媒体喜欢说 "Fed 印了几万亿"。如果你认真去看 Fed 的资产负债表，你会发现：Fed 从来没有"印"过一张你能花的钞票去发给民众。它做的事是把一种负债（reserves）记到银行账户上，同时把一种资产（国债、MBS、对银行的贷款）记到自己账上。这是<strong>会计创造</strong>，不是"印刷"。</p>
+        <p>这个会计动作如何最终变成你手里能花的 M1/M2？这是本章的核心。教材给你一个漂亮的"乘数模型"——基础货币 × 倍数 = 货币供应。但这个模型在 2008 之后预测全错。如果你按它推算，应该看到恶性通胀；现实是连 2% 的通胀目标都长期摸不到。模型坏在哪？这是你必须搞清楚的问题。</p>
+        <p>Mishkin 第 14–15 章把货币供给写得像水管：拧开阀门（OMO），水（reserves）流进银行体系，银行通过贷款"乘"出更多存款。直观、好教，但它把因果方向画反了——这是教材最大的隐藏陷阱 [1][20]。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>Fed 资产负债表 2007 → 2024 翻了将近 10 倍，为什么 CPI 不是十倍而是大概 1.4 倍？乘数模型预测错在哪？</li>
+            <li>简单乘数 1/r 和完整乘数 m = (1+c)/(c+r+e) 的差别仅仅是"加几个变量"吗？背后两种世界观分别是什么？</li>
+            <li>"央行通过准备金控制货币" 和 "银行先放贷再向央行索取准备金"——这两种说法看似细枝末节，为什么 Bank of England 2014 那份白皮书会把后者作为正式立场？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">央行资产负债表解剖——先把账本看懂，再谈"政策"</h2>
+        <p>你打开任何一份央行报告，最该看的不是利率决议，而是<strong>资产负债表</strong>。它告诉你这家机构正在持有什么（资产）、欠谁什么（负债），以及最近的方向变化。这比任何政策声明都诚实。</p>
+
+        <h3>资产端</h3>
+        <ul class="deep">
+          <li><strong>Securities held outright</strong>：Treasury（国债）+ Agency MBS（机构抵押贷款支持证券）。这是 Fed 最大的资产项，QE 主要在这里堆出来。</li>
+          <li><strong>Loans to banks</strong>：通过 Discount Window 或紧急工具（如 2020 的 PDCF、2023 的 BTFP）向银行放出的贷款。平时很小，危机时膨胀。</li>
+          <li><strong>Repurchase agreements (repo)</strong>：临时回购，用国债抵押向交易商提供短期流动性。日内调节用。</li>
+          <li><strong>黄金 / SDR / 外汇</strong>：传统资产，今天对 Fed 已经不重要；但对中国人民银行的资产负债表来说，"外汇占款"曾经是<em>主导项</em>——这是后面"中国对照"会提到的关键差异。</li>
+        </ul>
+
+        <h3>负债端</h3>
+        <ul class="deep">
+          <li><strong>Currency in circulation</strong>：你钱包里的美元钞票。注意：这是 Fed 的负债，不是资产。每张钞票都印着 "Federal Reserve Note"。</li>
+          <li><strong>Bank reserves</strong>：商业银行存放在 Fed 的账户余额。2008 前几乎全是 required reserves（法定）；2008 后绝大部分是 excess reserves（超额），现在被统一改称为 "interest-bearing reserves"。</li>
+          <li><strong>Treasury General Account (TGA)</strong>：美国财政部在 Fed 的支票账户。TGA 余额上升会"吸"流动性出银行体系，下降则相反——2023 年这是一个被市场密切跟踪的变量。</li>
+          <li><strong>Reverse repo (ON RRP)</strong>：货币基金和 GSE 把现金"借"给 Fed 换隔夜国债。2021–2023 这一项一度膨胀到 $2T+，是 QE 流动性的"溢出蓄水池"。</li>
+        </ul>
+
+        <p>下面这张表是本章最关键的对照——把它打印出来贴墙上：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>科目</th>
+              <th>2007 年末（约值，$T）</th>
+              <th>2024 年（约值，$T）</th>
+              <th>变化的政策含义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>资产端总规模</strong></td>
+              <td>0.89</td>
+              <td>7.1–7.3</td>
+              <td>≈ 8 倍扩张；QE1/2/3 + COVID QE 后逐步缩表 [19]</td>
+            </tr>
+            <tr>
+              <td>Treasury securities</td>
+              <td>0.74</td>
+              <td>4.3</td>
+              <td>从主要持有短债转向中长期国债，压低期限溢价</td>
+            </tr>
+            <tr>
+              <td>Agency MBS</td>
+              <td>0</td>
+              <td>2.3</td>
+              <td>2008 后才开始持有，直接干预抵押贷款利率</td>
+            </tr>
+            <tr>
+              <td>Loans to banks / 紧急工具</td>
+              <td>0.001</td>
+              <td>0.1（含 BTFP 余额）</td>
+              <td>2020/2023 危机峰值期曾远高于此</td>
+            </tr>
+            <tr>
+              <td><strong>负债端：Currency</strong></td>
+              <td>0.79</td>
+              <td>2.35</td>
+              <td>≈ 3 倍，符合名义 GDP 增长大致量级</td>
+            </tr>
+            <tr>
+              <td><strong>负债端：Bank reserves</strong></td>
+              <td>0.02</td>
+              <td>3.3</td>
+              <td>≈ 165 倍——这才是真正的"扩表"所在 [19]</td>
+            </tr>
+            <tr>
+              <td>Treasury General Account</td>
+              <td>0.005</td>
+              <td>0.7–0.8</td>
+              <td>Fed 危机后财政协同关系深化</td>
+            </tr>
+            <tr>
+              <td>Reverse repo (ON RRP)</td>
+              <td>0</td>
+              <td>0.5（峰值曾 &gt;2.0）</td>
+              <td>"过剩流动性的蓄水池"</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>看明白这张表你就知道：所谓 "Fed 印钱"，本质上是 <em>把一部分国债和 MBS 搬到自己资产端，对应在负债端记一笔银行准备金</em>。这笔准备金<strong>没有自动变成消费市场上的钱</strong>。它能不能扩散成你日常意义上的"钱"，取决于后面要讲的乘数过程是不是真的还在工作。</p>
+
+        <div class="pullbox idea">
+          <h4>核心洞察</h4>
+          <p>资产负债表的<em>形状变化</em>比<em>规模变化</em>更有信息量。2007 → 2024：currency 涨 3 倍（与经济同步），reserves 涨 165 倍（QE 创造的全新世界）。这说明 Fed 不是"对所有人都印了 10 倍的钱"，而是<em>只对银行体系</em>注入了巨量"内部货币"。这笔钱卡在银行账上，未必流向你。</p>
+        </div>
+      </section>
+
+      <!-- §2 -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">基础货币 MB 与 OMO——央行手里真正的操作变量</h2>
+        <p>把上面 Fed 负债端两项加起来，你得到本章的核心定义：</p>
+
+        <div class="figure">
+          <p style="margin:0;font-weight:700;text-align:center;font-size:18px;">MB = Currency in circulation + Bank reserves</p>
+          <p class="figure-cap" style="text-align:center;">Monetary Base，又叫 "high-powered money"。它是央行<em>直接</em>负债的总和，也是教材里所有乘数公式的起点。</p>
+        </div>
+
+        <p>注意"high-powered"这个词——意思是"每多 1 元 MB，理论上能撬动多 m 元 M1/M2"。"撬动"这个动词是教材模型的核心。问题在于：这个动词假设了一个非常具体的机制（银行必须先有 reserves 才能放贷），而这个机制是不是描述了真实世界的因果，是 §3–§6 整章要拷问的事。</p>
+
+        <h3>OMO 怎么改变 MB</h3>
+        <p>Open Market Operations（公开市场操作）是央行调节 MB 最日常的工具：</p>
+
+        <ul class="deep">
+          <li><strong>买入国债（OMP, Open Market Purchase）</strong>：Fed 用"凭空创造的"准备金从交易商手里买国债。Fed 资产端国债 ↑，负债端 reserves ↑。MB ↑。</li>
+          <li><strong>卖出国债（OMS, Open Market Sale）</strong>：反方向。MB ↓。今天叫"缩表"或 QT (Quantitative Tightening)。</li>
+        </ul>
+
+        <p>这个动作的关键不是规模，是<strong>它在哪一端发生</strong>。OMO 改变的是 reserves（再加上少量 currency），改变的是 MB。但 MB 不等于 M1/M2 ——MB 是 "central bank money"，M1/M2 是 "broad money"，包括了商业银行<em>创造</em>的存款。这个区分是教材最容易被读糊涂的地方。</p>
+
+        <p>所以一个干净的问题：OMO 直接动 MB——但它动 M1、M2 吗？答案是"间接动，通过乘数过程"。这个答案在 1990 年代成立得很好，在 2008 之后变得越来越可疑。下一节我们就拆这个乘数过程。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己：央行不是"金融体系的开关"</h4>
+          <p>你听惯了"Fed 加息 25 bp"、"人行降准 25 bp"这种新闻。下意识会以为央行像总闸——拧一下，钱就多一点或少一点。错。央行真正能<em>直接</em>动的只有两件事：MB（通过 OMO/QE/QT）和短期政策利率（通过 IOR / 走廊机制）。M1、M2、信贷、通胀——全是<em>结果</em>，不是央行能直接拧动的变量。把"工具"和"目标"分清楚，你才能看懂为什么 Fed 经常说自己"无能为力"。</p>
+        </div>
+      </section>
+
+      <!-- §3 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">多重存款创造与完整乘数——教科书里那个漂亮的故事</h2>
+        <p>Mishkin 教材的核心模型如下。假设法定准备金率 r = 10%。Fed 通过 OMO 给银行 A 注入 $100 reserves。银行 A 看到自己有了多余 reserves，发放 $100 贷款。借款人把钱花掉，钱回到银行 B（或者就是 A 自己）作为存款。银行 B 留 10% 即 $10 作 reserves，再放 $90 贷款。如此循环 [1]。</p>
+
+        <p>用几何级数算总存款增量：</p>
+
+        <div class="figure">
+          <p style="margin:0;font-weight:700;text-align:center;font-size:18px;">ΔD = 100 + 90 + 81 + 72.9 + … = 100 / r = $1,000</p>
+          <p class="figure-cap" style="text-align:center;">简单乘数 = 1/r。Fed 注入 $100 reserves，理论上能撬动 $1,000 存款。</p>
+        </div>
+
+        <h3>但简单乘数有两个隐藏假设</h3>
+        <ol class="deep">
+          <li><strong>没有 currency 漏出</strong>：假设所有人收到钱后都全额存回银行。现实是：你工资的一部分会以现金形式留着——这部分钱从银行体系漏出来，不参与下一轮乘数。这就是<strong>currency-to-deposit ratio c = C/D</strong>。</li>
+          <li><strong>银行不持有 excess reserves</strong>：假设银行有 reserves 就一定会放贷出去。现实是：银行可能因为风险厌恶、缺乏好借款人、或者就是利率太低不想动，把 reserves 闲置。这就是 <strong>excess-reserve ratio e = ER/D</strong>。</li>
+        </ol>
+
+        <p>把这两件事补进去，得到<strong>完整货币乘数</strong>：</p>
+
+        <div class="figure">
+          <p style="margin:0;font-weight:700;text-align:center;font-size:18px;">m = (1 + c) / (c + r + e)</p>
+          <p style="margin:6px 0 0;text-align:center;font-size:14px;">M = m × MB</p>
+          <p class="figure-cap" style="text-align:center;">c = currency-to-deposit ratio，r = 法定准备金率，e = 超额准备金率。</p>
+        </div>
+
+        <p>两个模型的对比，是这一章最值得反复看的一张表：</p>
+
+        <table>
+          <thead>
+            <tr><th>维度</th><th>简单乘数 1/r</th><th>完整乘数 (1+c)/(c+r+e)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>假设</td><td>无 currency 漏出，无 excess reserves</td><td>显式承认家庭持有现金、银行持有超额准备金</td></tr>
+            <tr><td>谁能影响乘数</td><td>只有央行（设定 r）</td><td>央行 (r) + 家庭 (c) + 银行 (e)</td></tr>
+            <tr><td>外生性</td><td>完全外生（央行决定 MB → 决定 M）</td><td>半外生（家庭和银行行为参与）</td></tr>
+            <tr><td>1990s 数值（美国）</td><td>≈ 10</td><td>≈ 8–9（与实际 M1/MB ratio 接近）</td></tr>
+            <tr><td>2020 后数值</td><td>仍然是 10（数学上）</td><td>M2/MB ≈ 2.8——和简单乘数差了 3 倍以上 [19]</td></tr>
+            <tr><td>用处</td><td>教学，建立直觉</td><td>分析现实，但 2008 后<em>仍然</em>偏离</td></tr>
+          </tbody>
+        </table>
+
+        <h3>一个具体的数值例子</h3>
+        <p>2006 年（QE 前）美国大致：currency 约 $0.75T，checkable deposits 约 $0.6T，required reserves 约 $0.045T，excess reserves 约 $0.002T。</p>
+        <ul class="deep">
+          <li>c = 0.75 / 0.6 ≈ 1.25</li>
+          <li>r ≈ 0.045 / 0.6 = 0.075</li>
+          <li>e ≈ 0.002 / 0.6 ≈ 0.003</li>
+          <li>m = (1 + 1.25) / (1.25 + 0.075 + 0.003) ≈ 2.25 / 1.328 ≈ <strong>1.69</strong></li>
+        </ul>
+        <p>把它套到 M1：MB ≈ $0.81T × m ≈ $1.37T——和当时 M1 实际值（约 $1.37T）几乎吻合。模型在那个世界里工作得很好。</p>
+
+        <p>现在做同样的事，但用 2024 年的数：currency $2.35T，M1 ≈ $18T，excess reserves（IOR balances）$3.0T+。e 这个数字爆炸了。乘数公式里分母被 e 拉大，m 必然变小——和我们后面要讲的"乘数失效"在数学上是一致的。但<em>为什么</em> e 会爆炸，这才是 §4 的真正命题。</p>
+      </section>
+
+      <!-- §4 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">简单乘数何时失效——2008 后那个不存在的恶性通胀</h2>
+        <p>2008 年秋，雷曼倒掉，Fed 启动 QE1。从那时起到 2014，Fed 资产负债表从约 $0.9T 涨到 $4.5T。MB 翻了大概 5 倍。如果你用简单乘数 1/r ≈ 10 推算，M2 应当翻 50 倍——通胀应当走到 hyperinflation。</p>
+        <p>但事实：M2 在 2008–2014 年间只涨了大约 40%，CPI 年均增速约 1.5%。<strong>预测完全失败</strong>。原因不是模型算错了，而是 e 这个变量原本被默认为接近零，结果在 2008 后变成了一个量级远超 c 和 r 的"巨怪"：</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 6-1 · 美国银行体系 Excess Reserves 的爆炸（量级示意）</p>
+          <div class="bar-row"><span>2007 末</span><div class="bar" style="width:1%"></div><span>≈ $2B</span></div>
+          <div class="bar-row"><span>2009 初</span><div class="bar alt" style="width:35%"></div><span>≈ $0.8T</span></div>
+          <div class="bar-row"><span>2014 末</span><div class="bar alt" style="width:90%"></div><span>≈ $2.5T</span></div>
+          <div class="bar-row"><span>2021 峰</span><div class="bar alt2" style="width:100%"></div><span>≈ $4.0T</span></div>
+          <div class="bar-row"><span>2024 中</span><div class="bar alt2" style="width:75%"></div><span>≈ $3.0T</span></div>
+          <p class="figure-cap">2008 之前美国银行体系常年只持有几亿美元的 excess reserves（基本视作 0）。2008 之后这个数字爆炸到万亿级别。简单乘数模型隐含 "e ≈ 0" 的假设彻底崩塌 [19]。</p>
+        </div>
+
+        <h3>为什么 banks 突然愿意持有这么多超额准备金</h3>
+        <ol class="deep">
+          <li><strong>IOR 制度</strong>：2008 年 10 月起，Fed 开始对银行存放在它账上的 reserves 付利息（Interest on Reserves）。这相当于央行给商业银行的"零风险存款利率"——银行没有任何 incentive 把这笔钱<em>放贷出去</em>承担信用风险，反正放在 Fed 也有钱拿。</li>
+          <li><strong>资本充足率监管收紧</strong>：Basel III + Dodd-Frank 让银行放贷成本升高，持现金（reserves）反而更经济。</li>
+          <li><strong>需求侧问题</strong>：危机后家庭和企业都在去杠杆，<em>对贷款的需求</em>不足。即使银行想放，也找不到足够多合格的借款人。</li>
+        </ol>
+
+        <p>三个原因合起来说一件事：<strong>reserves 不再是约束银行贷款规模的硬性瓶颈</strong>。在这个新世界里，简单乘数模型描述的"reserves → 贷款 → 存款"链条变成了"reserves 堆在 Fed 账上吃利息——和外面的 M2 几乎没关系"。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战：MB 翻 10 倍为什么没引发恶性通胀？</h4>
+          <p>这是 2010–2014 年很多人（包括 Peter Schiff、Ron Paul 这类硬通货派）反复预测的灾难，结果完全没发生。两层原因：</p>
+          <p>（1）<strong>会计层面</strong>：MB 翻 10 倍但 M2 只翻 2 倍——因为乘数 m 从约 8 跌到约 2.8。Fed 把钱"印"出来了，但这笔钱大部分卡在 reserves 这一负债项上，没有进入 M2。</p>
+          <p>（2）<strong>因果层面</strong>：更根本的是，"MB → M2 → 通胀"这条因果链本身在新世界里不工作。通胀更直接地由<em>信贷需求</em>和<em>预期</em>驱动，而不是 MB。Mishkin 2011 NBER WP 16755 已经委婉承认这一点 [15]。</p>
+          <p>下次再看到"央行印钱必然恶性通胀"这种叙事——问对方：那 Fed 自己 2008-2014 印的 $3T 你怎么解释？</p>
+        </div>
+
+        <p>这件事对你的实际意义不小：(1) 看新闻 "Fed 又印了 $1T" 时，先去看 reserves 端的变化和 ON RRP，不要直接换算成"我钱要贬值了"；(2) 区分"金融通胀"（资产价格上涨——QE 确实推高了股票、房地产）和"实体通胀"（CPI），两者不是一回事；(3) 别再用 1980 年代的货币主义直觉评论 2024 年的政策。</p>
+      </section>
+
+      <!-- §5 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">Friedman-Schwartz：货币紧缩制造了大萧条——以及它如何决定了 2008 的剧本</h2>
+        <p>1963 年 Milton Friedman 和 Anna Schwartz 出版了《A Monetary History of the United States, 1867–1960》——经济学史上最有影响力的实证著作之一 [5]。他们花了几十年时间逐月重建美国货币数据，最后给出一个颠覆性的论点：</p>
+
+        <div class="pullbox idea">
+          <h4>Friedman-Schwartz 的核心命题 [5]</h4>
+          <p>1929–1933 年的大萧条<em>不是</em>市场自发崩溃的不可避免悲剧。它的严重程度有相当一部分原因是 Fed 在面临银行连环倒闭时<strong>没有作为最后贷款人</strong>，听任货币存量从 1929 年的约 $47B 跌到 1933 年的约 $32B（缩水约 33%）。<em>如果 Fed 当时大举注入 reserves、阻止货币崩塌，萧条的深度可能减半。</em></p>
+        </div>
+
+        <h3>1929–1933 货币供应坍塌的机制</h3>
+        <p>用本章的乘数框架可以漂亮地拆解这场灾难：</p>
+        <ol class="deep">
+          <li><strong>银行倒闭潮</strong>：1930 年起多波银行挤兑。1930–1933 大约 9,000 家银行倒闭。</li>
+          <li><strong>c 暴涨</strong>：家庭因为不信任银行，把现金从存款里取出来藏在床垫下。currency-to-deposit ratio 从 0.17 升到 0.41。</li>
+          <li><strong>e 暴涨</strong>：剩下的银行因为害怕挤兑，囤积 excess reserves，不敢放贷。excess-reserve ratio 从近零升到 0.05+。</li>
+          <li><strong>m 暴跌</strong>：c 和 e 都涨，m 从 3.7 跌到 2.3。</li>
+          <li><strong>MB 没增长甚至略微下降</strong>：Fed 没有积极放水抵消 m 的下跌。</li>
+          <li><strong>M = m × MB 暴跌 33%</strong>。</li>
+        </ol>
+        <p>这是简单乘数模型解释力最强的一段历史——因为那个世界里 e 还基本是 0、银行的放贷意愿主要由 reserves 约束。Friedman 的暗示也很清楚：如果 Fed 大举 OMO 把 MB 翻一倍，就能抵消 m 下跌一半，M 就不至于崩。</p>
+
+        <h3>为什么这个论证决定了 2008 的剧本</h3>
+        <p>这里就是 §5 和 §1–§4 接上的地方：<strong>Ben Bernanke 在普林斯顿当教授时，研究的就是大萧条；他的论文反复引用 Friedman-Schwartz [5]</strong>。2002 年 Friedman 90 岁生日的庆典上，Bernanke 公开承认 Fed 在 1929–33 的失误，并说 "We did it. We're very sorry. But thanks to you, we won't do it again."</p>
+
+        <p>所以 2007–2008 危机来临时，Bernanke 做了一件历史性反常的事——<strong>主动且巨量地扩张 Fed 资产负债表</strong>。具体来看 [12][13]：</p>
+
+        <ul class="deep">
+          <li>从 2008 年 9 月雷曼倒台开始，Fed 通过 TAF、PDCF、CPFF、TALF 等紧急工具，向银行和非银金融机构大规模放出 reserves。</li>
+          <li>QE1（2008 末–2010）：Fed 直接买入 $1.25T 的机构 MBS、$175B 的机构债、$300B 的国债。</li>
+          <li>后续 QE2、QE3 把资产负债表从 0.9T 拉到 4.5T [19]。</li>
+        </ul>
+
+        <p>Bernanke 在 LSE Stamp Lecture 上把这套打法明确地命名为 "credit easing"——区别于纯粹的 quantitative easing：不是单纯堆 reserves，是<strong>定向修复信贷市场</strong>（housing、commercial paper、ABS）[12][13]。这是把 Friedman 的"防止货币崩塌"原则升级为"防止信贷渠道崩塌"。</p>
+
+        <div class="pullbox note">
+          <h4>中国对照</h4>
+          <p>人行的资产负债表过去和 Fed 是<strong>两个不同的物种</strong>。2003–2014 中国出口顺差暴增，外汇大量流入。人行被动地用人民币买外汇（外汇占款），结果是：资产端"外汇占款"一度占总资产 80%+，负债端 reserves 被动膨胀，央行不断<em>提高准备金率</em>来对冲（最高 21%）——本质上是"逆操作"以避免乘数失控。</p>
+          <p>2014 后外汇占款见顶下降，人行开始用 <strong>MLF（中期借贷便利）+ PSL（抵押补充贷款）+ 降准</strong>主动接力："工具型扩张"。这套打法和 Fed 的 QE 形似神不同：MLF 是<em>有期限的、定向的、需要抵押的</em>，更接近 Fed 的 discount window 升级版。</p>
+          <p>你看人行月度数据时，要看的不是"M2 增速"那一行（那是结果），而是<strong>外汇占款 vs MLF 余额 vs PSL 余额</strong>——这三者的此消彼长才是中国货币创造路径的真相。</p>
+        </div>
+      </section>
+
+      <!-- §6 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">外生货币 vs 内生货币——这场争论你必须知道</h2>
+        <p>Mishkin 教材整本书都假设了一个隐含立场：<strong>货币是外生的</strong>。意思是：央行通过控制 reserves（也就是 MB）来控制 M2，因果方向是 MB → 信贷 → M2。乘数模型就是这一立场的数学表达。但教材几乎不讨论另一种立场——尽管这种立场在 2008 后在央行内部和学术界获得越来越多支持 [20]。</p>
+
+        <p>另一种立场叫<strong>内生货币论</strong>（endogenous money theory），主张：<em>银行先发放贷款创造存款，然后才向央行索取/借入相应的 reserves</em>。因果方向反过来：信贷需求 → 银行放贷创造存款（M ↑）→ 银行向央行借/买 reserves（MB 被动适应）。</p>
+
+        <p>这不是边缘理论。Bank of England 在 2014 发表的 working paper "Money Creation in the Modern Economy" 是央行历史上首次明确站到内生货币一边的官方文献：</p>
+
+        <div class="quote">
+          关于货币创造的常见误解之一是认为银行只是中介、把存款人的钱借给借款人。在这种叙事里，存款由家庭的储蓄决定，银行随后把它们"借出去"。事实上，银行放贷的行为就创造了存款——这与许多教科书所描述的相反。
+          <cite>— 改写自 Bank of England QB 2014/Q1 "Money Creation in the Modern Economy"</cite>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>维度</th><th>外生货币（教材主流）</th><th>内生货币（异见 / 现代央行）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>因果方向</td><td>MB → 信贷 → M2</td><td>信贷需求 → M2 → MB</td></tr>
+            <tr><td>央行能控制的是</td><td>货币数量（MB 进而 M）</td><td>价格（短期利率）</td></tr>
+            <tr><td>乘数 m</td><td>结构性常量，可预测</td><td>事后比率，由银行行为决定</td></tr>
+            <tr><td>对应的政策工具</td><td>OMO 控数量</td><td>设定政策利率走廊</td></tr>
+            <tr><td>对 2008–2014 的预测</td><td>恶性通胀（错）</td><td>不会通胀，因为信贷需求弱（对）</td></tr>
+            <tr><td>对 reserves 的看法</td><td>放贷的硬约束</td><td>事后的会计调整</td></tr>
+          </tbody>
+        </table>
+
+        <h3>政策含义为什么差这么多</h3>
+        <p>如果你信外生货币：（a）QE 应当导致通胀；（b）央行可以靠"水龙头"控制经济；（c）2008 后的 QE 是不负责任的"印钱"，迟早出事。</p>
+        <p>如果你信内生货币：（a）QE 主要是<em>资产价格效应</em>和<em>预期效应</em>，对 CPI 影响有限；（b）央行真正的工具是<em>价格</em>（利率），不是<em>数量</em>；（c）你想让 M2 涨，<strong>必须有人愿意借钱</strong>——光给银行 reserves 没有用，所以"推绳子"。</p>
+
+        <p>过去 15 年的现实站在内生货币那一边的证据更多。但要注意，内生货币<strong>不</strong>意味着央行没有用——它意味着央行的工具是"<em>影响借贷意愿</em>"（通过利率、预期、信贷条件），而不是"<em>直接控制货币数量</em>"。</p>
+
+        <div class="pullbox idea">
+          <h4>核心洞察：教材的"必然"其实是建模选择 [20]</h4>
+          <p>当你看到 Mishkin 在第 14 章用乘数推 M = m × MB 时，记住这<em>不是一个客观事实</em>，是一个建模选择。它假设了 reserves 是硬约束、银行被动等待 reserves 才放贷。这个假设在 1950–2000 的美国大致成立（因为那时 e 几乎是 0），在 2008 后明显不成立。教材不告诉你这是个假设——这是它最大的局限之一 [20]。读这本书时<em>把这个假设显式化</em>，你就免疫了一大半的政策误读。</p>
+        </div>
+
+        <h3>中国的特殊情况</h3>
+        <p>中国 PSL/MLF 这套工具，从因果上看，是<strong>偏内生的</strong>：人行根据银行的合格抵押品（国债、政策性金融债、优质信贷资产）<em>事后</em>提供 reserves。但同时人行又保留<strong>存款准备金率</strong>这种数量型工具，能<em>主动</em>压制乘数。所以中国是个混合体——内生货币 + 数量管制叠加。这是中国货币政策最难解释清楚的地方，也是国内宏观研究的核心战场。</p>
+      </section>
+
+      <!-- §7 Three principles -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">三条贯穿全书的原则——本章如何对接</h2>
+
+        <h3>原则一：资金永远在追求"风险调整后回报"</h3>
+        <p>本章最直接的体现是 IOR：Fed 给 reserves 付利息——给了银行一个"零风险回报"。所有 excess reserves 行为都从这条原则衍生。如果哪天 IOR 利率被取消，excess reserves 会迅速下降——但今天 Fed 把它当永久工具，意味着新世界的乘数永远回不到 2008 之前。</p>
+
+        <h3>原则二：金融体系的稳定性来自信息处理能力，不是来自"钱够多"</h3>
+        <p>2008 时 Fed 给银行注入了天量 reserves，但放贷停滞——因为银行不知道谁是好借款人（信息处理崩溃）。Bernanke 在 [13] 里写得清楚：单纯堆 reserves 没用，必须<em>定向</em>修复特定信贷市场（MBS, CP, ABS）。这是原则二在政策层面的应用。</p>
+
+        <h3>原则三：央行不是"金融体系的开关"，是"预期管理者"</h3>
+        <p>本章最重要的一条：在外生货币论里央行是"开关"；在内生货币论里央行是"预期管理者 + 价格设定者"。过去 30 年货币政策从"控数量"转到"控利率"再转到"控预期"（forward guidance），整个学科是在沿原则三的方向推进 [15][16]。</p>
+
+        <div class="pullbox idea">
+          <h4>本章对接表</h4>
+          <table style="margin:8px 0;">
+            <thead><tr><th>子主题</th><th>主要用到哪条原则</th></tr></thead>
+            <tbody>
+              <tr><td>资产负债表 2007 vs 2024</td><td>原则一（IOR 改写银行的风险-回报算计）</td></tr>
+              <tr><td>OMO 调节 MB</td><td>原则三（OMO 信号 &gt; OMO 数量）</td></tr>
+              <tr><td>简单 vs 完整乘数</td><td>原则二（c 和 e 都是信息/信心变量）</td></tr>
+              <tr><td>2008 后乘数失效</td><td>原则二 + 三（信息处理 + 预期共同决定 m）</td></tr>
+              <tr><td>Friedman-Schwartz</td><td>原则二（货币崩塌 = 信用体系信息瘫痪）</td></tr>
+              <tr><td>外生 vs 内生</td><td>原则三（"控价"立场 &gt; "控量"立场）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · 用完整乘数解释 2007–2024 的 M2/MB 比率塌缩</h4>
+          <p>找美联储 H.6 报表（M1/M2）和 H.4.1 报表（Fed 资产负债表）。计算 2007 末和 2024 中两个时点的 M2/MB 比率。然后用完整乘数公式 m = (1+c)/(c+r+e)，分别估算两个时点的 c、r、e。回答：</p>
+          <p>（a）哪个变量变化最大？是 c、r 还是 e？</p>
+          <p>（b）如果 IOR 制度被取消，e 会回到接近零吗？M2/MB 比率会回到接近 2007 水平吗？</p>
+          <p>（c）这告诉你乘数模型作为"预测工具"的根本局限是什么？</p>
+          <textarea placeholder="2007: M2/MB = ?, c ≈ ?, e ≈ ? ...    2024: M2/MB = ?, c ≈ ?, e ≈ ? ...    主要变化在 e ——为什么？..."></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 外生 vs 内生：用近 10 年中国数据论证哪一边更接近现实</h4>
+          <p>找 2014–2024 年中国月度数据：MLF 余额、PSL 余额、外汇占款余额、存款准备金率、M2 同比增速。回答下列问题：</p>
+          <p>（a）2015–2016 中国"宽货币、紧信用"——为什么 M2 增速持续放缓？外生货币论怎么解释？内生货币论怎么解释？哪个更顺？</p>
+          <p>（b）2020 抗疫期间人行降准并大量投放 MLF。M2 增速短期上行后回落。这件事支持外生还是内生立场？</p>
+          <p>（c）写下你的结论：在中国语境下，"央行能直接控制 M2 数量"这个论断成立到什么程度？什么情况下成立、什么情况下失效？</p>
+          <textarea placeholder="(a) 我的观察是 ...   (b) 内生论的解释是 ...   (c) 我的结论是 ..."></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 用 Friedman-Schwartz 的逻辑评估 Bernanke 2008–2010 的应对</h4>
+          <p>读两份原始文件：(1) Bernanke 2009 LSE Stamp Lecture "The Crisis and the Policy Response" [12]; (2) Bernanke 2009 NABE 演讲 "Federal Reserve Policies to Ease Credit" [13]。回答：</p>
+          <p>（a）Bernanke 在演讲中具体引用了哪些 Friedman-Schwartz [5] 的论点？</p>
+          <p>（b）Bernanke 把自己的政策与"传统 QE"区分开来叫 "credit easing"。这种区分是真实的政策差异还是修辞包装？根据 [13] 写出你的判断和证据。</p>
+          <p>（c）如果 Fed 在 1929–1933 做了 Bernanke 在 2008–2010 做的事，大萧条会有多深？这是一个不能做实验的反事实——你能不能从 [5] 中找到 Friedman 自己给出的反事实推断？</p>
+          <textarea placeholder="(a) Bernanke 引用的 [5] 论点：...   (b) credit easing 是真实差异/修辞：...   (c) 反事实推断：..."></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 关于 Monetary Base（MB）的定义，下列哪个说法<strong>正确</strong>？</summary>
+          <p>A. MB = currency in circulation + bank reserves（央行直接负债）。<br>B. MB = M1 - 旅行支票。<br>C. MB = 央行总资产。<br>D. MB = currency + 所有商业银行存款。</p>
+          <div class="answer"><strong>正确答案：A。</strong>MB 是央行的<em>直接负债</em>之和——你钱包里的钞票（currency in circulation）加上商业银行存放在央行的准备金（reserves）。它<em>不包括</em>商业银行创造的存款（那些算在 M1/M2 而不是 MB）。MB 是"high-powered money"——理论上每多一元 MB，能撬动多一倍的 M1/M2，但 2008 后这条"撬动"关系已经严重弱化 [19]。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. Fed 通过 OMO 购买 $100B 国债。下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. Fed 资产端国债增加 $100B。<br>B. Fed 负债端 reserves 增加 $100B（如果交易商把钱存银行）。<br>C. MB 立即增加 $100B。<br>D. M2 立即增加 $1,000B（因为简单乘数 ≈ 10）。</p>
+          <div class="answer"><strong>正确答案：D。</strong>OMO 直接动 MB（A/B/C 都对），但 M2 不会"立即"按简单乘数倍增。要把 reserves 变成 M2，需要银行<em>愿意放贷</em>和<em>有人愿意借</em>——这两件事 2008 后都不再自动发生。简单乘数预测在 2008–2014 的失败正是 D 选项被现实打脸的最佳证据 [15][19]。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. 简单乘数 1/r 在 2008 后预测失效的<strong>最主要</strong>原因是？</summary>
+          <p>A. Fed 改变了法定准备金率 r。<br>B. excess-reserve ratio e 从近零暴涨到量级超过 r 和 c，使完整乘数 (1+c)/(c+r+e) 中的 e 主导。<br>C. currency-to-deposit ratio c 大幅下降。<br>D. 老百姓不再用钞票。</p>
+          <div class="answer"><strong>正确答案：B。</strong>2008 后 Fed 开始对 reserves 付息（IOR），银行有了把 reserves 闲置在 Fed 账上的强动机。简单乘数模型隐含 "e ≈ 0"——这个假设彻底崩塌。完整乘数 (1+c)/(c+r+e) 数学上仍然成立，但 e 变成了主导变量，m 从 8+ 跌到 2.x。更深的问题是：当 e 这么大时，<em>reserves 本身不再是放贷的硬约束</em>，"MB → M2"这条因果链已经被切断 [19]。这就是教材模型不再描述现实的核心原因 [20]。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 关于"外生货币 vs 内生货币"之争，下列说法哪个<strong>最准确</strong>？</summary>
+          <p>A. 这只是术语之争，两种立场预测一致。<br>B. 外生货币论认为 MB → M2，央行通过控制 reserves 控制货币；内生货币论认为信贷需求 → M2 → MB，央行 reserves 是事后调整。两者对"央行能否直接控制 M2 数量"给出相反答案，政策含义不同。<br>C. 内生货币论是少数边缘观点，主流央行都不接受。<br>D. 两种立场的差别在中国不存在，因为人行用数量工具。</p>
+          <div class="answer"><strong>正确答案：B。</strong>这是本章最重要的概念分歧。Mishkin 教材采用外生立场（默认 MB → M）[1][20]；但 Bank of England 2014 working paper、post-Keynesian 学派、MMT 都明确站到内生货币那一边——而过去 15 年央行政策实践（从 control money quantity 转到 set interest rate）也<em>事实上</em>承认了内生货币论的描述更接近现实。C 选项错误：Bank of England 是大型央行中第一个明确表态的，远非"边缘"。D 错误：中国 MLF/PSL 这套工具<em>偏内生</em>（事后给 reserves），存款准备金率才是<em>残留的数量工具</em>。把这场争论显式化，是读完 Mishkin 第 14–15 章后必须做的"祛魅"动作。</p>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考第 14–15 章 "The Money Supply Process / Tools of Monetary Policy"）。</li>
+          <li><span class="tag">实证</span>[5] Friedman, M. &amp; Schwartz, A.J. (1963). <em>A Monetary History of the United States, 1867–1960</em>. Princeton/NBER. 尤其参看第 7 章 "The Great Contraction"。</li>
+          <li><span class="tag">案例</span>[12] Bernanke, B.S. (2009). "The Crisis and the Policy Response." Stamp Lecture, London School of Economics, January 13.</li>
+          <li><span class="tag">案例</span>[13] Bernanke, B.S. (2009). "Federal Reserve Policies to Ease Credit and Their Implications for the Fed's Balance Sheet." Speech to NABE, Washington DC, February 18.</li>
+          <li><span class="tag">实证</span>[15] Mishkin, F.S. (2011). "Monetary Policy Strategy: Lessons from the Crisis." NBER Working Paper 16755.</li>
+          <li><span class="tag">延伸</span>[16] Federal Reserve Board. "Policy Rules and How Policymakers Use Them."</li>
+          <li><span class="tag">延伸</span>[19] Federal Reserve History. "The Great Recession and Its Aftermath." 包含 Fed 资产负债表 2007–2014 详细数据与政策叙事。</li>
+          <li><span class="tag">书评</span>[20] Goodreads 评价合集 — 关于 Mishkin 教材采用"外生货币 / money theories of credit"框架而不讨论内生货币创造的核心批评。</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 7 章把"工具"具体化——Taylor 规则 vs 相机决策、forward guidance、QE 与 QT 的具体机制；以及 Mishkin 2011 [15] 在危机后总结的政策原则修正。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>银行业 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">05</p>
+      <p class="ch-title">银行业</p>
+      <p class="ch-sub">Balance sheet, liquidity transformation, fragility</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>银行资产负债表解剖</span></a>
+        <a href="#s2"><span class="num">§2</span><span>流动性管理</span></a>
+        <a href="#s3"><span class="num">§3</span><span>资产管理 vs 负债管理</span></a>
+        <a href="#s4"><span class="num">§4</span><span>资本充足率与 Basel</span></a>
+        <a href="#s5"><span class="num">§5</span><span>Diamond-Dybvig 拆解</span></a>
+        <a href="#s6"><span class="num">§6</span><span>脆弱性与监管对策</span></a>
+        <a href="#s7"><span class="num">§7</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 5 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">银行的脆弱性是设计特性，不是 bug。</h1>
+      <p class="lead-sub">"用短钱做长投" 是它的商业模式核心，而不是事故的原因。理解了这一点，你才会真正理解为什么挤兑、为什么存款保险、为什么 Basel 协议。</p>
+
+      <div class="quote">
+        银行通过把不流动的长期资产转化为流动的短期负债来创造价值——这正是它的社会贡献，也正是它内在不稳定的根源。同一台机器，既是发动机，也是炸药。
+        <cite>— 改写自 Diamond &amp; Dybvig (1983) 核心论点 [2][17]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么不能把"银行业"当成一个金融机构介绍章节</h2>
+        <p>市面上太多教材把第 5 章写成"银行的资产负债表科目讲解"——准备金是什么、贷款是什么、定期存款是什么。背完你以为自己懂银行了，结果一遇到 2008、2023 SVB、包商银行，全部失语。</p>
+        <p>真正要在这一章建立的是一个机制图：银行不是"存钱借钱"的搬运工，它是<strong>流动性创造器</strong>。它把储户的短期、可随时取用的钱，转化成借款人能用多年的长期投资。这一动作本身就同时创造了价值（社会得到了流动性 + 长期资本两件好货）和风险（资产期限远长于负债，任何挤兑都可能让它崩塌）。</p>
+        <p>Mishkin 这一章看起来是会计 + 操作介绍，但你要把它读成"为什么银行天然脆弱、为什么这套脆弱性还被监管<em>允许存在</em>"。这是后面货币政策、危机、监管所有章节的前提 [1]。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>给一份简化银行资产负债表，你能立刻指出 capital ratio、leverage、ROA、ROE 各是多少吗？capital ratio 翻倍，ROE 怎么变？</li>
+            <li>Diamond-Dybvig 模型为什么会出现"两个均衡"？为什么仅靠"理性人"不能选出好的那个？</li>
+            <li>2023 年 SVB 一天之内被取走 420 亿美元——这件事在 1933 年的 D-D 框架里是不是"同一种挤兑"？监管该不该升级？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">银行资产负债表的解剖——T-account 是你下半本书的工作面板</h2>
+        <p>先记住一件事：银行的资产负债表是<strong>镜像的</strong>。储户存进来的钱，对银行来说是<em>负债</em>（它欠你的）；银行借出去的钱、买的证券，对银行来说是<em>资产</em>。这条镜像关系搞不清楚，后面所有 T-account 推演都会做错。</p>
+
+        <h3>资产端（Assets）</h3>
+        <ul class="deep">
+          <li><strong>Reserves（准备金）</strong>：存放在央行的钱 + 库存现金。分 required（法定）和 excess（超额）。准备金不赚利息（或赚很低 IOER），但它是<strong>对挤兑的第一道防线</strong>。</li>
+          <li><strong>Securities（证券）</strong>：国债、机构债、有时还有 MBS。流动性较高，受市场风险与利率风险影响——这是 SVB 被埋的地方。</li>
+          <li><strong>Loans（贷款）</strong>：工商业贷款、房贷、消费贷、信用卡。收益最高、流动性最差、信用风险最大。占典型商业银行资产的 50%–65%。</li>
+          <li><strong>其他资产</strong>：固定资产、应收利息、衍生品头寸等。</li>
+        </ul>
+
+        <h3>负债端（Liabilities）+ 资本（Capital）</h3>
+        <ul class="deep">
+          <li><strong>Demand deposits（活期/支票存款）</strong>：储户可随时取用。期限极短，是<em>最不稳定</em>的资金来源。</li>
+          <li><strong>Time deposits（定期存款 / CD）</strong>：约定期限，更稳定但成本更高。</li>
+          <li><strong>Borrowings（拆借/回购/同业）</strong>：从央行贴现窗口、同业市场、回购市场借的短期钱——2008 年这条最先冻住。</li>
+          <li><strong>Bank capital（资本）</strong>：股东出资 + 留存收益。这<em>不是</em>"准备金"，而是"损失吸收缓冲"——亏损先吃掉资本，资本不够才轮到储户。</li>
+        </ul>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">表 5-1 · 第一国民银行 T-account（简化数字，单位：百万美元）</p>
+          <table>
+            <thead>
+              <tr><th>资产（Assets）</th><th>金额</th><th>负债与资本（Liab. + Cap.）</th><th>金额</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>准备金（含央行）</td><td>80</td><td>活期存款</td><td>400</td></tr>
+              <tr><td>证券（国债 + 机构债）</td><td>250</td><td>定期存款 / CD</td><td>350</td></tr>
+              <tr><td>贷款（工商业 + 房贷 + 消费）</td><td>620</td><td>同业拆借 + 回购</td><td>120</td></tr>
+              <tr><td>其他资产</td><td>50</td><td>资本（股东权益 + 留存）</td><td>130</td></tr>
+              <tr><td><strong>资产合计</strong></td><td><strong>1000</strong></td><td><strong>负债 + 资本合计</strong></td><td><strong>1000</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="figure-cap">观察：贷款占资产 62%、活期存款占负债 40%、capital ratio = 130/1000 = 13%、leverage = 1000/130 ≈ 7.7×。这家银行的资产平均期限 5–10 年，负债平均期限不到 1 年——这就是"流动性转换"。</p>
+        </div>
+
+        <div class="pullbox idea">
+          <h4>核心洞察 · 银行其实是一台"期限转换机"</h4>
+          <p>把这张表用图形画出来：左边长条（长期资产），右边短条（短期负债）。两边期限严重不匹配——但这就是银行存在的<em>意义</em>。社会需要长期资本（工厂、房子、研发），储户需要短期流动性（明天买菜的钱）。银行用合同结构把两边粘起来。Diamond-Dybvig 1983 证明：在某些条件下，这种安排比每个人自己持有长期资产<strong>更优</strong> [2][17]。这条逻辑你不接受，后面所有讨论都会跑偏。</p>
+        </div>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 5-1 · 期限错配的可视化（典型商业银行）</p>
+          <div class="bar-row"><span>负债平均期限</span><div class="bar" style="width:12%"></div><span>~0.8 年</span></div>
+          <div class="bar-row"><span>资产平均期限</span><div class="bar alt" style="width:75%"></div><span>~6 年</span></div>
+          <div class="bar-row"><span>资本占比</span><div class="bar alt2" style="width:13%"></div><span>~13%</span></div>
+          <p class="figure-cap">短钱 + 长投 + 薄资本——三个特征叠加就是银行业的"原生设计"。看清楚以后，"为什么 1933 大萧条挤兑、为什么 2023 SVB 倒闭"这类问题就不再神秘。它们是结构问题，不是"操作失误"。</p>
+        </div>
+
+        <p>注意：上面这张资产负债表是<em>静态的快照</em>。银行真正复杂的地方在动态——每天有储户存进取出、贷款发放回收、证券买卖。下一节我们用 T-account 模拟"取款冲击"，看银行怎么应对。</p>
+      </section>
+
+      <!-- §2 -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">流动性管理——挤兑那天，银行的工具箱里有什么</h2>
+        <p>假设上一节的第一国民银行突然遇到储户集中取走 50 个单位（活期存款从 400 减到 350）。准备金原本 80，先用 50 应付取款——但这同时让超额准备金大幅缩水。如果法定准备金率是 10%（按活期 350 计算法定准备金 = 35），那银行准备金现在只剩 30，<strong>低于法定要求</strong>。</p>
+        <p>银行有四个工具来回到合规状态，每个工具的成本完全不同：</p>
+
+        <ol class="deep">
+          <li><strong>卖证券</strong>：最干净。但市场不好时（如 SVB 在 2022 加息周期里）卖久期长的国债会实现巨大账面亏损——HTM 投资组合一旦被迫处置就转成 AFS，损失立刻进利润表。</li>
+          <li><strong>同业拆借（fed funds / 同业市场）</strong>：从别的银行借隔夜钱。平时便宜，但<em>正是在你最需要的时候</em>，同业市场会怀疑你出问题，利率飙升甚至直接关门。2008 年 9 月雷曼倒闭后，整个同业市场几乎冻结。</li>
+          <li><strong>减少贷款</strong>：到期不续贷、催收。最慢，且会触发实体经济衰退——"信贷紧缩"（credit crunch）就是这么来的。</li>
+          <li><strong>向央行贴现窗口借款（discount window）</strong>：最后一根稻草，但有<em>污名效应</em>（stigma）——一旦市场知道你去了贴现窗口，可能立刻引发更大恐慌。2008 年 Fed 创设 TAF 工具，部分原因就是绕开这个污名。</li>
+        </ol>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">表 5-2 · 取款冲击下的 T-account 推演（变动 +/-）</p>
+          <table>
+            <thead>
+              <tr><th>资产</th><th>变动</th><th>负债与资本</th><th>变动</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>初始：准备金 80</td><td>-50（付储户）</td><td>初始：活期存款 400</td><td>-50</td></tr>
+              <tr><td>方案 A：再卖证券 35</td><td>证券 −35，准备金 +35</td><td>(资本可能小亏)</td><td>资本 −x</td></tr>
+              <tr><td>方案 B：同业拆入 35</td><td>准备金 +35</td><td>同业借款 +35</td><td>—</td></tr>
+              <tr><td>方案 C：贴现窗口</td><td>准备金 +35</td><td>对央行负债 +35</td><td>—</td></tr>
+              <tr><td>方案 D：催贷款</td><td>贷款 −35，准备金 +35</td><td>—（实体经济受损）</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-cap">同一个"补 35 单位准备金"的目标，四个工具——成本结构完全不同。这就是为什么"超额准备金"在平时看起来"浪费"，关键时刻却是命。</p>
+        </div>
+
+        <p>这就是为什么银行平时会刻意持有<strong>excess reserves &gt; required</strong>。"多余"的准备金不是懒得放贷，而是给自己买一份保险——避免在恐慌时被迫用方案 A/B 的高成本工具。2008 之后，Fed 开始对超额准备金付息（IOER/IORB），同时银行也主动持有比历史上高得多的超额准备金。整套激励机制变了。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己 · 流动性和偿付能力不是一回事</h4>
+          <p>很多人把这两个混在一起。Solvency（偿付能力）= 资产 &gt; 负债。Liquidity（流动性）= 现在能不能拿出现金。一家银行可能<em>明明是 solvent 的</em>（资产价值仍大于负债），但因为短时间内拿不出足够现金而<em>因流动性问题倒闭</em>。这是 Diamond-Dybvig 模型最深刻的洞察之一——挤兑不需要银行真的有问题，<strong>恐慌本身就能创造挤兑</strong>。SVB 在 2023 年倒闭那天，账面上仍然 solvent。</p>
+        </div>
+      </section>
+
+      <!-- §3 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">资产管理 vs 负债管理——1960 年代后的"商业模式"换挡</h2>
+        <p>1950 年代之前，银行业基本是一种"被动业务"：储户来了你就接，资金来了你再决定怎么投。重心全在<strong>资产端</strong>——挑贷款、控制风险、分散组合、留足流动性。</p>
+
+        <h3>资产管理（asset management）的四件事</h3>
+        <ol class="deep">
+          <li><strong>找信用好的借款人</strong>——通过信贷调查、抵押要求、长期客户关系降低违约率。</li>
+          <li><strong>买高质量证券</strong>——国债流动性最好、信用风险最低，但收益也最低；信用债收益高但风险大。组合权衡。</li>
+          <li><strong>分散贷款组合</strong>——行业、地区、客户分散，避免一损俱损（教科书例子：1980 年代得州银行因石油业地区集中而成片倒闭）。</li>
+          <li><strong>持有充足流动性</strong>——准备金 + 短期国债的"流动性梯队"。</li>
+        </ol>
+
+        <h3>负债管理（liability management）的革命</h3>
+        <p>1960 年代起，美国货币市场快速发展、企业现金管理需求暴增。银行发现：资金不再"只能等存款"，可以<em>主动</em>到市场上去买。这就是负债管理革命：</p>
+
+        <ul class="deep">
+          <li>大额可转让定期存单（<strong>negotiable CD</strong>，1961 年花旗首发）——把定期存款做成可流通的工具，机构投资者愿意买，银行批发资金来源被打开。</li>
+          <li>联邦基金市场（<strong>fed funds</strong>）——银行间隔夜拆借，做日终头寸调整的标准工具。</li>
+          <li>回购协议（<strong>repo</strong>）——以证券为抵押的短期融资，2000 年代 SLR 影子银行的核心血管。</li>
+          <li>欧洲美元（<strong>eurodollar</strong>）——离岸美元市场，进一步扩展全球批发资金池。</li>
+        </ul>
+
+        <p>负债管理让银行可以<em>主动</em>扩张资产端（"先看到好贷款机会，再去市场上募集对应资金"）。但这套商业模式也埋了 2008 危机的核心隐患：批发资金（CD、repo、commercial paper）<strong>挤兑速度比传统活期存款还快</strong>。Bear Stearns 2008 年 3 月倒闭，本质就是 repo 市场对它"挤兑"——交易对手在两三天内全部拒绝续做回购。</p>
+
+        <div class="pullbox idea">
+          <h4>规模 vs 风险的权衡</h4>
+          <p>负债管理让银行规模可以远超本地存款基础。好处：金融体系总规模扩大、信贷供给增加。坏处：资金来源更"集中"也更"易变"——一旦机构客户跑路（24 小时之内可以撤光），银行体系暴露在批发挤兑下。这种结构在 SVB 上演得淋漓尽致——它的活期存款大头来自硅谷创投生态，圈层小、信息流通快、决策同步。规模放大了它的"短钱"风险。</p>
+        </div>
+      </section>
+
+      <!-- §4 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">资本充足率与 Basel——为什么 capital ratio 高一倍 ROE 跌一半，但银行仍要被监管"逼着加资本"</h2>
+        <p>Bank capital（银行资本）= 股东出资 + 留存收益。它最关键的作用是<strong>损失吸收（loss-absorbing buffer）</strong>：贷款违约或证券亏损先吃掉资本，资本不够才轮到储户和债权人。</p>
+
+        <h3>为什么银行<em>自己</em>不愿意持有更多资本</h3>
+        <p>用最简单的算式说清楚。假设两家银行，资产都是 1000、ROA 都是 1%。：</p>
+
+        <table>
+          <thead>
+            <tr><th></th><th>低杠杆行</th><th>高杠杆行</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>资产</td><td>1000</td><td>1000</td></tr>
+            <tr><td>资本（capital）</td><td>200</td><td>50</td></tr>
+            <tr><td>capital ratio</td><td>20%</td><td>5%</td></tr>
+            <tr><td>leverage（资产/资本）</td><td>5×</td><td>20×</td></tr>
+            <tr><td>ROA（资产回报）</td><td>1%</td><td>1%</td></tr>
+            <tr><td><strong>ROE = ROA × leverage</strong></td><td><strong>5%</strong></td><td><strong>20%</strong></td></tr>
+          </tbody>
+        </table>
+
+        <p>看清楚了吗？股东的回报率（ROE）是 ROA 乘以杠杆。同样 1% 的 ROA，资本越薄、杠杆越高，ROE 看起来越漂亮。所以银行的股东、CEO（薪酬挂钩 ROE）天然<em>喜欢</em>低资本、高杠杆。问题是：</p>
+
+        <ul class="deep">
+          <li>同样 1% ROA → 也意味着同样的资产端损失放大到资本的<strong>同样倍数</strong>。资产跌 5%，高杠杆行（5/50）资本全部抹去；低杠杆行（50/200）只损失四分之一。</li>
+          <li>所以"漂亮的 ROE"在牛市出现，在熊市直接破产。这就是为什么<strong>资本监管必须是外部强加的</strong>——银行自己有内生动力把资本拉低。</li>
+        </ul>
+
+        <h3>Basel 框架简介</h3>
+        <ul class="deep">
+          <li><strong>Basel I（1988）</strong>：第一次国际统一的资本充足率框架。要求总资本 ≥ 8% 风险加权资产（RWA）。简化分类，OECD 国债权重 0%、企业贷款 100% 等。</li>
+          <li><strong>Basel II（2004）</strong>：引入三大支柱（最低资本、监管检查、市场约束）和内部评级法。但 2008 危机暴露其严重低估了交易账户、证券化产品、表外风险。</li>
+          <li><strong>Basel III（2010 后逐步实施）</strong>：核心是<em>提高资本量 + 提高资本质量 + 增加缓冲</em>：
+            <ul class="deep">
+              <li>Tier 1（核心资本）= 普通股 + 留存收益，要求 ≥ 6% RWA；其中 CET1（普通股 + 留存）≥ 4.5%。</li>
+              <li>Tier 2（补充资本）= 部分次级债。总资本 ≥ 8%。</li>
+              <li><strong>资本留存缓冲（capital conservation buffer）</strong> 2.5% — 低于这条线限制分红。</li>
+              <li><strong>逆周期缓冲（countercyclical buffer）</strong> 0–2.5% — 监管在信贷过热时加码、衰退时释放，主动平滑信贷周期。</li>
+              <li>流动性指标（LCR、NSFR）和杠杆率（leverage ratio）单独约束。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p>逆周期缓冲是 2008 后最有思想的一个工具：传统资本要求是<em>静态</em>的，结果在繁荣期看起来"绰绰有余"，到衰退时才发现不够。逆周期 buffer 让监管在<em>繁荣期就强迫银行多攒资本</em>——这是承认了"金融周期"的存在，承认了"资本要求该是动态的"。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己 · 高资本要求是不是"压抑信贷"</h4>
+          <p>银行业游说集团永远在喊"capital ratio 太高会压抑信贷、伤害经济"。事实上 Admati &amp; Hellwig 等学者的系统反驳是：（1）银行高杠杆的<em>社会成本</em>（危机概率 × 危机后果）远大于"提高资本要求的私人成本"；（2）资本不是"放在保险柜里的钱"——它是<em>资金来源结构</em>，银行可以同时持有 30% 资本和满满当当的贷款。游说话术混淆了这一点。读 Mishkin 看到他对 Basel 评价"温和"时，记得把这条挑战放在旁边。</p>
+        </div>
+      </section>
+
+      <!-- §5 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">Diamond-Dybvig 模型的简明拆解——为什么银行<em>必然</em>有两个均衡</h2>
+        <p>1983 年 Douglas Diamond 和 Philip Dybvig 写了金融学最重要的论文之一。它用一个简洁到几乎像玩具的三期模型，证明了：（1）银行存款合同<em>优于</em>每个人自己持有长期资产；（2）这种安排<strong>同时</strong>存在两个均衡：一个好的（没人挤兑）、一个坏的（所有人挤兑）；（3）存款保险可以选择好均衡 [2][17]。</p>
+
+        <h3>模型三个时期</h3>
+        <ul class="deep">
+          <li><strong>T=0</strong>：每个储户有 1 单位资源。可以选择存入银行，或自己持有"长期投资"。</li>
+          <li><strong>T=1</strong>：每个储户得知自己是 type-1（"早提取者"，必须 T=1 用钱）还是 type-2（"晚提取者"，可等到 T=2 用钱）。比例已知（如 25% 早、75% 晚）。</li>
+          <li><strong>T=2</strong>：长期投资到期，回报较高。</li>
+        </ul>
+
+        <p>关键假设：长期投资如果中途清算（T=1 强行变现），价值大幅缩水（如 1 → 1）；如果持有到 T=2，价值上升（如 1 → 2）。每个储户在 T=0 时<em>不知道</em>自己未来是哪种类型。</p>
+
+        <h3>三种安排的对比</h3>
+
+        <table>
+          <thead>
+            <tr><th>方案</th><th>早提取者拿到</th><th>晚提取者拿到</th><th>福利</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>自给自足</strong>（每个人各自持有长期投资）</td><td>1（被迫清算）</td><td>2（持有到期）</td><td>风险全压在早提取者身上</td></tr>
+            <tr><td><strong>银行合同（无挤兑均衡）</strong></td><td>1.28（合同支付）</td><td>1.81（按比例分剩余）</td><td>Pareto 改进 — 双方都更好</td></tr>
+            <tr><td><strong>银行合同（挤兑均衡）</strong></td><td>1.28（先到先得）</td><td>0 或 &lt; 1（后到没得拿）</td><td>所有人都跑去 T=1 提取，长期投资全部贱卖，无人受益</td></tr>
+            <tr><td><strong>+ 存款保险</strong></td><td>1.28（合同支付，政府保证）</td><td>1.81（持有到 T=2）</td><td>消除挤兑动机，回到好均衡</td></tr>
+          </tbody>
+        </table>
+
+        <p class="figure-cap" style="font-style:italic;">注：上表数值取自 Richmond Fed 解读版本 [17]，用于说明结构而非精确数字。</p>
+
+        <p>关键直觉：</p>
+
+        <ol class="deep">
+          <li><strong>银行存款合同提供了"流动性保险"</strong>。每个储户在 T=0 不知道自己未来是早还是晚，存款合同让早提取者也能拿到 1.28（比自给自足的 1 高），同时晚提取者拿到 1.81（比自给自足的 2 略低，但承担了风险）。两人合算预期效用<em>都更高</em>。这就是流动性创造的福利来源——它<em>不</em>需要任何信息不对称就成立。</li>
+          <li><strong>但同样的合同结构产生第二个均衡</strong>：如果晚提取者<em>预期</em>其他晚提取者会去 T=1 提钱，那他自己最理性的选择也是去 T=1（先到先得，否则啥都拿不到）。这是一个<strong>自我实现的恐慌</strong>——你的恐慌是理性的，因为别人也恐慌；别人的恐慌是理性的，因为你恐慌。</li>
+          <li><strong>解决方案：存款保险</strong>。一旦政府保证"无论你 T=1 还是 T=2 都能拿到合同金额"，晚提取者就没有抢跑的理由——挤兑均衡消失，只剩好均衡。而且因为挤兑被消除，<em>政府实际几乎不需要赔钱</em>（FDIC 历史保险基金净支出极低）。这是一个用承诺替代实物干预的精彩案例。</li>
+        </ol>
+
+        <div class="pullbox idea">
+          <h4>这个模型最反直觉的地方</h4>
+          <p>挤兑<strong>不需要银行真的有问题</strong>——D-D 模型里资产端是确定的、稳定的。挤兑是"协调失败"（coordination failure），不是"基本面失败"。这意味着<em>纯粹的市场纪律</em>（"让坏银行倒，留好银行"）<em>不能</em>解决挤兑问题——因为挤兑的对象可能是好银行。这条结论是 1933 年大萧条后建立 FDIC、是 2023 年 Fed/FDIC 紧急救助 SVB 储户的<strong>理论底层依据</strong> [2][17]。如果你认同"市场自我修复"，先想想 D-D 模型怎么反驳你。</p>
+        </div>
+      </section>
+
+      <!-- §6 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">银行业的脆弱性 + 监管对策——从 1933 到 2023，工具箱怎么演化</h2>
+        <p>把 D-D 模型放进现实，你会看到一整套监管工具的逻辑链条：</p>
+
+        <h3>第一层 · 存款保险（deposit insurance）</h3>
+        <p>FDIC（美国，1933）、CDIC（加拿大）、中国存款保险条例（2015）。直接消除挤兑动机。但它有<strong>道德风险（moral hazard）</strong>：储户不再监督银行 → 银行有动力承担过高风险 → 监管必须替储户来监督。这就是为什么有了存款保险<em>就必须有</em>资本要求、信贷审查、限制业务范围。</p>
+
+        <h3>第二层 · 资本充足率（Basel I/II/III）</h3>
+        <p>抵消存款保险的道德风险——既然政府兜底储户，那银行的股东必须先垫钱吸收损失。资本越厚，股东自己越肉疼，越不敢乱来。Basel 框架就是这条逻辑的国际化。</p>
+
+        <h3>第三层 · 即时纠正措施（Prompt Corrective Action, PCA）</h3>
+        <p>1991 年 FDICIA 立法后美国引入。资本充足率分五档（well capitalized → critically undercapitalized），监管根据档位<em>自动</em>升级干预：低于阈值就限制分红、限制扩张、要求增资，最差的直接接管。目的是不让监管者"等到出大事再动"。中国类似工具是"早期纠正机制"+"风险评级 + 监管评级"。</p>
+
+        <h3>第四层 · 压力测试（stress test）</h3>
+        <p>2008 后 Fed 引入 CCAR/DFAST。每年用极端宏观情景（GDP 暴跌、失业飙升、房价崩盘）测试每家大行的资本能不能扛住。<em>前瞻性</em>地揭示资本不足，比"看历史亏损"早一步。</p>
+
+        <h3>第五层 · LOLR（最后贷款人）+ 流动性工具</h3>
+        <p>Bagehot 1873 的古训：危机时央行应"无限借出，针对有抵押的优质资产，按惩罚性利率"。2008 后 Fed 创设了 TAF、TSLF、PDCF 等一批新工具。2023 年 SVB 倒闭后又紧急推出 BTFP（Bank Term Funding Program），允许银行用国债面值（不是市价）做抵押借款，避免被迫贱卖。</p>
+
+        <h3>SVB 案例 · 数字时代的挤兑速度</h3>
+        <p>2023 年 3 月 9 日—10 日，硅谷银行（SVB）储户 36 小时内尝试取走 1420 亿美元（占总存款 ~85%）。1933 年的挤兑是排队几小时，2023 年的挤兑是 Slack 群消息加手机银行 App 转账——数字时代挤兑速度<strong>快了一两个数量级</strong>。这意味着：</p>
+
+        <ul class="deep">
+          <li>传统"周末关门重组"已经来不及——周一开盘前必须解决。</li>
+          <li>信息传播速度远超监管反应速度——SVB CEO 周三晚发声明承认亏损 → 周四早 VC 圈集体警告投资组合公司撤资 → 周四晚到周五凌晨完成挤兑。</li>
+          <li>FDIC + Fed 最终用"系统性风险例外"（systemic risk exception）保证<em>全部</em>储户（包括超过 25 万美元保险上限的部分）——事实上把存款保险临时扩展到无上限。这又制造了新的道德风险讨论。</li>
+        </ul>
+
+        <div class="pullbox warn">
+          <h4>挑战 · "存款保险 + 资本要求 = 解决了银行业脆弱"</h4>
+          <p>这是教材里最容易让你产生的错觉。事实是：（1）2008 危机大头不在受保银行的传统挤兑，而是在<em>影子银行</em>（repo、MMF、ABCP）——存款保险根本不覆盖；（2）2023 SVB 倒闭说明，即使在受保体系内，<em>大客户存款</em>（超过保险上限）仍然是挤兑燃料；（3）监管和金融创新永远在赛跑，每堵上一个洞，资金就会绕到下一个洞。所谓"解决了"，更准确的说法是"把脆弱性挪到了更难看见的地方"。下次再看到有人说"存款保险解决了挤兑"，请反问他：那 2008 雷曼倒在哪里？2023 SVB 是哪种均衡？</p>
+        </div>
+
+        <div class="pullbox note">
+          <h4>中国对照 · 包商、村镇、理财赎回</h4>
+          <p>中国的银行业脆弱性场景和美国不同，但底层机制相同：</p>
+          <ol class="deep" style="margin:6px 0 0;">
+            <li><strong>包商银行（2019）</strong>——被接管，存款保险首次正式启用。大额同业债权打折偿付（5000 万以上的同业存单 70%–90% 兑付），这是中国版"市场纪律"在同业市场的实验。结果：中小银行同业融资成本立刻分化，"同业刚兑信仰"被打破。</li>
+            <li><strong>村镇银行风险（2022 河南、安徽）</strong>——多家村镇银行储户取款被冻结，揭示"存款保险 + 监管套利"的灰色地带：有些储户的钱根本没真正进入受保账户，而是被引流到表外渠道。监管事后兜底但流程混乱。</li>
+            <li><strong>2022 年理财赎回潮</strong>——债市下跌触发理财产品净值回撤，散户集中赎回，赎回需要卖债，卖债压低债价，又触发更多赎回。这是<em>非存款</em>资金池上的挤兑——D-D 机制的同构现象，发生在没有存款保险的领域。</li>
+          </ol>
+          <p style="margin-top:6px;">三个案例的共同点：<em>结构性脆弱不会因为冠以"理财""信托""同业"的名字而消失</em>。监管不覆盖的地方，挤兑会自己找过去。</p>
+        </div>
+      </section>
+
+      <!-- §7 -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">三条贯穿银行业的原则——这章你必须带走的内核</h2>
+
+        <h3>原则一：银行的商业模式 = 期限错配 + 流动性创造，脆弱是它的设计费</h3>
+        <p>不要把"短钱长投"当成银行不规矩。这是它存在的<em>原因</em>。社会需要长期资本和短期流动性同时存在，银行用合同结构把两边粘起来——这是真实的福利创造。代价是：它结构上必然脆弱。所有监管（资本、保险、压力测试、LOLR）都是在"承认脆弱、控制脆弱"，而不是"消灭脆弱"。把"消灭挤兑"作为目标会让你走错路。</p>
+
+        <h3>原则二：流动性 ≠ 偿付能力，恐慌 ≠ 基本面</h3>
+        <p>D-D 模型最核心的洞察：挤兑可以独立于基本面发生。所以单看"资产是否大于负债"判断银行死活会漏掉一半的故事。SVB 在它倒下的那一刻账面仍然 solvent。监管和你自己分析银行时，必须同时盯两条线：solvency（资产负债表）和 liquidity（资金流动性）。任何一条断了都会死人，但断的方式完全不同——救援工具也完全不同（LOLR 救流动性，bail-in/接管管偿付）。</p>
+
+        <h3>原则三：监管和金融创新永远在赛跑，"工具组合"必须是动态的</h3>
+        <p>每加一道监管（存款保险），就会引发一个反应（道德风险 → 资本要求）；每加一道资本要求，又会被绕开（影子银行、表外业务）；每个绕开都会带来下一次危机的种子。这就是为什么 Basel I→II→III、为什么 2008 之后又有 Dodd-Frank、为什么 SVB 之后又要修补中型银行监管漏洞。监管不是"一劳永逸"，是<strong>持续工程</strong>。读教材时不要把现有制度当作"金融的终态"。</p>
+
+        <div class="pullbox idea">
+          <h4>对照表 · 这三条原则在后面几章怎么用</h4>
+          <table style="margin:8px 0;">
+            <thead><tr><th>章节</th><th>主要用到哪条原则</th></tr></thead>
+            <tbody>
+              <tr><td>ch6 货币供给</td><td>原则一（银行 = 货币创造的关键节点）</td></tr>
+              <tr><td>ch7 货币政策</td><td>原则二（央行如何区分流动性危机 vs 偿付危机）</td></tr>
+              <tr><td>ch8 金融危机</td><td>原则三（监管套利 → 影子银行 → 系统性危机）</td></tr>
+              <tr><td>ch9 银行监管</td><td>三条全部展开</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · 算一家银行的关键比率，并测试杠杆效应</h4>
+          <p>给定一家简化银行：资产 = 现金/准备金 60、证券 280、贷款 600、其他 60；负债 = 活期 350、定期 380、同业 110、资本 160。请：(a) 计算 capital ratio、leverage（资产/资本）、并假设 ROA = 1.2%，算 ROE；(b) 如果监管要求 capital ratio 翻倍到 32%（资本变 320，其他不变；缺口 160 用增发股本而非缩表填补），重新算 ROE；(c) 写一段话向银行 CEO 解释为什么"资本要求翻倍 → ROE 减半"<em>不是</em>"在伤害银行"，而是"在重新分配风险"。</p>
+          <textarea placeholder="(a) capital ratio = 160/1000 = 16%；leverage = 6.25×；ROE = 1.2% × 6.25 = 7.5%……\n(b) 新 ROE = ……\n(c) 写给 CEO ……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 用 D-D 模型解释 2023 年 SVB 倒闭</h4>
+          <p>把 SVB 这个真实案例硬塞进 Diamond-Dybvig 三期框架。请回答：(a) SVB 的"长期资产"是什么？为什么 2022 加息把它们的"中途清算价值"打掉那么多？(b) 谁是"早提取者"、谁是"晚提取者"？为什么晚提取者在 3 月 9 日一夜之间变成了"早提取者"？(c) 监管最终用"系统性风险例外"对全部储户兜底——这相当于 D-D 模型里的哪一步操作？为什么它选择了"好均衡"但同时制造了新的道德风险？</p>
+          <textarea placeholder="(a) SVB 长期资产 = 久期长的国债/MBS……加息后市价下跌……\n(b) 早 vs 晚 ……\n(c) 系统性风险例外 = D-D 模型里的存款保险全覆盖版本，但因为不是事先制度，反而……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 论证"取消存款保险、靠市场纪律"为什么历史上失败过</h4>
+          <p>有一种自由主义观点认为：存款保险制造道德风险，应该取消，让储户自己监督银行（用脚投票）。请用 (a) 1929–1933 美国（FDIC 之前）银行连环倒的史实 [5]、(b) Reinhart &amp; Rogoff 800 年危机数据中危机前后存款保险制度的对比 [14]、(c) D-D 模型"挤兑是协调失败而非基本面失败"的理论结论 [2][17]，三个角度论证为什么"市场纪律单飞"在历史上一次都没成功过。然后再问自己：那是不是说存款保险<em>必然好</em>？它的代价（道德风险、监管负担、纳税人或有支出）该怎么衡量？</p>
+          <textarea placeholder="(a) 1930–1933 ……\n(b) R&amp;R 800 年数据 ……\n(c) D-D 协调失败 ……\n反思：代价 = ……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 4 · 设计一个监管组合并论证每条为什么必需</h4>
+          <p>假设你是一个新国家的央行行长，从零设计银行监管。请选出至少 4 条核心工具：capital requirement、deposit insurance、stress test、prompt corrective action、LOLR/discount window、liquidity ratio（LCR/NSFR）、resolution authority。每选一条，写下：(a) 它针对哪一类失败模式（道德风险？挤兑？信息不对称？流动性 vs 偿付？）；(b) 如果<em>不</em>要这条，哪一条其他工具会失效；(c) 它和其他工具之间的"耦合"是什么。目标是论证为什么这套组合不能减一条。</p>
+          <textarea placeholder="capital requirement → 针对道德风险，少了它存款保险变成无底洞……\nstress test → 针对前瞻性识别……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 5 · 数字银行时代的挤兑速度，监管该怎么调整</h4>
+          <p>1933 年挤兑是排队几小时；2023 年 SVB 挤兑是 36 小时取光 85%；未来全数字、24×7 即时清算的银行可能 10 分钟之内被取空。请论证：(a) 哪些传统监管工具（周末关门重组、贴现窗口、存款保险流程）在数字时代速度上来不及？(b) 该新增什么工具或机制？候选包括：实时流动性监控、动态存款上限、CB 数字账户直接对个人储户的临时支付通道、超快速 resolution 协议。(c) 你愿意接受"为了应对数字挤兑速度，央行实时监视每家银行账户"这种代价吗？为什么？</p>
+          <textarea placeholder="(a) 来不及的传统工具 ……\n(b) 新工具 / 机制 ……\n(c) 代价权衡 ……"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 关于一家典型商业银行的资产负债表，下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. 贷款通常是资产端最大的一项。<br>B. 活期存款是负债端中期限最短、最易波动的一项。<br>C. 银行资本（capital）在<em>资产端</em>，作为损失吸收缓冲。<br>D. 准备金通常不付息或仅付较低利息（除 IOER/IORB 之外）。</p>
+          <div class="answer"><strong>正确答案：C。</strong>资本（capital）在<em>负债 + 权益端</em>（股东出资 + 留存收益），不是资产。它的"损失吸收"作用体现在：资产端发生亏损时，先冲减资本，资本归零才轮到债权人/储户。把资本错位到资产端，是新手最常犯的会计错误，也会让你后面所有 Basel 讨论都跑偏。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. Diamond-Dybvig (1983) 模型的核心结论，下列哪个最准确？</summary>
+          <p>A. 银行只要持有足够准备金就不会被挤兑。<br>B. 银行存款合同同时存在好均衡（无挤兑）和坏均衡（挤兑），且挤兑可以独立于基本面发生；存款保险通过承诺改变预期来选择好均衡。<br>C. 挤兑只在银行真正陷入偿付危机时才发生。<br>D. 取消银行、让每个人自己持有长期资产，是社会最优。</p>
+          <div class="answer"><strong>正确答案：B。</strong>D-D 模型最反直觉、也最重要的结论就是：挤兑是<em>协调失败</em>（coordination failure），不需要任何基本面问题。同样的存款合同可以支持两个均衡，存款保险通过改变晚提取者的预期（"反正政府兜底，我不用抢跑"）选出好均衡。A 是表层的、错误的理解（即使准备金充足，如果存款体量远大也无济于事）；C 直接错了（这正是模型反驳的对象）；D 是 D-D 证明的<em>反面</em>——银行合同优于自给自足 [2][17]。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. 关于存款保险（deposit insurance），下列说法最完整准确的是？</summary>
+          <p>A. 存款保险完全消除了银行体系的脆弱性。<br>B. 存款保险消除了储户挤兑动机，但同时引发道德风险，所以必须搭配资本要求、监管检查等工具。<br>C. 存款保险只对小储户有效，大储户从来不会引发挤兑。<br>D. 存款保险的赔付资金主要来自纳税人。</p>
+          <div class="answer"><strong>正确答案：B。</strong>这是这一章必须建立的"双面性"认识。A 是过度乐观（2008 的影子银行挤兑、2023 的 SVB 大客户挤兑都证伪了"消除"说）。C 错——SVB 倒闭恰恰是大额未保险客户跑得最快。D 错——FDIC 保险基金主要由会员银行的<em>保费</em>缴纳，纳税人是最后一道，正常运转下几乎不用钱。B 的"消除动机 + 引发道德风险 + 配套工具"是教材正解，也是 Basel 框架与 PCA 存在的理由。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 一家银行 ROA = 1%，capital ratio = 5%。如果资产规模、ROA 不变，capital ratio 上升到 10%（通过增发股本而非缩表），ROE 大约会怎么变？</summary>
+          <p>A. ROE 翻倍。<br>B. ROE 不变。<br>C. ROE 减半。<br>D. ROE 取决于法定准备金率。</p>
+          <div class="answer"><strong>正确答案：C。</strong>ROE = ROA × leverage = ROA ÷ capital ratio。原来 1% / 5% = 20%；现在 1% / 10% = 10%。资本要求翻倍，ROE 减半——这就是为什么银行 CEO 天生反对高资本要求。但<em>同一笔损失</em>对资本的冲击也减半（5% 资本 vs 10% 资本），所以社会的金融稳定性显著提高。Mishkin 在这一章讲清楚了 trade-off 的方向，但他对 Basel 的总体评价比较温和；Admati &amp; Hellwig 之类学者会进一步论证 ROE 下降的"私人成本"被严重夸大。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q5. 关于"流动性问题（liquidity problem）"vs "偿付问题（solvency problem）"的区分，下列哪条最准确？</summary>
+          <p>A. 两者本质相同，只是说法不同。<br>B. 流动性问题是"资产 &lt; 负债"，偿付问题是"现金不够"。<br>C. 偿付问题是"资产价值 &lt; 负债价值"（资不抵债）；流动性问题是"资产可能足够，但短期内无法变现以偿付即期债务"。两者要用不同的工具救——LOLR 救流动性，资本注入/接管管偿付。<br>D. 央行只应该救偿付问题，不该救流动性问题。</p>
+          <div class="answer"><strong>正确答案：C。</strong>这是这一章最核心的概念辨析。SVB 倒闭那天账面上仍是 solvent（资产 &gt; 负债），它死于 liquidity（资产无法快速变现以应对挤兑）。Bagehot 1873 的古训"无限借出对优质抵押品按惩罚利率"就是针对流动性问题的——这是 LOLR 的理论基础。A、B 直接错了；D 把救援方向完全搞反——央行<em>恰恰</em>应该救流动性问题（这是它独有的能力：可以无限创造准备金），偿付问题反而应该走 resolution/破产程序而非央行救助。</div>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版）。本章对应第 9 章"Banking and the Management of Financial Institutions"及第 10 章"Banking Industry: Structure and Competition"。</li>
+          <li><span class="tag">理论</span>[2] Diamond, D.W. &amp; Dybvig, P.H. (1983). "Bank Runs, Deposit Insurance, and Liquidity." <em>Journal of Political Economy</em> 91(3): 401–419.</li>
+          <li><span class="tag">实证</span>[5] Friedman, M. &amp; Schwartz, A.J. (1963). <em>A Monetary History of the United States, 1867–1960</em>. Princeton/NBER. 关于 1929–1933 银行连环倒及货币紧缩对大萧条的放大效应。</li>
+          <li><span class="tag">案例</span>[14] Reinhart, C.M. &amp; Rogoff, K.S. (2009). <em>This Time Is Different: Eight Centuries of Financial Folly</em>. Princeton University Press. 关于银行危机的循环性与"这次不一样"叙事的反复证伪。</li>
+          <li><span class="tag">延伸</span>[17] Federal Reserve Bank of Richmond. "Banks and Liquidity Creation: A Simple Exposition of the Diamond-Dybvig Model." <em>Economic Quarterly</em> (2007). D-D 模型最易懂的英文导读。</li>
+          <li><span class="tag">延伸</span>[19] Federal Reserve History. "The Great Recession and Its Aftermath." 关于 2008 以后银行监管演化（Dodd-Frank、Basel III、压力测试）的官方叙事。</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 6 章把"银行"接到"央行"——你会看到一家家银行的资产负债表怎么加总成"货币供给"，以及央行如何通过自己的资产负债表去调动整张图。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

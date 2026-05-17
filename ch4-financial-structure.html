@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金融结构的经济学 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">04</p>
+      <p class="ch-title">金融结构的经济学</p>
+      <p class="ch-sub">Adverse selection, moral hazard, and why intermediaries exist</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>八大事实与三组解释</span></a>
+        <a href="#s2"><span class="num">§2</span><span>M-M 反事实：完美世界没有银行</span></a>
+        <a href="#s3"><span class="num">§3</span><span>逆向选择：金融版柠檬市场</span></a>
+        <a href="#s4"><span class="num">§4</span><span>道德风险：合约签完之后</span></a>
+        <a href="#s5"><span class="num">§5</span><span>为什么中介存在（且不会被技术干掉）</span></a>
+        <a href="#s6"><span class="num">§6</span><span>监管的经济逻辑</span></a>
+        <a href="#s7"><span class="num">§7</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 4 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">金融体系所有制度，都是为信息不对称交的税。</h1>
+      <p class="lead-sub">把 Modigliani-Miller 反着读一遍——它告诉你"完美世界里钱怎么流"，于是现实世界的所有摩擦都暴露了。</p>
+
+      <div class="quote">
+        在一个信息对称、合同零成本执行的世界里，公司怎么融资都不影响公司价值。请记住这一句，因为它告诉你的不是"资本结构无关"，而是"我们生活的世界离这个前提有多远"。
+        <cite>— 改写自 Modigliani &amp; Miller（1958）的反向解读 [4]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么这一章是全书的"理论枢纽"</h2>
+        <p>前三章告诉你"金融体系是什么、利率怎么算、价格嵌入了多少信息"。从第 4 章开始，Mishkin 进入解释模式——为什么金融体系长成现在这副样子，而不是某种更简洁的样子。这一章如果你不咬住，后面的银行管理、监管失败、危机机理你都只能死记硬背。</p>
+        <p>核心问题只有一个：<strong>如果钱从盈余单位流到赤字单位这件事这么简单，为什么需要银行、监管、抵押、契约、披露这么多累赘？</strong> 答案不是"历史习惯"，也不是"金融家想多收手续费"。答案是：信息在借贷双方之间分布不均，而且这种不均产生于<em>合同签订之前</em>（逆向选择）和<em>合同签订之后</em>（道德风险）两个不同时点。</p>
+        <p>Mishkin 给出 8 条经验事实 [1]，每一条都是对"完美市场模型"的反证。你的任务是把这 8 条事实和 2 类信息不对称机制对上号——能对上，第 5/8 章的银行业危机就不再是新闻，而是结构的可预测后果。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>给定 Modigliani-Miller 的 8 条假设，列出每一条在现实中是怎么被打破的，并指出对应的金融制度后果。</li>
+            <li>用一句话区分 adverse selection 和 moral hazard，并各举一个金融场景的例子。</li>
+            <li>为什么 fintech / 大数据 / 区块链没有让传统银行消失？请用本章的理论而不是用"监管牌照"来回答。</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 八大事实 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">Mishkin 的"金融结构八大事实"——以及它们都在喊同一句话</h2>
+        <p>Mishkin 在第 8 章（不同版次章号略有差异）开篇列出 8 条跨国稳健的经验事实 [1]。你先别急着记住条目本身，而要看到：<strong>这 8 条事实没有一条能用 M-M 的世界解释</strong>。</p>
+
+        <ol class="deep">
+          <li><strong>股票不是企业最主要的外部融资来源</strong>——在美国甚至常常是负贡献（回购大于增发）。</li>
+          <li><strong>发行可交易债券和股票也不是企业最主要的外部融资来源</strong>——大企业能用，中小企业用不了。</li>
+          <li><strong>间接金融（通过银行等中介）远比直接金融重要</strong>，全世界都是这样，发达市场也不例外。</li>
+          <li><strong>银行是企业外部资金的最重要来源</strong>，尤其对非上市企业。</li>
+          <li><strong>金融体系是经济中受监管最严的行业之一</strong>——披露、资本、业务范围、存款保险，处处是规则。</li>
+          <li><strong>只有大型、信誉良好的企业能直接通过证券市场融资</strong>，其他人只能走银行。</li>
+          <li><strong>抵押在债务合同中极其普遍</strong>，无论企业贷款还是家庭按揭。</li>
+          <li><strong>债务合同充满限制性条款（covenants）</strong>，规定借款人不能做什么、必须维持什么财务指标。</li>
+        </ol>
+
+        <p>这 8 条事实如果你随便挑一条单独看，都可以编出一个"地方性"解释（比如"中国债券市场不发达"）。但放在一起，跨国稳定出现，就排除了偶然性。它们指向同一个深层原因：信息处理是金融的核心成本，而这个成本无法靠"再发达一点的市场"来消除。</p>
+
+        <h3>把 8 条事实框架化成 3 组解释</h3>
+        <p>Mishkin 把这 8 条事实归到三个机制：(A) 交易/信息成本 → 解释为什么需要中介；(B) 逆向选择 → 解释为什么小企业难发债、为什么需要抵押；(C) 道德风险 → 解释为什么需要 covenant、监督、监管。下面这张矩阵是本章的核心地图。</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>事实</th>
+              <th>主要由哪个机制解释</th>
+              <th>因此产生的制度后果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(1) 股票融资占比小</td>
+              <td>道德风险（股权 = principal-agent）+ 逆向选择</td>
+              <td>债务被偏好；股权稀释信号差</td>
+            </tr>
+            <tr>
+              <td>(2) 公开证券非主要外部资金</td>
+              <td>逆向选择 + 信息处理成本</td>
+              <td>中介存在的根本理由</td>
+            </tr>
+            <tr>
+              <td>(3) 间接金融 &gt; 直接金融</td>
+              <td>(A) 信息处理成本 + (B)(C) 联合</td>
+              <td>银行/基金/保险吃大头</td>
+            </tr>
+            <tr>
+              <td>(4) 银行是主要外部资金来源</td>
+              <td>规模经济 + 专门化信息处理</td>
+              <td>关系型贷款；存贷利差</td>
+            </tr>
+            <tr>
+              <td>(5) 金融业受严监管</td>
+              <td>逆向选择（披露）+ 道德风险（资本要求 / 存款保险）</td>
+              <td>SEC / 银保监 / Fed 的存在</td>
+            </tr>
+            <tr>
+              <td>(6) 只有大企业能发证券</td>
+              <td>逆向选择（信息不对称在小企业上最严重）</td>
+              <td>评级机构 / 信用增级</td>
+            </tr>
+            <tr>
+              <td>(7) 抵押普遍</td>
+              <td>逆向选择（甄别）+ 道德风险（约束行为）</td>
+              <td>按揭、押品、回购</td>
+            </tr>
+            <tr>
+              <td>(8) 限制性条款普遍</td>
+              <td>道德风险（事后行为约束）</td>
+              <td>covenant、净资产门槛、监督权</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pullbox idea">
+          <h4>记住这条对应</h4>
+          <p>逆向选择对应<strong>合同前</strong>（pre-contract）信息问题——你不知道对面是不是好借款人。道德风险对应<strong>合同后</strong>（post-contract）信息问题——签完了，对方变得不那么好了。这两类时点不同，对策也完全不同。混淆这两个，你后面读危机分析永远抓不到要点。</p>
+        </div>
+      </section>
+
+      <!-- §2 M-M -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">Modigliani-Miller 反着读：完美世界里没有银行</h2>
+        <p>1958 年 Modigliani 和 Miller 在 <em>American Economic Review</em> 上写了一篇看起来像数学练习题、实际颠覆了整个公司金融学的论文 [4]。结论是惊人的：在他们的假设下，公司的总价值跟它用多少股、多少债融资<strong>无关</strong>，跟它派多少分红也<strong>无关</strong>。资本结构是无意义的。</p>
+        <p>这听起来荒谬。但 M-M 的真正贡献不是说"现实如此"，而是说"<em>如果</em>这些假设成立，那么资本结构就无意义。所以现实中资本结构如此重要，必定是因为这些假设里有几条被破坏了"。这就是<strong>反事实推理</strong>的力量——它不是描述世界，是揭露哪些摩擦在塑造世界。</p>
+
+        <h3>M-M 的 8 条核心假设——逐条对应一个现实摩擦</h3>
+        <table>
+          <thead>
+            <tr><th>M-M 假设</th><th>现实中是怎么破的</th><th>因此产生的制度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. 没有税</td><td>债务利息可税前扣除，股权回报双重征税</td><td>偏好债务融资；杠杆并购</td></tr>
+            <tr><td>2. 没有破产成本</td><td>违约触发法律 / 重组 / 清算费用</td><td>债务有上限；评级与利差</td></tr>
+            <tr><td>3. 信息对称</td><td>借款人比贷款人更懂自己的项目</td><td>抵押、披露、尽调、中介</td></tr>
+            <tr><td>4. 没有 agency cost</td><td>经理人与股东目标不一致；股东与债权人目标不一致</td><td>股权激励、covenant、监督</td></tr>
+            <tr><td>5. 个人和公司借贷利率相同</td><td>个人借贷利率显著高于公司</td><td>家庭与公司融资工具分层</td></tr>
+            <tr><td>6. 市场完全有效</td><td>价格嵌入信息有限、流动性会枯竭</td><td>做市商、流动性溢价</td></tr>
+            <tr><td>7. 投资决策与融资决策可分离</td><td>融资条件反过来约束哪些项目可做</td><td>信贷渠道 / 金融加速器</td></tr>
+            <tr><td>8. 同质预期</td><td>市场参与者对未来的看法分布很广</td><td>异质交易、风险定价分层</td></tr>
+          </tbody>
+        </table>
+
+        <p>注意：M-M 的逻辑被打破得最厉害的，<strong>不是税</strong>（虽然税最容易讲），而是第 3 条和第 4 条——<strong>信息不对称</strong>。这是本章其余部分的入口。</p>
+
+        <div class="pullbox note">
+          <h4>常见误读</h4>
+          <p>很多人念完 M-M 就停在"哦原来资本结构无关紧要"，然后转头去看现实公司的财务报表，发现资本结构其实<em>很有关系</em>，就觉得 M-M 错了。其实 M-M 没错，它在告诉你：<em>正因为</em>现实中资本结构这么重要，所以那 8 条假设里至少有一条严重不成立。你的工作不是反驳 M-M，是用它当 checklist。</p>
+        </div>
+      </section>
+
+      <!-- §3 逆向选择 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">逆向选择：金融版的柠檬市场</h2>
+        <p>Akerlof 1970 年那篇 <em>QJE</em> 上的 13 页论文 [3]，是 20 世纪经济学被引用最多的几篇之一。表面上他讲的是二手车——卖家比买家更清楚车况，买家因此不敢出高价，结果好车主退出市场，市场上只剩下烂车（lemons），最后市场萎缩甚至消失。</p>
+        <p>这个机制在金融市场上更尖锐。把"卖家"换成"想借钱的人"，把"买家"换成"贷款人/投资人"：</p>
+
+        <ul class="deep">
+          <li>借款人比贷款人清楚自己的项目质量。</li>
+          <li>贷款人无法精确区分"靠谱借款人"和"高风险借款人"。</li>
+          <li>贷款人只能按<em>平均</em>风险定价利率。</li>
+          <li>但靠谱借款人觉得"按平均定价的利率对我太高了"，于是退出。</li>
+          <li>退出的多了，留下的全是高风险，平均风险变高，利率又被推高。</li>
+          <li>最终：好借款人都走了，市场上只剩"柠檬"，甚至整个市场停摆。</li>
+        </ul>
+
+        <h3>为什么"提高利率"不能让金融市场出清</h3>
+        <p>新古典直觉是：需求大于供给？提高利率。利率高到一定水平，需求自然下降，市场出清。<strong>错。</strong> 在信息不对称下，"愿意接受高利率"的借款人恰恰是<em>最高风险</em>的那群——他们本来就不太打算还。</p>
+        <p>结果：利率上升不仅没让风险下降，反而<em>逆向选择出</em>更高的风险。理性的贷款人因此不会一味提高利率，而是直接<strong>拒绝</strong>一部分申请——这就是 credit rationing（信贷配给）。Mishkin 在第 8 章用整整一节讲这个 [1]。换句话说，<em>市场不出清是理性结果，不是市场失灵</em>。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 4-1 · 信息不对称的两个时点</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.45;margin:0;font-size:13.5px;">
+                    合同签订
+                       │
+   pre-contract  ─────┼──── post-contract
+                       │
+   ┌─ 逆向选择 ─┐      │      ┌─ 道德风险 ─┐
+   │ adverse    │      │      │ moral      │
+   │ selection  │      │      │ hazard     │
+   └────────────┘      │      └────────────┘
+   "我不知道你          │      "签完了，你
+    是不是好            │       行为变了"
+    借款人"             │
+                       │
+   对策：              │      对策：
+   - 甄选              │      - 限制性条款
+   - 披露 / 评级       │      - 抵押 / 押品
+   - 抵押              │      - 监督 / 审计
+   - 长期关系          │      - 限制业务范围
+                       │      - 监管
+          </pre>
+          <p class="figure-cap">同一个"信息不对称"，在合同前和合同后表现完全不同。绝大部分金融制度都可以按这条时间轴归类。</p>
+        </div>
+
+        <h3>银行怎么对冲逆向选择</h3>
+        <p>银行不是靠"加息"对冲逆向选择，靠的是：</p>
+        <ol class="deep">
+          <li><strong>甄选（screening）</strong>：信贷员看财报、查征信、做尽调——把信息处理专业化。</li>
+          <li><strong>抵押（collateral）</strong>：要求借款人押上比贷款额度更值钱的资产。好借款人愿意提供抵押（反正不会违约），坏借款人不愿意（怕真被没收）。这就把池子里的人分了层。</li>
+          <li><strong>关系型贷款</strong>：跟同一个客户打交道 10 年的银行，比第一次见的债券投资人懂得多得多。这是为什么中小企业的钱基本都来自银行——它们没有公开信息，只有"关系"中沉淀的私有信息。</li>
+        </ol>
+
+        <p>这一组对策直接解释了 Mishkin 8 大事实里的第 4、6、7 条：<em>为什么银行最重要、为什么大企业才能发债、为什么抵押普遍</em>。</p>
+      </section>
+
+      <!-- §4 道德风险 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">道德风险：合同签完之后，对方变了</h2>
+        <p>合同签完，钱已经到借款人账上——这时候借款人有动力改变行为。Mishkin 在第 8 章把道德风险拆成两个金融场景 [1]：股权融资 vs 债务融资。</p>
+
+        <h3>股权融资里的道德风险：principal-agent</h3>
+        <p>你买了一家公司的股票，成为它的小股东。公司经理人花你的钱，但他自己只持有少量股票——他享受公司业绩里的一小部分，但享受奢华办公、副业、私人飞机的全部。这就是经典 principal-agent 问题。</p>
+        <p>股权融资里，经理人天然有动力：(1) 偷懒；(2) 花公司钱享受非货币利益；(3) 选择能让自己出名而不一定让股东赚钱的项目。投资人要靠董事会、独立董事、信息披露、股权激励来对冲——但这些都是<em>不完美的</em>对冲。</p>
+        <p>这就解释了 Mishkin 8 大事实里的第 1 条：<strong>为什么股票融资不是企业最重要的外部资金来源</strong>。股权的 agency cost 太重，加上股票相对债务在税收上不占优势（M-M 假设 1 被破坏），还有逆向选择（增发新股是个糟糕的信号——好公司一般不会去稀释自己），三股力量一起把股权融资压成了"小份额"。</p>
+
+        <h3>债务融资里的道德风险：赌博效应</h3>
+        <p>债务融资听起来比股权省事——还本付息就行，借款人爱怎么经营怎么经营。但<strong>债务有一个非对称的支付结构</strong>：</p>
+        <ul class="deep">
+          <li>项目大赚：借款人拿全部超额收益（扣除固定利息）；贷款人只拿固定利息。</li>
+          <li>项目大亏：借款人最多损失自己投入的股权（有限责任）；贷款人承担剩下的损失。</li>
+        </ul>
+        <p>这种"上不封顶、下有保护"的结构，意味着借款人在<strong>边缘状态会有动力去赌一把</strong>。一个濒临破产的公司经理人，理性选择不是稳健经营、想办法还钱——而是孤注一掷投一个高风险项目：成了能翻身，不成反正也是破产。这就是 Mishkin 反复强调的<em>"asset substitution"</em> 或<em>"risk shifting"</em>。</p>
+
+        <div class="pullbox idea">
+          <h4>记住这条机制</h4>
+          <p>2008 次贷危机的一个核心 mechanism，是投行和按揭机构在临近资本短缺时，<strong>不是减少风险，而是加大杠杆</strong>——因为反正下行有政府兜底（"too big to fail"）。这是典型的赌博效应在系统层面的放大。Mishkin 在第 8/12 章会把这套逻辑用在解释危机上。</p>
+        </div>
+
+        <h3>对策：限制性条款、抵押、监督</h3>
+        <p>贷款人不能事后跑去公司接管经营，但可以在合同里事先约束。这就是 covenant 的本质：</p>
+        <ol class="deep">
+          <li><strong>限制借款人行为</strong>：不能做某些高风险投资；不能再借更多债（debt ceiling）。</li>
+          <li><strong>要求借款人维持某些状态</strong>：净资产 / 利息覆盖率 / 流动性比例不得低于 X。一旦低于，贷款立刻到期可被收回。</li>
+          <li><strong>抵押和净值要求</strong>：让借款人自己有"皮在游戏里"（skin in the game）——这样他赌的不只是别人的钱。</li>
+          <li><strong>监督与审计</strong>：定期检查、要求季报、必要时派董事。</li>
+        </ol>
+
+        <p>这一组直接解释了 Mishkin 8 大事实里的第 7、8 条。</p>
+
+        <div class="pullbox note">
+          <h4>中国对照</h4>
+          <p>城投平台的"隐性担保"机制，是道德风险的教科书案例。城投借钱给地方政府的项目，理论上是市场化融资，实际上投资人相信"政府不会让它违约"。结果：城投公司在"反正有人兜底"的预期下，对项目质量的甄别越来越松——这就是地方政府债务从合规走向高危的微观机制。<strong>2014 年 43 号文、2018 年资管新规、2023 年化债方案，每一次都是在试图重新建立"违约可能性"以纠正这个 moral hazard</strong>，而不是简单"去杠杆"。</p>
+        </div>
+      </section>
+
+      <!-- §5 中介存在的理由 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">中介存在的根本理由：信息处理是它的核心产品</h2>
+        <p>把 §3 和 §4 放在一起，你就有了一个干净的回答：金融中介存在的根本理由<strong>不是</strong>"搬钱"，而是"处理信息"。搬钱本身在技术上已经几乎零成本（你扫码秒到账），但<em>处理信息</em>这件事，永远昂贵。</p>
+
+        <h3>中介在做的 4 件事</h3>
+        <ol class="deep">
+          <li><strong>规模经济地处理信息</strong>：一个借款人的尽调成本是几万块。如果一个储户单独承担，他存的那点钱不够付尽调费。集合 10 万储户的钱再去做 1000 笔尽调，单位成本就被摊薄到可承受。</li>
+          <li><strong>专门化与长期关系</strong>：信贷员一辈子只看一类企业，看出来的"危险信号"是个人投资者永远积累不出来的。这是私有信息（private information）的资本积累。</li>
+          <li><strong>事后监督</strong>：贷款发出后，银行有动力（也有能力）持续监督借款人——独立小投资者没这个动力，也没这个能力。这就是 Diamond 1984 的"delegated monitoring"。</li>
+          <li><strong>流动性转换</strong>：储户要求随时取款，企业要求长期资金。银行把短期负债转换成长期资产，<em>承担了流动性风险</em>——这其实也是一种信息处理（评估"哪些储户大概率不会同时来取钱"）。详见 Diamond-Dybvig [2]。</li>
+        </ol>
+
+        <div class="pullbox idea">
+          <h4>核心洞察</h4>
+          <p><strong>中介 = 信息处理工厂</strong>。它的"产品"不是利率差，是"我替你把对面那个借款人看清楚了"。利差只是这个服务的定价。一旦你接受这个视角，所有关于"为什么银行还存在"的疑问都会自动消解——只要信息不对称还在，信息处理工厂就在。</p>
+        </div>
+
+        <h3>为什么科技不能完全替代银行</h3>
+        <p>这是过去十年互联网金融、P2P、区块链、open banking 都试图回答的问题。结论已经很清楚了——<strong>不能</strong>。原因不是"监管打压"，而是：</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己：反击"科技解决一切信息不对称"</h4>
+          <p>你可能听过"大数据 + AI 风控 = 银行 2.0"、"区块链让所有交易可验证，不再需要中介"。把这个论断拆开看：</p>
+          <ol class="deep">
+            <li><strong>大数据风控只能解决"可量化的信息"</strong>——你过去的还款记录、消费习惯、社交关系。但金融最关键的信息是<em>关于未来的</em>：你这个项目能不能成？这家公司明年还能不能活？这些数据里没有。</li>
+            <li><strong>区块链解决的是"信任执行"，不是"信息生成"</strong>——它能保证一笔交易记录无法被篡改，但它不能告诉你那个借款人是不是真的有还款能力。链上数据再丰富，也是链上的；链下的人是不是好借款人，链不知道。</li>
+            <li><strong>道德风险的根本问题——"签完合同后人会变"——技术解决不了</strong>。无论用什么传感器监测，借款人总能在监测之外的维度改变行为。这是信息生成的问题，不是信息传输的问题。</li>
+            <li><strong>P2P 团灭就是最好的反例</strong>。它声称把信息处理外包给个人投资者 + 平台撮合，结果劣币驱良币（Akerlof 机制），违约率飙升，最后整个行业归零。</li>
+          </ol>
+          <p>结论：技术压低了"信息传输和处理"的边际成本，但没有也不可能消除"信息不对称"这个根问题。所以银行（或它的等价物）会一直在——形态可能变（净息差变窄、业务变轻），但角色不变。</p>
+        </div>
+      </section>
+
+      <!-- §6 监管的经济逻辑 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">监管的经济逻辑——披露、资本、存款保险的取舍</h2>
+        <p>Mishkin 8 大事实的第 5 条："金融业是受监管最严的行业之一"。为什么？因为 §3 和 §4 这两组信息不对称问题<em>个体解决不了</em>——光靠银行和借款人之间的合同，市场仍然会卡在次优。监管就是公共部门对这两类摩擦的回应。</p>
+
+        <table>
+          <thead>
+            <tr><th>监管工具</th><th>主要针对哪个问题</th><th>主要代价 / 副作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>披露要求（SEC / 招股说明书）</td><td>逆向选择（让信息更对称）</td><td>合规成本高；信息可被操纵</td></tr>
+            <tr><td>限制业务范围（Glass-Steagall 式）</td><td>道德风险（防止存款资金赌博）</td><td>规模经济损失；竞争力下降</td></tr>
+            <tr><td>最低资本要求（巴塞尔）</td><td>道德风险（自己有皮在游戏里）</td><td>顺周期；监管套利</td></tr>
+            <tr><td>存款保险（FDIC / 中国存保）</td><td>挤兑问题（Diamond-Dybvig）[2]</td><td><em>加剧</em> moral hazard ↓</td></tr>
+            <tr><td>最后贷款人（Fed 贴现窗口）</td><td>流动性危机</td><td><em>加剧</em> too big to fail</td></tr>
+            <tr><td>压力测试 / 监督检查</td><td>道德风险（事后监督）</td><td>成本高；模型假设可错</td></tr>
+          </tbody>
+        </table>
+
+        <h3>存款保险的双刃剑</h3>
+        <p>存款保险是个干净的双刃剑。一面：它消除了储户挤兑的动力（"反正赔了有保险"），从根本上阻断了 Diamond-Dybvig 那种自我实现的恐慌 [2]。另一面：储户不再有动力监督银行经营（"反正我没风险"），银行因此有动力承担更高风险（"反正储户不会跑"）——这是教科书里典型的 moral hazard 放大。</p>
+        <p>1980 年代美国储贷危机（S&amp;L crisis）就是这个机制的典型——存款保险让储贷机构敢于在利率上行环境下重仓长久期资产、做高风险贷款，最后纳税人买单几千亿美元。Mishkin 在第 11/12 章会展开这套故事 [1]。</p>
+
+        <div class="pullbox note">
+          <h4>中国对照：影子银行 / 资管新规 / 净值化</h4>
+          <p>2010s 中国"理财产品"长期保持"隐性刚兑"——银行卖出去的理财本是非保本，但实际几乎全部刚性兑付。这等同于<em>没付保费的事实上的存款保险</em>，比正式存款保险更糟糕：</p>
+          <ul class="deep">
+            <li>投资者把理财当作存款，不监督底层资产。</li>
+            <li>银行因此把高风险资产塞进理财池子（道德风险全面起作用）。</li>
+            <li>底层资产其实是"通道"出来的非标债权——多数是地产、城投。</li>
+            <li>2018 资管新规要求净值化、打破刚兑——目的不是"降杠杆"那么简单，是<strong>把投资者重新置于风险下，恢复市场对发行人的监督</strong>。</li>
+          </ul>
+          <p>读这一章你会发现，资管新规和巴塞尔资本要求其实是同一个理论问题的两种对策——都是为了把 moral hazard 拉回到可承受范围内。</p>
+        </div>
+      </section>
+
+      <!-- §7 Three principles -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">三条贯穿全章的原则——记住这三条，第 5–8 章会变成回放</h2>
+
+        <h3>原则一：金融制度 = 信息不对称的对策清单</h3>
+        <p>每看到一个金融制度（抵押、covenant、披露、监管、存款保险），先问"它在对付 adverse selection 还是 moral hazard？"。能答上来，你就理解了制度的<em>设计意图</em>；答不上来，你只是在背制度的<em>外观</em>。</p>
+
+        <h3>原则二：信息不对称的两个时点决定两套对策</h3>
+        <p>合同前的 adverse selection 用"甄选 + 信号"对付（抵押、披露、关系）。合同后的 moral hazard 用"约束 + 监督"对付（covenant、监督、监管）。混着用会两头都做不好——所以监管设计必须先想清楚针对哪个时点。</p>
+
+        <h3>原则三：每个救市工具都会创造下一次危机的种子</h3>
+        <p>存款保险解决挤兑，但养出 S&amp;L 危机的 moral hazard。Too-big-to-fail 救了 2008 的系统，但让大行的风险偏好更高。任何缓解信息不对称的工具，都会在另一个维度<em>加深</em>信息不对称——这是金融监管永恒的辩证。Mishkin 第 12 章会把这条原则用在 Dodd-Frank 法案的评估上 [1]。</p>
+
+        <div class="pullbox idea">
+          <h4>对照表：第 5–8 章你会用这三条做什么</h4>
+          <table style="margin:8px 0;">
+            <thead><tr><th>章节</th><th>主要用到哪条原则</th></tr></thead>
+            <tbody>
+              <tr><td>ch5 银行业务</td><td>原则一（每条业务都是信息对策）</td></tr>
+              <tr><td>ch6 货币创造</td><td>原则二（事前 vs 事后准备金管理）</td></tr>
+              <tr><td>ch7 银行业危机</td><td>原则三（救市工具的副作用）</td></tr>
+              <tr><td>ch8 金融监管</td><td>三条全用</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · M-M 8 条假设当 checklist</h4>
+          <p>挑一家你工作过、关注过、或考虑投资的具体公司（不是抽象案例，要具体到名字）。把 §2 的 M-M 8 条假设作为 checklist 走一遍：哪几条对这家公司被破坏得最严重？因此这家公司的实际资本结构（股 vs 债 vs 银行贷款的比例）背后是什么权衡？你的答案至少要包含 3 条假设的具体分析。</p>
+          <textarea placeholder="公司名 + 哪几条假设被破坏 + 因此资本结构选择背后的具体权衡……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 一个现实案例的双重信息不对称</h4>
+          <p>选一个具体危机：SVB 2023、恒大 2021、Archegos 2021、瑞信 2023，或者你熟悉的任何一个。请从中识别出<strong>至少 2 个 adverse selection 机制</strong>和<strong>至少 2 个 moral hazard 机制</strong>，分别说明：是谁对谁的信息不对称？是 pre-contract 还是 post-contract？最后导致什么结果？</p>
+          <textarea placeholder="案例：__；adverse selection 机制 1：__；机制 2：__；moral hazard 机制 1：__；机制 2：__……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 存款保险 vs 强制信息披露</h4>
+          <p>假设你是新兴市场国家的金融监管官，预算只能选一项工具：(A) 推行全市场存款保险；(B) 推行最严格的银行风险信息披露要求。论证你的选择，并说明你那项<em>不选</em>的工具是被哪些代价排除的。请同时引用本章里的至少 2 个机制（如 moral hazard、credit rationing、Diamond-Dybvig 类挤兑）。</p>
+          <textarea placeholder="我选 __，因为 __；代价是 __；不选另一个是因为 __……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 4 · fintech 没让银行消失，论证一遍</h4>
+          <p>2014 年开始市场上有大量论调："P2P / 区块链 / open banking 将颠覆传统银行"。十年过去了，传统银行没消失，反而 fintech 大量被收编。请<strong>不用</strong>"监管牌照"或"用户习惯"这两个外部解释，<strong>只用</strong>本章的逆向选择 / 道德风险 / 信息处理工厂论，写一段 200 字左右的论证，解释为什么 fintech 没法替代银行。结尾请用一句话回答："那 fintech 改变了什么？"</p>
+          <textarea placeholder="不用监管和习惯当借口，只用信息不对称论：__……fintech 改变了 __。"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 关于 Modigliani-Miller 定理，下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. 在 M-M 的假设下，公司价值与资本结构无关。<br>B. M-M 假设包括"无税"、"无破产成本"、"信息对称"等。<br>C. 现实中资本结构很重要，说明 M-M 定理是错的。<br>D. M-M 的真正用法是把它当反事实——揭露哪些假设在现实中被破坏。</p>
+          <div class="answer"><strong>正确答案：C。</strong>M-M 没错——它是个条件命题。命题说：<em>如果</em>那 8 条假设成立，<em>那么</em>资本结构无关。现实中资本结构有关，恰恰证明那 8 条假设里有几条严重被破坏。把 M-M 当 checklist 而不是当结论，是这一章的核心思维方式 [4]。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. Adverse selection 和 moral hazard 最关键的区别是：</summary>
+          <p>A. Adverse selection 出现在借款人身上，moral hazard 出现在贷款人身上。<br>B. Adverse selection 出现在合同签订<em>之前</em>，moral hazard 出现在合同签订<em>之后</em>。<br>C. Adverse selection 主要靠监管解决，moral hazard 主要靠合同解决。<br>D. 两者本质上是同一个问题的不同说法。</p>
+          <div class="answer"><strong>正确答案：B。</strong>这是本章最容易考错也最容易理解错的一点。Adverse selection 是 pre-contract 信息问题（你不知道对面是不是好借款人），对策是甄选 / 披露 / 抵押。Moral hazard 是 post-contract 信息问题（签完合同后对方行为变了），对策是 covenant / 监督 / 监管 [1][3]。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. 银行在信息不对称下不直接提高利率出清市场，而是直接拒绝部分申请（信贷配给）。这是因为：</summary>
+          <p>A. 监管限制了利率上限。<br>B. 银行是垄断的，不需要市场出清。<br>C. 提高利率会逆向选择出更高风险的借款人，所以理性银行会拒贷而非加息。<br>D. 高利率会引发道德风险，而提高利率本身解决不了任何问题。</p>
+          <div class="answer"><strong>正确答案：C。</strong>这是金融版 Akerlof 的核心结论。在信息不对称下，"愿意接受高利率"的借款人通常是<em>最高风险</em>的那群。所以银行的最优反应不是一路加息，而是直接拒绝一部分申请——credit rationing 是理性结果，不是市场失灵 [3][1]。D 看起来也合理但混淆了 adverse selection 和 moral hazard 两个机制——这里讨论的是 pre-contract 的 selection 问题。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 债务合同中"限制性条款"（covenants）存在的根本原因是：</summary>
+          <p>A. 监管要求银行写进合同。<br>B. 历史惯例，没什么经济学逻辑。<br>C. 解决道德风险——防止借款人在拿到钱之后改变行为（如再举债、做高风险投资）。<br>D. 让贷款人能在借款人违约时立刻收回资产。</p>
+          <div class="answer"><strong>正确答案：C。</strong>Covenants 是道德风险的事后对策。借款人签完合同有动力做"赌博"或"举更多债"，covenant 就是用合同条款事先约束这些行为，并赋予贷款人在违反时的提前收回权。这直接解释了 Mishkin 8 大事实里的第 8 条 [1]。</p>
+        </details>
+
+        <details class="quiz">
+          <summary>Q5. 关于存款保险（deposit insurance），下列哪个说法<strong>最准确</strong>？</summary>
+          <p>A. 存款保险是纯粹的好事，它解决挤兑问题且没有副作用。<br>B. 存款保险阻断了 Diamond-Dybvig 式挤兑，但加剧了银行经营层面的 moral hazard。<br>C. 存款保险加剧了挤兑，所以应该取消。<br>D. 存款保险只在发达国家有用，在中国没有意义。</p>
+          <div class="answer"><strong>正确答案：B。</strong>存款保险是干净的双刃剑。一面：消除储户挤兑动力，从根本上阻断了 Diamond-Dybvig 那种自我实现的恐慌 [2]。另一面：储户不再监督银行经营，银行因此敢承担更高风险——这是教科书级的 moral hazard 放大，1980s 美国 S&amp;L 危机就是典型 [1]。中国正式存款保险 2015 年才推出，但隐性刚兑（"事实上的存款保险"）的副作用早已显现——见 §6 关于资管新规的分析。</p>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版，金融结构章节）。</li>
+          <li><span class="tag">理论</span>[2] Diamond, D.W. &amp; Dybvig, P.H. (1983). "Bank Runs, Deposit Insurance, and Liquidity." <em>Journal of Political Economy</em> 91(3): 401–419.</li>
+          <li><span class="tag">理论</span>[3] Akerlof, G.A. (1970). "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism." <em>Quarterly Journal of Economics</em> 84(3): 488–500.</li>
+          <li><span class="tag">理论</span>[4] Modigliani, F. &amp; Miller, M.H. (1958). "The Cost of Capital, Corporation Finance and the Theory of Investment." <em>AER</em> 48(3): 261–297.</li>
+          <li><span class="tag">案例</span>[14] Reinhart, C.M. &amp; Rogoff, K.S. (2009). <em>This Time Is Different: Eight Centuries of Financial Folly</em>. Princeton University Press.</li>
+          <li><span class="tag">书评</span>[20] Goodreads 评价合集. "The Economics of Money, Banking and Financial Markets."</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 5 章把银行的资产负债表拆开看——存款怎么转成贷款、流动性管理、利率与信用风险，本章的"信息处理工厂"会有具体的会计形态。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

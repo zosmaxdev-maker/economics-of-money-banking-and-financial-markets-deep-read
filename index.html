@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>能力金字塔 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+    .ch-title { margin: 6px 0 0; font-size: 22px; font-weight: 700; line-height: 1.25; }
+    .ch-sub { margin: 6px 0 22px; color: var(--muted); font-size: 13px; }
+    nav { display: grid; gap: 4px; }
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main { padding: 44px clamp(22px, 5vw, 64px) 96px; max-width: 960px; }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .lead-sub { margin: 0; color: var(--muted); font-size: 17px; }
+
+    .pyramid {
+      margin: 30px 0;
+      display: grid;
+      gap: 14px;
+    }
+    .pyramid .level {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+    }
+    .pyramid .level.l3 { background: #fbf3f1; border-left: 6px solid var(--challenge); }
+    .pyramid .level.l2 { background: #fff7e5; border-left: 6px solid var(--mark); }
+    .pyramid .level.l1 { background: var(--soft); border-left: 6px solid var(--accent); }
+    .pyramid .level.l0 { background: var(--paper); border-left: 6px solid var(--accent-2); }
+    .pyramid .tier {
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 20px;
+      color: var(--challenge);
+      align-self: center;
+    }
+    .pyramid .l2 .tier { color: var(--accent-2); }
+    .pyramid .l1 .tier { color: var(--accent); }
+    .pyramid .l0 .tier { color: #4a4034; }
+    .pyramid h3 { margin: 0 0 4px; font-size: 18px; }
+    .pyramid p { margin: 4px 0; }
+    .pyramid .caps { margin: 6px 0 0; padding-left: 20px; }
+    .pyramid .caps li { margin: 2px 0; font-size: 14.5px; }
+    .pyramid .caps label { cursor: pointer; }
+    .pyramid .caps input { margin-right: 6px; }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+    .quote cite { display: block; margin-top: 6px; color: var(--muted); font-style: normal; font-size: 13.5px; }
+
+    table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #efebe0; font-weight: 700; color: #34302a; }
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    section.unit { margin: 56px 0 0; scroll-margin-top: 24px; }
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .path {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      main { padding: 28px 18px 64px; }
+      .pyramid .level { grid-template-columns: 1fr; }
+      .pyramid .tier { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Mishkin 货银金融市场</p>
+      <p class="ch-num">★</p>
+      <p class="ch-title">能力金字塔</p>
+      <p class="ch-sub">Self-assessment · learning map</p>
+      <nav aria-label="目录">
+        <a href="index.html"><span class="num">★</span><span>能力金字塔（本页）</span></a>
+        <a href="outline.html"><span class="num">📚</span><span>章节地图</span></a>
+        <a href="ch1-why-money-banking.html"><span class="num">01</span><span>为什么学货银</span></a>
+        <a href="ch2-interest-rates.html"><span class="num">02</span><span>利率的本质</span></a>
+        <a href="ch3-asset-pricing-emh.html"><span class="num">03</span><span>资产价格 / EMH</span></a>
+        <a href="ch4-financial-structure.html"><span class="num">04</span><span>金融结构</span></a>
+        <a href="ch5-banking.html"><span class="num">05</span><span>银行业</span></a>
+        <a href="ch6-money-supply.html"><span class="num">06</span><span>货币供给</span></a>
+        <a href="ch7-monetary-policy.html"><span class="num">07</span><span>货币政策</span></a>
+        <a href="ch8-crisis-and-qe.html"><span class="num">08</span><span>危机与 QE</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Capability Map · Mishkin Deep Read</p>
+      <h1 class="lead">读完这 8 章，你应该能站在哪四个台阶上？</h1>
+      <p class="lead-sub">把"读完一本货银教材"翻译成可自评的能力清单——分四层叠加，逐层勾掉，最后用一道压力测试题验收。</p>
+
+      <div class="quote">
+        知道公式不算掌握；能用一句话向不学经济学的朋友解释清楚才算。在每个勾选框前停 30 秒，诚实回答：我能教别人这一条吗？
+        <cite>— 自评指南</cite>
+      </div>
+
+      <!-- Pyramid -->
+      <section class="unit" id="pyramid">
+        <p class="unit-eyebrow">§1 · The Capability Pyramid</p>
+        <h2 class="unit-h">四层能力，从下往上叠加</h2>
+
+        <div class="pyramid">
+          <div class="level l3">
+            <div class="tier">L4 · 综合</div>
+            <div>
+              <h3>危机判断 + 框架边界（ch 8）</h3>
+              <p>在标准模型失灵的时刻仍能思考。这是这份深读包的真正终点。</p>
+              <ul class="caps">
+                <li><label><input type="checkbox"> 能用金融危机 7 阶段模式描述 2008 / 2023 / 2015 三次实际事件，指出每次卡在哪一步</label></li>
+                <li><label><input type="checkbox"> 能区分 credit easing 与 quantitative easing，并解释 Bernanke 为什么坚持这两个词不同</label></li>
+                <li><label><input type="checkbox"> 能说出金融加速器与利率渠道的差异，并用净值 → 外部融资溢价的链路画图</label></li>
+                <li><label><input type="checkbox"> 能列举至少 3 项 Mishkin 教材没充分讨论的当代议题（内生货币、Minsky、宏观审慎等）</label></li>
+                <li><label><input type="checkbox"> 看到下一次金融压力事件时，能用这套语言对市场叙事做事实核对，而不是被情绪带</label></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="level l2">
+            <div class="tier">L3 · 政策</div>
+            <div>
+              <h3>货币政策与央行机制（ch 6 + 7）</h3>
+              <p>把"央行加息 / 降准"从神秘动词翻译成可量化的传导路径。</p>
+              <ul class="caps">
+                <li><label><input type="checkbox"> 能画出 Fed 资产负债表的资产端 / 负债端典型结构，并解释 2007 → 2024 的演化</label></li>
+                <li><label><input type="checkbox"> 能用完整货币乘数公式解释为什么"MB 翻 10 倍"没引发恶性通胀</label></li>
+                <li><label><input type="checkbox"> 能给出 Taylor 规则的标准形式，并用具体的 π / y-y* / r* 算出建议政策利率</label></li>
+                <li><label><input type="checkbox"> 能解释通胀目标制、央行独立性与时间不一致问题三者的关系</label></li>
+                <li><label><input type="checkbox"> 能区分内生货币观与外生货币观，并说出各自的政策含义</label></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="level l1">
+            <div class="tier">L2 · 机构</div>
+            <div>
+              <h3>金融结构与银行运作（ch 4 + 5）</h3>
+              <p>理解金融制度为什么是现在这个样子——以及为什么银行没法被技术替代。</p>
+              <ul class="caps">
+                <li><label><input type="checkbox"> 能用 Mishkin 八大事实 vs 三组解释（逆向选择 / 道德风险 / 监督成本）矩阵分析一家具体公司的资本结构</label></li>
+                <li><label><input type="checkbox"> 能区分 adverse selection 与 moral hazard 的时点和机制</label></li>
+                <li><label><input type="checkbox"> 能写出一家简化银行的 T-account，并演示一次取款冲击的会计推演</label></li>
+                <li><label><input type="checkbox"> 能用 Diamond-Dybvig 三期模型解释为什么挤兑是自我实现预言</label></li>
+                <li><label><input type="checkbox"> 能列出存款保险的双刃剑：解决挤兑均衡 + 放大 moral hazard</label></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="level l0">
+            <div class="tier">L1 · 定价</div>
+            <div>
+              <h3>资产定价基本功（ch 1 + 2 + 3）</h3>
+              <p>把"利率、价格、收益率"从三个独立的术语接到同一根管道上。</p>
+              <ul class="caps">
+                <li><label><input type="checkbox"> 能画出资金从盈余单位到赤字单位的两条通路（直接 / 间接金融）</label></li>
+                <li><label><input type="checkbox"> 能手算 PV / FV / YTM，并解释为什么债券价格与 YTM 反向</label></li>
+                <li><label><input type="checkbox"> 能解释 Fisher 方程 i ≈ r + π^e，并区分名义 / 实际利率</label></li>
+                <li><label><input type="checkbox"> 能用三种 yield curve 理论解读一段实际报道（正常 / 倒挂 / 平坦）</label></li>
+                <li><label><input type="checkbox"> 能说出 EMH 三种形式以及各自的实证状态；能解释 Shiller 过度波动检验的核心</label></li>
+                <li><label><input type="checkbox"> 能解释"EMH 失效不等于你能赚超额收益"——区分两个命题</label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pullbox idea">
+          <h4>读法</h4>
+          <p>每个勾选项停 30 秒，诚实问自己：能用一句话教给朋友吗？能就勾，能不就不勾。L1 没集齐之前不要冲 L2；L1+L2 没扎实之前 L3 是空中楼阁。L4 不是"读完"——是"知道边界在哪"。</p>
+        </div>
+      </section>
+
+      <!-- Dependencies -->
+      <section class="unit" id="deps">
+        <p class="unit-eyebrow">§2 · Dependencies</p>
+        <h2 class="unit-h">章节依赖关系——不要乱跳着读</h2>
+
+        <div class="path">
+ch1 (结构感)
+  └─▶ ch2 (利率/PV)
+        └─▶ ch3 (EMH/资产)
+ch1 ──▶ ch4 (金融结构/信息摩擦)
+            └─▶ ch5 (银行业/D-D)
+                  └─▶ ch6 (货币供给/Fed 表)
+                        └─▶ ch7 (政策框架/Taylor)
+                              └─▶ ch8 (危机/QE/教材边界)
+        </div>
+
+        <p>两条支线在 ch8 汇合。ch3 EMH 的内容会在 ch8 quiz 出现（区分加速器与 EMH 争论）；ch7 Taylor rule 会作为"正常时期 vs 危机时期"对照参考。</p>
+
+        <table>
+          <thead>
+            <tr><th>想直接读 ch X？</th><th>先确认你已掌握</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ch2 利率</td><td>ch1 §3 三种摩擦 + ch1 §4 货币定义</td></tr>
+            <tr><td>ch3 EMH</td><td>ch2 §2 YTM 与现值思维</td></tr>
+            <tr><td>ch4 金融结构</td><td>ch1 §3 信息不对称</td></tr>
+            <tr><td>ch5 银行业</td><td>ch4 全部</td></tr>
+            <tr><td>ch6 货币供给</td><td>ch5 §1 银行资产负债表</td></tr>
+            <tr><td>ch7 政策框架</td><td>ch6 完整乘数 + 央行资产负债表</td></tr>
+            <tr><td>ch8 危机与 QE</td><td>ch5 + ch6 + ch7 三者全部</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Common pitfalls -->
+      <section class="unit" id="pitfalls">
+        <p class="unit-eyebrow">§3 · Common Failure Modes</p>
+        <h2 class="unit-h">最常见的 5 个学习陷阱</h2>
+
+        <ol>
+          <li><strong>把公式当掌握。</strong> 你能写出 m = (1+c)/(c+r+e) 不代表你理解它在 QE 后已经不再决定 M2。模型适用的边界比模型本身更重要。</li>
+          <li><strong>把"教材的描述"当"现实的描述"。</strong> Mishkin 写"央行通过 reserves 控制 M2"——这是一个建模选择，不是物理规律。Bank of England 2014 working paper 给出了内生货币的相反图景，二者都有支持。</li>
+          <li><strong>跳过 ch4 / ch5 直接读政策章节。</strong> 你会被术语带着走，但对"央行加息为什么传导这么慢" 这种问题永远说不清。信息不对称（ch4）+ 银行机制（ch5）是政策传导的下游约束。</li>
+          <li><strong>把"EMH 错"误推成"我能跑赢市场"。</strong> 这是 ch3 反复警告的。两个命题独立。</li>
+          <li><strong>把美国经验当全球规律。</strong> 这本教材本质是 Fed-中心叙事，对人行 / ECB / BoJ 的工具差异覆盖薄。读到任何"央行做 X 会导致 Y"时，先问"在哪个货币制度下"。</li>
+        </ol>
+
+        <div class="pullbox warn">
+          <h4>挑战</h4>
+          <p>这 5 条陷阱里，哪一条是<em>你刚才</em>正打算掉进去的？诚实回答。你大概率有 1–2 条命中。</p>
+        </div>
+      </section>
+
+      <!-- Suggested learning path -->
+      <section class="unit" id="path">
+        <p class="unit-eyebrow">§4 · Suggested Path</p>
+        <h2 class="unit-h">10 小时学习路径建议</h2>
+
+        <table>
+          <thead>
+            <tr><th>时段</th><th>动作</th><th>产出</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 小时</td><td>ch1 全文 + 4 个反思练习写下来</td><td>结构图 + 三摩擦排序</td></tr>
+            <tr><td>第 2 小时</td><td>ch2 全文 + 用自己的房贷 / 存款做 PV/YTM 算例</td><td>一份现值计算表</td></tr>
+            <tr><td>第 3 小时</td><td>ch3 + 找一只你了解的股票用 Gordon model 估值并做敏感性</td><td>估值表 + EMH 自评</td></tr>
+            <tr><td>第 4 小时</td><td>ch4 + 用八大事实矩阵分析一家具体公司</td><td>八大事实表</td></tr>
+            <tr><td>第 5 小时</td><td>ch5 + 用 D-D 模型重述 SVB 倒闭过程</td><td>D-D 应用案例</td></tr>
+            <tr><td>第 6 小时</td><td>ch6 + 对比 Fed 2007 vs 2024 资产负债表，算完整乘数</td><td>一份对照表 + 内生/外生争论笔记</td></tr>
+            <tr><td>第 7 小时</td><td>ch7 + 用当前数据算一遍 Taylor 规则建议利率，与实际值对比</td><td>一份 Taylor 计算 + 偏差分析</td></tr>
+            <tr><td>第 8–9 小时</td><td>ch8 + 用 7 阶段模式描述 2008 / 2015 / 2023 三个真实危机</td><td>三份危机解剖</td></tr>
+            <tr><td>第 10 小时</td><td>回到本页，逐项勾选自评，标出 3 个最弱的环节</td><td>下一周复习清单</td></tr>
+          </tbody>
+        </table>
+
+        <div class="pullbox note">
+          <h4>中国语境补强</h4>
+          <p>这套教材是 Fed-中心的。如果你重点关注中国市场，建议每章读完后补一个对照练习：用 PBOC 的工具（MLF / PSL / 降准 / LPR 改革）和近年中国典型事件（包商 / 资管新规 / 2015 救市 / 2023 城投化债）重述一遍同样的机制。深读包每章的 "中国对照" 黄色 pullbox 是入口，但不够，需要自己延伸。</p>
+        </div>
+      </section>
+
+      <!-- Mastery test -->
+      <section class="unit" id="test">
+        <p class="unit-eyebrow">§5 · Mastery Test</p>
+        <h2 class="unit-h">压力测试题（学完所有章节后做）</h2>
+
+        <p>下面这道综合题需要同时用到 8 章。<strong>不参考教材或本深读包，独立写 30 分钟，再回看哪几章没扎实。</strong></p>
+
+        <div class="pullbox warn">
+          <h4>压力测试</h4>
+          <p>假设 2027 年初，美国某中等规模区域银行（资产 ~$200B）被发现持有的长久期国债浮亏未及时确认。储户在 24 小时内通过手机银行尝试取款 60%。</p>
+          <ol>
+            <li>用 Diamond-Dybvig 模型（ch5）解释为什么这种挤兑是<em>自我实现</em>的，而非"基本面真的坏到那种程度"。</li>
+            <li>用资产负债表语言（ch5 + ch6）说明：央行如果通过 discount window 注入流动性，会改变哪几个表项？这相当于 quantitative easing 还是 credit easing？参考 Bernanke 2009 演讲的区分（ch8）。</li>
+            <li>这种事件如何通过<em>信贷渠道与金融加速器</em>（ch8）影响实体经济？给出至少 2 条传导链。</li>
+            <li>如果 Fed 决定降息 50bp 应对，请用 Taylor 规则（ch7）评估这一举措是否符合规则建议；如果不符合，央行的"裁量动机"是什么？</li>
+            <li>这个事件中，<em>信息不对称</em>（ch4）扮演了什么角色？为什么数字银行时代挤兑速度比 1933 快得多？这对监管设计意味着什么？</li>
+            <li>最后：写一段 200 字的总结，向一个不学经济学的朋友解释发生了什么。如果你能写清楚而不用专业术语，你才算真正掌握。</li>
+          </ol>
+        </div>
+
+        <p style="margin-top:32px;">写完之后，每题对应回看哪一章——哪几题你卡住了？哪几章你说不清？回去重读 + 重做反思练习。这才是这份深读包的真正用法。</p>
+      </section>
+
+      <p style="margin-top:48px;color:var(--muted);text-align:center;">→ 还没读？从 <a href="ch1-why-money-banking.html">第 1 章</a> 开始。</p>
+    </main>
+  </div>
+</body>
+</html>

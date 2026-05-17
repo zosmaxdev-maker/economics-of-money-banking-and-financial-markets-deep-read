@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>货币政策框架 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">07</p>
+      <p class="ch-title">货币政策框架</p>
+      <p class="ch-sub">Tools, objectives, Taylor rule, zero lower bound</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>目标—中介—工具三层结构</span></a>
+        <a href="#s2"><span class="num">§2</span><span>政策工具：从 OMO 到 IORB/ON RRP</span></a>
+        <a href="#s3"><span class="num">§3</span><span>Taylor 规则与预期锚</span></a>
+        <a href="#s4"><span class="num">§4</span><span>通胀目标制与央行独立性</span></a>
+        <a href="#s5"><span class="num">§5</span><span>传导渠道：利率/汇率/资产/信贷/预期</span></a>
+        <a href="#s6"><span class="num">§6</span><span>零下限与 FAIT</span></a>
+        <a href="#s7"><span class="num">§7</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 7 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">央行只有几把工具，但每把工具都通过预期放大。</h1>
+      <p class="lead-sub">政策为什么"加息 25 bp" 能让万亿规模的资产重定价？因为利率本身不是杠杆，预期才是。学不懂这一点，你会一直纠结于"为什么 Fed 一句话就能让美股暴跌"。</p>
+
+      <div class="quote">
+        货币政策的有效性取决于央行影响市场对未来政策利率路径预期的能力——而不仅仅是当前的政策利率水平。
+        <cite>— 改写自 Mishkin (2011) "Monetary Policy Strategy: Lessons from the Crisis" 核心论点 [15]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么"加息抑制通胀"这句话是错的——或者至少是被误解的</h2>
+        <p>打开任何一份财经报道，你会看到这样的句式："Fed 加息 25 bp，旨在抑制通胀。" 这句话每个字都对，但拼在一起会让你建立一个错误的因果直觉——好像央行手里有一个旋钮，转一下通胀就跟着下去。</p>
+        <p>实际机制远比这复杂。央行调的是<strong>一夜之间的银行间拆借利率</strong>（在美国是 federal funds rate，在中国大致对应 DR007 / 7 天逆回购利率）。这个利率本身没什么可怕的——它不是你的房贷利率、不是你的信用卡利率、更不是企业贷款利率。它之所以能影响整个经济，是因为<em>市场用它去推断未来所有期限、所有风险类别的利率路径</em>。Mishkin 在第 7 章把这件事拆得最仔细 [1]。</p>
+        <p>本章的任务：把"目标—中介—工具"这条层级讲清楚，把 Taylor 规则从公式变成你能用的几何直觉，并让你看懂为什么 2008 之后整个货币政策的语言（forward guidance、average inflation targeting、balance sheet policy）都是被"零下限"逼出来的。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>"目标"、"中介变量"、"操作工具"是三个不同层级。请用一个例子（如 2022 年 Fed 抗通胀）把这三层串起来。</li>
+            <li>Taylor 规则不是被机械执行的，那为什么央行还要让市场知道这条规则？预期管理的逻辑是什么？</li>
+            <li>名义利率为什么不能轻易为负？2020 年 Fed 改成"平均通胀目标制"（FAIT）背后的逻辑是什么？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">目标—中介—工具：货币政策不是一个旋钮，是三层套娃</h2>
+        <p>央行做任何事之前必须先回答三个问题：(a) 我最终想要什么？(b) 我能直接观测什么？(c) 我能直接动什么？这三个问题对应三个层级。</p>
+
+        <table>
+          <thead>
+            <tr><th>层级</th><th>名称</th><th>例子</th><th>央行能否直接控制</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1（最终目标）</td><td>Goals</td><td>物价稳定 / 充分就业 / 金融稳定 / 利率稳定 / 汇率稳定</td><td>不能。央行只能影响。</td></tr>
+            <tr><td>2（中间目标）</td><td>Intermediate Targets</td><td>货币供应量（M1/M2）、长期利率、通胀预期</td><td>部分能影响，但通常不能直接控制。</td></tr>
+            <tr><td>3（操作目标）</td><td>Operating Targets</td><td>政策利率（fed funds rate / DR007）、准备金数量、汇率中间价</td><td>基本能控制——这是央行真正"动"的杠杆。</td></tr>
+            <tr><td>4（工具）</td><td>Instruments</td><td>OMO、IORB、ON RRP、再贴现、SRF、准备金率</td><td>完全控制。</td></tr>
+          </tbody>
+        </table>
+
+        <p>读 Mishkin 教材时容易把"目标"和"工具"混为一谈。<strong>它们不在同一时间尺度上</strong>：央行今天调政策利率（工具/操作目标），是为了影响未来 12–24 个月的通胀（最终目标），传导路径上还有"长期利率""资产价格""信贷条件"这些中间变量。任何一环失灵都会让传导失败。</p>
+
+        <h3>美国"双重使命"（dual mandate）特殊在哪</h3>
+        <p>1977 年 Humphrey-Hawkins 法案给 Fed 立下两个并列目标：物价稳定 + 充分就业。这在央行世界里其实是<em>少数</em>——欧央行的目标是单一的"物价稳定"，瑞士央行的目标本质上也是单一通胀目标。Mishkin (2011) 指出，双重使命在<em>正常时期</em>不构成冲突（因为长期菲利普斯曲线是垂直的，无失业-通胀权衡），但在<em>衰退期</em>会让 Fed 拥有更大的政策灵活性 [15]。</p>
+
+        <div class="pullbox idea">
+          <h4>核心洞察</h4>
+          <p>"目标"是模糊的（"物价稳定"是 2% 还是 1.5%？"充分就业"对应失业率多少？），"工具"是精确的（fed funds rate 调到 5.25%–5.50%）。<strong>这个不对称是央行沟通的痛点也是它的策略空间</strong>——央行可以根据需要松紧定义"目标"，但工具必须每次清晰公布。这就是为什么 FOMC 声明的措辞每个字都被市场拆开分析。</p>
+        </div>
+
+        <h3>多目标的不可能三角</h3>
+        <p>当央行同时盯多个目标，它就掉进了"不可能三角"的变体：</p>
+        <ul class="deep">
+          <li>稳定通胀 + 稳定就业 + 稳定汇率：基本做不到。汇率稳定需要资本管制或牺牲货币政策独立性。</li>
+          <li>稳定通胀 + 稳定资产价格：经常冲突。资产泡沫时加息会同时打掉就业。</li>
+          <li>稳定通胀 + 稳定金融体系：2008 之后被反复讨论——Bernanke 在 2007 演讲中就强调金融加速器让"稳定通胀≠稳定金融"[11]。</li>
+        </ul>
+        <p>所以央行的真正本事不是"同时实现所有目标"，而是<strong>在不同目标之间分配权重</strong>——这就是 Taylor 规则要回答的问题。</p>
+      </section>
+
+      <!-- §2 -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">政策工具：从传统三大件到 IORB/ON RRP 走廊</h2>
+        <p>1980 年代的教材里，央行工具就是三件套：公开市场操作（OMO）、再贴现窗口（discount window）、法定准备金率。Mishkin 早期版本也是这么讲的 [1]。但 2008 之后这套已经过时了——Fed 资产负债表扩到 9 万亿美金时，OMO 那种"小幅吞吐债券推动利率"的机制完全不够用。新工具上场。</p>
+
+        <h3>传统三件套</h3>
+        <table>
+          <thead>
+            <tr><th>工具</th><th>怎么用</th><th>影响什么</th><th>现状</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>公开市场操作（OMO）</td><td>Fed 在二级市场买/卖国债，注入或抽走准备金</td><td>影响隔夜利率（fed funds rate）</td><td>仍是主力，但 2008 后角色从"调准备金量"转向"调资产负债表结构"</td></tr>
+            <tr><td>再贴现窗口</td><td>商业银行向 Fed 抵押合格资产借入准备金</td><td>设定利率上限（贴现率）</td><td>边际工具，stigma 问题——银行不愿借（怕被认为流动性紧张）</td></tr>
+            <tr><td>法定准备金率</td><td>规定银行必须留存的准备金比例</td><td>影响货币乘数</td><td>美国 2020 年降至 0%；中国仍在用（RRR），是结构性调控工具</td></tr>
+          </tbody>
+        </table>
+
+        <h3>"充裕准备金"框架下的新工具</h3>
+        <p>2008 危机后 Fed 通过 QE 给银行体系灌入大量准备金，传统"小操作推动利率"的机制失效——准备金太多，OMO 微调几十亿对一个有 3 万亿超额准备金的体系毫无影响。于是 Fed 转向"利率走廊"框架：</p>
+
+        <table>
+          <thead>
+            <tr><th>工具</th><th>简称</th><th>角色</th><th>2024 年水平（示意）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Interest on Reserve Balances</td><td>IORB</td><td>给银行准备金付息——利率走廊<strong>上限</strong>附近</td><td>5.40%</td></tr>
+            <tr><td>Overnight Reverse Repo Facility</td><td>ON RRP</td><td>给货币基金等非银机构的隔夜回购利率——利率走廊<strong>下限</strong></td><td>5.30%</td></tr>
+            <tr><td>Standing Repo Facility</td><td>SRF</td><td>常备回购便利——压住利率上行尖刺</td><td>5.50%</td></tr>
+            <tr><td>Discount Window (Primary Credit)</td><td>—</td><td>最后贷款人，利率走廊"硬上限"</td><td>5.50%</td></tr>
+          </tbody>
+        </table>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 7-1 · 利率走廊与隔夜回购市场（示意，2024 中期）</p>
+          <pre class="mono" style="white-space:pre;line-height:1.45;margin:0;font-size:12.5px;">
+   利率 (%)
+   5.60 │
+        │      ╔═══ Discount Window / SRF (硬上限 5.50)
+   5.50 │  ────╫───────────────────────────────────────
+        │      ║
+   5.40 │ ─ ─ ╫─ ─ IORB (软上限 5.40) ─ ─ ─ ─ ─ ─ ─ ─
+        │      ║   ★ EFFR 5.33                    ★ OBFR 5.32
+   5.30 │ ─ ─ ╫─ ─ ON RRP (软下限 5.30) ─ ─ ─ ─ ─ ─ ─
+        │      ║
+   5.20 │      ║
+        └──────╨───────────────────────────────────────▶
+              FOMC 政策利率区间 5.25–5.50
+          </pre>
+          <p class="figure-cap">EFFR（有效联邦基金利率）和 OBFR（隔夜银行融资利率）通常在 IORB 和 ON RRP 之间运行。当市场流动性紧张利率上窜时，SRF 提供"消防栓"。这套走廊机制下，Fed 不再依赖小幅 OMO 调控利率——利率本身被两条管子"夹"住。详见 [16]。</p>
+        </div>
+
+        <h3>非常规工具（第 8 章细谈）</h3>
+        <p>2008 之后 Fed 还增加了三类非常规工具，本章只做导引：</p>
+        <ul class="deep">
+          <li><strong>大规模资产购买（QE）</strong>：通过买长期国债和 MBS 直接压低长端利率，绕过短端利率传导失灵。Bernanke 2009 NABE 演讲详细解释了这套逻辑 [13]。</li>
+          <li><strong>前瞻指引（forward guidance）</strong>：央行公开承诺未来一段时间内的政策路径，把"预期"变成显式工具。这其实就是 Mishkin (2011) 所说"危机后货币政策最重要的发明" [15]。</li>
+          <li><strong>负利率（NIRP）</strong>：欧央行、日本、瑞士曾用过。美国从未采用——Fed 认为对银行系统副作用太大。</li>
+        </ul>
+
+        <div class="pullbox note">
+          <h4>中国对照</h4>
+          <p>中国的工具组合很不一样：(1) 没有 IORB 走廊式机制——超额存款准备金利率长期 0.35%，是聋哑的下限；(2) 主力是 <strong>MLF（中期借贷便利）</strong>，央行通过它向商业银行注入 1 年期流动性，并以此引导 LPR（贷款市场报价利率）；(3) <strong>RRR（存款准备金率）</strong>仍频繁使用，2024 年仍在 7%–10% 区间——这在主要经济体里是异类；(4) 汇率约束让人行无法完全跟随 Fed——2022 年美元加息周期里人行只能小幅降息，因为大幅降会触发资本外流和人民币贬值。这是"不可能三角"在实操层面的展现。</p>
+        </div>
+      </section>
+
+      <!-- §3 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">Taylor 规则：一条让你看懂央行思维的公式</h2>
+        <p>1993 年 John Taylor 写了一篇看似简单的论文 [8]，把 1987–1992 年 Fed 的实际利率决策用一条公式拟合出来：</p>
+
+        <div class="figure" style="text-align:center;">
+          <p class="mono" style="font-size:16px;margin:0;">r = r* + π + 0.5·(π − π*) + 0.5·(y − y*)</p>
+          <p class="figure-cap" style="margin-top:10px;text-align:left;">其中：r = 建议的名义政策利率；r* = 实际中性利率（约 0.5%–1%）；π = 当前通胀率；π* = 通胀目标（通常 2%）；y = 实际产出；y* = 潜在产出。(y − y*) 是产出缺口百分比。</p>
+        </div>
+
+        <h3>几何直觉</h3>
+        <p>把公式拆开看：</p>
+        <ul class="deep">
+          <li><code>r* + π</code> 是"中性政策利率"——通胀刚好达标、经济刚好满负荷时该有的名义利率。</li>
+          <li><code>0.5·(π − π*)</code> 是<strong>通胀缺口的惩罚</strong>——通胀高于目标 1 个百分点，Fed 多加 0.5 个百分点的息。</li>
+          <li><code>0.5·(y − y*)</code> 是<strong>产出缺口的惩罚</strong>——经济过热 1 个百分点，Fed 多加 0.5 个百分点。</li>
+        </ul>
+
+        <p>系数 0.5 不是天降——Taylor 通过经验拟合发现这个权重最接近 Fed 的实际行为。后来很多学者用不同时期、不同样本重新估，系数会变（有时 0.5/0.5，有时 1.5/0.5），但<em>结构永远是这个</em>：两个缺口 + 两个权重 + 中性利率 = 政策利率建议。</p>
+
+        <table>
+          <thead>
+            <tr><th>情景</th><th>π (通胀)</th><th>π* (目标)</th><th>y−y* (产出缺口)</th><th>r* (中性)</th><th>Taylor 建议 r</th><th>解读</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>正常稳态</td><td>2%</td><td>2%</td><td>0%</td><td>0.5%</td><td>2.50%</td><td>中性利率，不松也不紧</td></tr>
+            <tr><td>2022 通胀冲击（H1）</td><td>8%</td><td>2%</td><td>+1%</td><td>0.5%</td><td>12.00%</td><td>Taylor 建议加到 12%，Fed 实际只到 5.5%——明显<em>低于</em>规则</td></tr>
+            <tr><td>2009 衰退（H1）</td><td>−0.5%</td><td>2%</td><td>−6%</td><td>0.5%</td><td>−4.25%</td><td>Taylor 建议负利率，但 ZLB 卡住——这就是 QE 上场的逻辑</td></tr>
+            <tr><td>2020 疫情冲击</td><td>1%</td><td>2%</td><td>−8%</td><td>0.5%</td><td>−3.00%</td><td>再次撞 ZLB，Fed 转向 QE + forward guidance</td></tr>
+            <tr><td>2015 加息前夜</td><td>0.5%</td><td>2%</td><td>−1%</td><td>0.5%</td><td>−0.75%</td><td>规则建议仍负，但 Fed 选择"提前正常化"——相机决策超过规则</td></tr>
+          </tbody>
+        </table>
+
+        <p>看这张表，你能立刻发现：<strong>Fed 几乎从来不机械执行 Taylor 规则</strong>。Taylor 本人都说不能机械——规则是<em>沟通和参照</em>，不是约束 [8]。San Francisco Fed 的 Doctor Econ 专栏说得更直接：Taylor 规则的价值在于它"给市场提供了一个可验证的政策框架" [18]。</p>
+
+        <h3>为什么 Fed 还要让市场知道这条规则</h3>
+        <p>Fed Board 网站专门有一个页面叫 "Policy Rules and How Policymakers Use Them" [16]——这件事本身就告诉你 Taylor 规则的真正功能：<strong>预期锚</strong>。市场知道规则的存在，就能用它去预测下一次 FOMC 会议大致方向。这条预期一旦稳定，长端利率、汇率、资产价格就会提前调整，<em>不用央行真的动手</em>。这就是货币政策"通过预期放大"的核心机制。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己：反击"加息抑制通胀"的线性叙事</h4>
+          <p>你大概率以为流程是：<em>Fed 加息 → 借贷成本上升 → 总需求下降 → 通胀下降</em>。这条链<strong>每一环都有滞后和漏点</strong>：(1) 加息不直接传到房贷利率——长端利率取决于市场对未来短端的预期，如果市场认为加息会被很快回撤，长端反而不动；(2) 加息会推高美元，进口品变便宜，<em>反而</em>抑制部分通胀，但也打击出口；(3) 加息提高存款利率，老年人和富裕家庭的利息收入增加——这部分人边际消费倾向不一定低；(4) 资产价格反应往往领先于实体——FOMC 还没开会，股市已经在定价"未来 18 个月的累计加息预期"。学不会区分"利率变动"和"预期变动"，你永远读不懂 Fed 声明。</p>
+        </div>
+      </section>
+
+      <!-- §4 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">通胀目标制与央行独立性：为什么"承诺"是货币政策的核心资产</h2>
+        <p>Mishkin 是<strong>通胀目标制（inflation targeting, IT）</strong>的旗帜性倡导者——他的 2011 NBER WP "Monetary Policy Strategy: Lessons from the Crisis" 系统论述了这个框架在危机前后的演化 [15]。理解 IT 的关键，是先理解它要解决的核心问题：<strong>动态不一致（time inconsistency）</strong>。</p>
+
+        <h3>动态不一致问题</h3>
+        <p>Kydland 和 Prescott 1977 年（Mishkin 教材中段引用）证明了一个让经济学界震动的结论：在没有承诺机制的情况下，<em>最优政策本身是不可信的</em>。考虑这个简化故事：</p>
+        <ol class="deep">
+          <li>央行宣布"通胀目标 2%"。企业和工会据此设定工资合同——签了 2% 通胀预期下的薪资。</li>
+          <li>工资合同一旦签订，央行突然有动机<em>偏离</em>承诺——制造一个意外通胀（比如 4%），这样实际工资下降，就业短期上升，央行赚到"通胀-就业"权衡的便宜。</li>
+          <li>但企业和工会不傻——他们预料到央行会作弊，所以一开始就<em>不</em>相信 2% 目标，签合同时就预期 4% 通胀。</li>
+          <li>均衡结果：通胀稳定在 4%，但就业没有任何额外收益——央行做了所有坏事，没拿到任何好处。</li>
+        </ol>
+        <p>这就是动态不一致：<strong>最优的短期政策破坏长期承诺的可信度，最终让所有人都更糟</strong>。</p>
+
+        <h3>解决方案：制度化承诺</h3>
+        <p>解决动态不一致的办法不是"让央行更克制"——而是<em>剥夺央行作弊的能力</em>。这通过两件事做到：</p>
+        <ul class="deep">
+          <li><strong>央行独立性</strong>：把央行从财政部 / 政府那里独立出来，让政治家无法逼央行"放水救经济"。Fed 的双重独立设计（FOMC 投票成员任期 14 年、不可解雇）就是这个逻辑的体现。</li>
+          <li><strong>明确数值目标 + 公开透明</strong>：写死 2% 通胀目标，每次会议公开 Summary of Economic Projections（SEP），让市场能验证央行说和做是否一致——这是 IT 框架的精髓。</li>
+        </ul>
+
+        <table>
+          <thead>
+            <tr><th>制度安排</th><th>国家 / 体系</th><th>独立性</th><th>透明度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>显式通胀目标制 + 高独立性</td><td>新西兰（1990 首创）、加拿大、英国、澳大利亚</td><td>高</td><td>高</td></tr>
+            <tr><td>隐式目标 + 高独立性</td><td>美国（Fed，2012 才正式宣布 2% 目标）、欧元区（ECB）</td><td>高</td><td>中-高</td></tr>
+            <tr><td>多目标 + 受政府较强影响</td><td>中国（PBoC）、印度（2016 前）</td><td>中-低</td><td>中</td></tr>
+            <tr><td>钉住汇率</td><td>香港、丹麦、海湾国家</td><td>放弃货币政策独立性换取汇率稳定</td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <p>新西兰 1990 年是世界上第一个正式采用 IT 的国家，到 2024 年有 40+ 个经济体跟进。Fed 一直在用"隐式" IT，2012 年 Bernanke 任内才把 2% 目标公开化——这本身就是"承诺"在制度层面的进化。</p>
+
+        <div class="pullbox idea">
+          <h4>核心洞察：预期管理 = 货币政策的真正杠杆</h4>
+          <p>把上面整章串起来——Taylor 规则、IT、独立性、forward guidance——本质上都是同一件事的不同面：<strong>央行手里的"利率"是一把小杠杆，但通过"管理预期"可以撬动整个经济的资产定价</strong>。这就是为什么 Powell 在 FOMC 新闻发布会上说错一个字（比如把 "soon" 换成 "carefully"）能引起标普 500 在 30 秒内波动 2%——市场重新定价的不是当前利率，而是<em>未来 24 个月的预期路径</em>。</p>
+        </div>
+      </section>
+
+      <!-- §5 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">传导渠道：利率只是入口，影响落点在五条路上</h2>
+        <p>政策利率调一下，影响怎么扩散到实体经济？Mishkin 把传导拆成五条渠道。本章只做导引——信贷渠道留到第 8 章和 Bernanke-Gertler 1995 一起细谈 [9]。</p>
+
+        <table>
+          <thead>
+            <tr><th>渠道</th><th>机制</th><th>典型证据</th><th>本章重点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>利率渠道</td><td>政策利率 → 长端利率 → 借贷成本 → 投资/消费</td><td>教科书主线，IS-LM 框架</td><td>★ 主要</td></tr>
+            <tr><td>汇率渠道</td><td>加息 → 本币升值 → 出口下降 / 进口便宜</td><td>开放经济常态</td><td>★ 次要</td></tr>
+            <tr><td>资产价格渠道</td><td>利率 → 股价/房价 → 财富效应 → 消费</td><td>Tobin's q 模型</td><td>★ 次要</td></tr>
+            <tr><td>信贷渠道（银行借贷 + 资产负债表）</td><td>加息 → 银行净值/借款人净值下降 → 信贷紧缩放大</td><td>BGG 1999 金融加速器 [10]</td><td>留到第 8 章</td></tr>
+            <tr><td>预期 / 沟通渠道</td><td>央行声明 → 市场重定价 → 立即生效</td><td>2008 后越来越主导</td><td>★ 关键</td></tr>
+          </tbody>
+        </table>
+
+        <h3>为什么"预期渠道"在 2008 之后变得主导</h3>
+        <p>传统利率渠道有个致命问题：<strong>时滞</strong>。从 Fed 加息到 GDP 受影响，平均 12–18 个月。这意味着如果央行只依赖利率渠道，它<em>永远在追逐去年的通胀</em>，而不是预防明年的。</p>
+        <p>但预期渠道几乎是<em>瞬时</em>的——Powell 一句话，30 秒内 trillion 级别的资产重定价完成，影响信贷条件、企业资本开支、家庭购房决策——<em>当天就开始</em>。这就是为什么 Bernanke 在 2009 LSE 演讲中反复强调"clear communication is itself a policy instrument" [12]。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 7-2 · 五条渠道的"传导速度"对比（示意）</p>
+          <div class="bar-row"><span>预期渠道</span><div class="bar" style="width:95%"></div><span>分钟级</span></div>
+          <div class="bar-row"><span>资产价格</span><div class="bar alt" style="width:75%"></div><span>天级</span></div>
+          <div class="bar-row"><span>汇率渠道</span><div class="bar alt" style="width:60%"></div><span>周级</span></div>
+          <div class="bar-row"><span>利率渠道</span><div class="bar alt2" style="width:40%"></div><span>月-季度级</span></div>
+          <div class="bar-row"><span>信贷渠道</span><div class="bar alt2" style="width:30%"></div><span>季度-年级</span></div>
+          <p class="figure-cap">2008 后央行重心从"调利率"转向"管预期"——本质上是从慢渠道转向快渠道。这也解释了为什么 Mishkin (2011) 把 forward guidance 列为危机后货币政策最重要的工具升级 [15]。</p>
+        </div>
+
+        <p>但注意——<em>预期渠道不是免费的</em>。它的有效性取决于央行<strong>承诺的可信度</strong>。如果央行频繁出尔反尔，市场就会折现 forward guidance 的信息含量，预期渠道立刻萎缩。这就把我们带回第 4 节的"动态不一致"——独立性 + 透明度 + 历史信用，是预期渠道能存在的前提。</p>
+      </section>
+
+      <!-- §6 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">零下限（ZLB）与 FAIT：当工具撞到底，框架必须升级</h2>
+        <p>为什么名义利率不能轻易为负？</p>
+        <p>因为现金的存在。如果银行存款利率是 −2%，理性人会取出现金放保险柜——名义收益率 0%——这就是名义利率的"下限"。理论上你可以惩罚持有现金（征收持有税、限制大额现金流通），实践中只有瑞士、欧央行、日本等小幅试过 −0.5% 到 −0.75%，效果有争议、副作用明显（银行盈利能力受损、储蓄行为扭曲）。</p>
+        <p>美国 Fed 从未跨过 ZLB，但两次<em>撞上</em> ZLB：2008–2015、2020–2022。撞 ZLB 意味着 Taylor 规则建议的政策利率（如 §3 那张表中 −4.25%、−3%）<em>无法实施</em>——常规工具失效。</p>
+
+        <h3>ZLB 时怎么办</h3>
+        <ol class="deep">
+          <li><strong>QE</strong>——直接买长端国债 / MBS，绕过短端利率传导。Bernanke 2009 LSE 演讲对此做了系统论证 [12]。</li>
+          <li><strong>Forward guidance</strong>——承诺"利率会保持低位较长时间"，把<em>未来的</em>短端利率预期压下来，从而压低当前长端利率。</li>
+          <li><strong>Yield curve control（YCC）</strong>——直接设定长端利率目标（日本 2016 起用过）。</li>
+          <li><strong>财政-货币协调</strong>——危机时只靠货币政策不够，需要财政扩张配合，否则陷入 Krugman 所说"流动性陷阱"。</li>
+        </ol>
+
+        <h3>2020 年 FAIT：框架的根本性升级</h3>
+        <p>2020 年 8 月，Powell 在 Jackson Hole 宣布 Fed 转向<strong>平均通胀目标制（Flexible Average Inflation Targeting, FAIT）</strong>——这是 Fed 历史上罕见的政策框架级变更。</p>
+
+        <table>
+          <thead>
+            <tr><th>维度</th><th>传统 IT</th><th>FAIT</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>目标</td><td>当前通胀 = 2%</td><td>一段时期的<em>平均</em>通胀 = 2%</td></tr>
+            <tr><td>低通胀后的行为</td><td>仍盯 2%，对称回归</td><td>允许通胀<em>暂时</em>超过 2% 来补偿之前的低于</td></tr>
+            <tr><td>预期管理含义</td><td>对称、机械</td><td>非对称、需要更多沟通</td></tr>
+            <tr><td>动机</td><td>常态化的稳态</td><td>对抗 ZLB——通过承诺"低通胀后允许过热"来锚定通胀预期</td></tr>
+          </tbody>
+        </table>
+
+        <p>FAIT 的核心逻辑是：如果 ZLB 时段通胀长期低于 2%，传统 IT 会让通胀<em>预期</em>滑向 1% 甚至更低，名义利率中枢跟着下移，未来再撞 ZLB 的概率上升——形成恶性循环（这正是日本 1990s 以来的处境）。FAIT 通过"承诺允许超调"打破这个循环。Mishkin (2011) 之前就预见到这个方向 [15]。</p>
+
+        <p>但 FAIT 在 2021–2022 通胀冲击中被证明<em>有副作用</em>——Fed 因承诺"暂时超调可接受"，在通胀已经明显超过 2% 时仍然按兵不动，最终被迫超大幅度加息追赶。这是框架级别的代价。截至 2026 年 Fed 仍在内部讨论 FAIT 是否需要再次修订。</p>
+
+        <div class="pullbox note">
+          <h4>中国对照：没有 ZLB，但有别的约束</h4>
+          <p>中国从未触及 ZLB——7 天逆回购利率 2024 年仍在 1.5%–2.0% 区间。但人行受三类约束：(1) <strong>汇率</strong>——降息过快会触发资本外流，2015–2016 经验深刻；(2) <strong>资产价格</strong>——降息会刺激房地产，与"房住不炒"的结构政策冲突；(3) <strong>银行净息差</strong>——商业银行净息差 2024 年已跌至 1.5% 历史低位，再降会冲击银行系统。这三类约束让人行的"操作空间"看似比 Fed 大（远未到 ZLB），实际<em>政策利率的实际下限</em>可能也只低 100-150bp。框架不同，但"工具用完"的问题各有各的版本。</p>
+        </div>
+      </section>
+
+      <!-- §7 -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">三条贯穿本章的原则——记住这三条，下次读 FOMC 声明你会换一个眼神</h2>
+
+        <h3>原则一：目标—中介—工具是三个时间尺度，不要搞混</h3>
+        <p>政策利率今天可以精确控制，但通胀目标的实现要 12–24 个月。读 FOMC 声明时，要分开看："今天调利率"是工具语言，"我们对通胀回到 2% 有信心"是目标语言——后者比前者更重要。</p>
+
+        <h3>原则二：Taylor 规则不是约束，是沟通锚</h3>
+        <p>没有央行机械执行 Taylor 规则。但所有主流央行的 communication 都隐含使用它。这意味着市场用 Taylor 规则去预测下一次决议方向，央行用<em>偏离规则的方向和幅度</em>来传递信号——例如"我们目前比 Taylor 规则更鸽派，因为关注金融稳定"。这条信号路径比利率本身更重要 [16][18]。</p>
+
+        <h3>原则三：预期管理是货币政策的真正杠杆</h3>
+        <p>2008 之后，央行已经从"调利率的机构"变成"管理预期的机构"。Powell 在 FOMC 后的新闻发布会上每个字都有数千亿美元的资产在赌他下一句怎么说。这不是央行选择——这是当工具撞 ZLB、传导渠道时滞过长之后<em>被迫的</em>升级。Mishkin (2011) 把这条总结为"危机给我们的最大教训"[15]。</p>
+
+        <div class="pullbox idea">
+          <h4>本章 → 下一章的接力</h4>
+          <p>下一章（ch8 危机与非常规货币政策）会把"预期渠道"和"信贷渠道"在 2008 危机时的具体故事展开——QE 的资产负债表机制、forward guidance 的多代演化、Bernanke-Gertler 信贷渠道的金融加速器 [9][10]，以及 Reinhart-Rogoff 800 年危机数据给我们的元教训 [14]。本章是"正常时期框架"，下一章是"框架被打破时怎么办"。</p>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · 用 Taylor 规则给当前 Fed 算个分</h4>
+          <p>查询 2026 年 4 月（最新一次完整月）的美国 CPI 同比、PCE 同比、失业率以及 CBO 估计的产出缺口。代入 Taylor 规则（取 r* = 0.5%，π* = 2%，权重 0.5/0.5）算出"规则建议利率"。再查询当前的 fed funds target range，计算偏离值。然后回答：偏离的方向（鸽派/鹰派）合理吗？给出 3 条 Fed 可能解释偏离的官方话术（如 "data dependent"、"金融稳定考虑"、"通胀路径下行"）。</p>
+          <textarea placeholder="数据：π = __%, y−y* = __%, Taylor 建议 r = __%, 实际 r = __%, 偏离 = __%, 解读……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 论证"无承诺机制下，最优政策也不可信"</h4>
+          <p>用第 4 节的动态不一致逻辑，构造一个简化的故事：央行希望通胀 = 2%，企业根据央行承诺签 12 个月工资合同。然后回答：(a) 如果央行没有任何承诺机制，均衡通胀会是多少？为什么？(b) 加上"央行独立性"后，均衡通胀会变化吗？为什么？(c) 加上"明确公开 2% 目标 + 季度透明度报告"后呢？(d) 把这三个均衡按"福利水平"排序，并解释为什么"承诺机制"本身有价值——即使央行"实际"行为不变。</p>
+          <textarea placeholder="(a) 无承诺均衡：…… (b) 加独立性：…… (c) 加透明度：…… (d) 福利排序：……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 识别预期管理的语言</h4>
+          <p>找一份最近的 FOMC 声明（federalreserve.gov 上有完整存档）或人行《货币政策执行报告》节选。逐句精读，标出<strong>至少 3 处</strong>预期管理的语言——常见模板包括："data dependent"、"will assess incoming information"、"将保持流动性合理充裕"、"稳健中性"、"committee anticipates"、"a range of considerations"。对每一处，回答：这句话<em>没明说</em>什么？它给市场留下了什么解读空间？如果用更精确的语言改写（如"如果 π > 3% 则加息 25bp"），政策灵活性会损失什么？</p>
+          <textarea placeholder="语句 1: …… 没明说: …… 灵活性价值: …… 语句 2: …… 语句 3: ……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 4 · IT vs FAIT 的逻辑论证</h4>
+          <p>论证 2020 年 Fed 从传统 IT 转向 FAIT 的核心逻辑（提示：与 ZLB 的关系）。回答三个问题：(a) 为什么传统 IT 在 ZLB 时段会让通胀预期持续下行？(b) FAIT 承诺"低通胀后允许超调"如何解决这个问题？(c) 2021–2022 的高通胀经验是否证伪了 FAIT？或者只是<em>实施</em>层面的问题？给出你的判断，并预测 2026 年之后 Fed 是否会再次修订框架。参考 Mishkin (2011) [15] 关于危机后框架升级的论述。</p>
+          <textarea placeholder="(a) ZLB 下传统 IT 的问题…… (b) FAIT 的解决路径…… (c) 2021–2022 经验解读…… 我的判断……"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 关于"目标—中介—工具"层级，下列哪个说法<strong>错误</strong>？</summary>
+          <p>A. 央行可以精确控制"工具"（如 IORB 利率水平），但只能影响"最终目标"（如通胀）。<br>B. 中间目标（如长期利率、通胀预期）是央行从工具到目标传导链上的可观测变量。<br>C. 美国的"双重使命"包括物价稳定和充分就业。<br>D. 在 ZLB 状态下，工具失效意味着央行必须放弃所有最终目标。</p>
+          <div class="answer"><strong>正确答案：D。</strong>ZLB 让<em>传统工具</em>失效，但不意味着放弃目标——这正是 QE、forward guidance、FAIT 这些"框架升级"的意义所在。Mishkin (2011) [15] 系统论述了这一点。A/B/C 都是教材标准内容。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. Taylor 规则在央行实操中的真实角色是？</summary>
+          <p>A. 央行必须机械执行，否则通胀预期会失控。<br>B. 规则是央行的<em>沟通锚</em>和市场的<em>参考</em>，央行经常相机偏离，但偏离方向和幅度本身就是政策信号。<br>C. 规则只是学术练习，央行内部从不参考。<br>D. 规则只用于发达经济体，新兴市场不适用。</p>
+          <div class="answer"><strong>正确答案：B。</strong>Taylor 本人和 Fed Board 网站都明确说明这一点 [8][16]——规则不是约束，是参照系。央行用偏离规则的方向传递"我们更关注什么"的信号。San Francisco Fed Doctor Econ 专栏 [18] 也把这条作为入门解释的核心。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. 央行独立性的核心理论依据是什么？</summary>
+          <p>A. 央行官员比政客更聪明。<br>B. 央行有专业知识，政客没有。<br>C. 动态不一致问题——无承诺机制下，央行有事后偏离最优政策的动机，最终让所有人更糟；独立性是制度化的承诺机制。<br>D. 中央银行历史上一直是独立的。</p>
+          <div class="answer"><strong>正确答案：C。</strong>这是 Kydland-Prescott 1977 / Barro-Gordon 1983 的核心贡献，也是 Mishkin (2011) [15] 论证现代央行框架的理论基石。独立性不是因为央行"道德更高"，而是<em>剥夺央行作弊的能力</em>，从而让承诺可信。这是货币政策最反直觉的核心洞察之一。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 关于零下限（ZLB），下列哪个说法最准确？</summary>
+          <p>A. 名义利率不能为负，因为这违反数学定理。<br>B. 名义利率可以略微为负（瑞士、欧央行做过），但<strong>不能大幅为负</strong>，因为持有现金的存在（取出现金 = 0% 名义收益）形成事实下限。<br>C. ZLB 只是理论概念，实践中从未发生。<br>D. 中国和美国都长期处于 ZLB 状态。</p>
+          <div class="answer"><strong>正确答案：B。</strong>名义利率的下限来自<em>现金的存在</em>——理性人会取出现金避免负利率。瑞士、欧央行、日本曾把利率压到 −0.5% 到 −0.75%，但效果有限、副作用明显。Fed 从未跨过 ZLB。中国从未触及（2024 年 7 天逆回购仍 1.5%+）。Bernanke 2009 LSE 演讲 [12] 详细讨论了 ZLB 时的非常规工具选择。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q5. "预期渠道"为什么在 2008 之后变得越来越关键？</summary>
+          <p>A. 因为央行官员变得更喜欢演讲。<br>B. 因为传统利率渠道时滞过长（12–18 个月）、ZLB 时常规工具失效，央行必须用 forward guidance 等"管理预期"的工具来即时影响金融条件——这是从"慢渠道"被迫转向"快渠道"。<br>C. 因为社交媒体让信息传播更快。<br>D. 因为 Bernanke 个人喜欢学术研究。</p>
+          <div class="answer"><strong>正确答案：B。</strong>核心机制是<em>时滞</em>和<em>ZLB</em> 两个约束共同推动的——这正是 Mishkin (2011) [15] 总结的"危机给我们最大教训"。当工具撞底、传导太慢时，央行只剩下"用语言操纵预期"这一条路。Bernanke 2009 LSE 演讲 [12] 把 clear communication 明确列为"a policy instrument in itself"。理解这一点是看懂 2008 后整个货币政策语言革命的钥匙。</div>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版第 15–16 章 "货币政策的目标、工具与策略"）。</li>
+          <li><span class="tag">实证</span>[8] Taylor, J.B. (1993). "Discretion versus Policy Rules in Practice." <em>Carnegie-Rochester Conference Series on Public Policy</em> 39: 195–214.</li>
+          <li><span class="tag">案例</span>[12] Bernanke, B.S. (2009). "The Crisis and the Policy Response." Stamp Lecture, LSE, January 13.</li>
+          <li><span class="tag">实证</span>[15] Mishkin, F.S. (2011). "Monetary Policy Strategy: Lessons from the Crisis." NBER Working Paper 16755.</li>
+          <li><span class="tag">延伸</span>[16] Federal Reserve Board. "Policy Rules and How Policymakers Use Them." federalreserve.gov.</li>
+          <li><span class="tag">延伸</span>[18] San Francisco Fed. "What is Taylor's Rule?" Doctor Econ (1998).</li>
+          <li><span class="tag">延伸</span>[19] Federal Reserve History. "The Great Recession and Its Aftermath."</li>
+          <li><span class="tag">案例</span>[11] Bernanke, B.S. (2007). "The Financial Accelerator and the Credit Channel." Speech, Atlanta Fed.</li>
+          <li><span class="tag">理论</span>[9] Bernanke, B.S. &amp; Gertler, M. (1995). "Inside the Black Box: The Credit Channel of Monetary Policy Transmission." <em>JEP</em> 9(4): 27–48.（导引，第 8 章细谈）</li>
+          <li><span class="tag">理论</span>[10] Bernanke, B.S., Gertler, M. &amp; Gilchrist, S. (1999). "The Financial Accelerator in a Quantitative Business Cycle Framework." <em>Handbook of Macroeconomics</em>, Vol. 1C.（导引，第 8 章细谈）</li>
+          <li><span class="tag">案例</span>[13] Bernanke, B.S. (2009). "Federal Reserve Policies to Ease Credit and Their Implications for the Fed's Balance Sheet." NABE speech, February 18.</li>
+          <li><span class="tag">案例</span>[14] Reinhart, C.M. &amp; Rogoff, K.S. (2009). <em>This Time Is Different: Eight Centuries of Financial Folly</em>. Princeton University Press.（前瞻引用，第 8 章重点用）</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 8 章把 2008 危机时常规框架被打破后的非常规工具（QE 的三代、forward guidance 的多代演化、信贷渠道与金融加速器）系统展开。本章是"正常时期框架"，下一章是"框架被打破时的应对手册"。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

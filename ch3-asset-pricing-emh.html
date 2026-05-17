@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资产价格与有效市场 — Mishkin 货银金融市场 深读</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --ink: #232323;
+      --muted: #6f6a61;
+      --line: #ded7c9;
+      --accent: #236467;
+      --accent-2: #b55e3b;
+      --challenge: #8a2c2c;
+      --soft: #e9f0ed;
+      --mark: #f4dfb3;
+      --code-bg: #1f2630;
+      --code-ink: #e8e3d3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-2); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      background: #efebe0;
+    }
+
+    .crumb {
+      margin: 0 0 4px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .ch-num {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--challenge);
+    }
+
+    .ch-title {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .ch-sub {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav { display: grid; gap: 4px; }
+
+    nav a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #34302a;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: var(--paper); outline: 1px solid var(--line); }
+    nav a .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 64px) 96px;
+      max-width: 920px;
+    }
+
+    h1.lead {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-style: italic;
+      color: #2e3b3a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 13.5px;
+    }
+
+    section.unit {
+      margin: 56px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2.unit-h {
+      margin: 4px 0 14px;
+      font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    p { margin: 10px 0; }
+
+    .pullbox {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .pullbox.warn { border-left: 4px solid var(--challenge); background: #fbf3f1; }
+    .pullbox.idea { border-left: 4px solid var(--accent); background: var(--soft); }
+    .pullbox.note { border-left: 4px solid var(--mark); background: #fff7e5; }
+
+    .pullbox h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .pullbox.warn h4 { color: var(--challenge); }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efebe0;
+      font-weight: 700;
+      color: #34302a;
+    }
+
+    tbody tr:nth-child(odd) { background: var(--paper); }
+    tbody tr:nth-child(even) { background: #fbf7ed; }
+
+    ol.deep, ul.deep { padding-left: 22px; }
+    ol.deep li, ul.deep li { margin: 8px 0; }
+
+    .figure {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .figure-cap { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    /* simple bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 80px;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .bar { height: 14px; border-radius: 3px; background: var(--accent); }
+    .bar.alt { background: var(--accent-2); }
+    .bar.alt2 { background: var(--challenge); }
+
+    .exercise {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: #f3f8f6;
+    }
+    .exercise h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .exercise textarea, .exercise input[type=text] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    .exercise textarea { min-height: 70px; resize: vertical; }
+
+    details.quiz {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    details.quiz summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    details.quiz summary::-webkit-details-marker { display: none; }
+    details.quiz summary::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    details.quiz[open] summary::before { content: "▾ "; }
+    details.quiz .answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #2e3b3a;
+    }
+    details.quiz .answer strong { color: var(--accent); }
+
+    .citations {
+      margin: 56px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .citations h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .citations ol { padding-left: 22px; }
+    .citations li { margin: 6px 0; }
+    .citations .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 3px;
+      background: #efebe0;
+      color: #34302a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    @media (max-width: 880px) {
+      .layout { display: block; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      nav { grid-template-columns: 1fr; }
+      main { padding: 28px 18px 64px; }
+      .bar-row { grid-template-columns: 110px 1fr 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="crumb">Money · Banking · Markets</p>
+      <p class="ch-num">03</p>
+      <p class="ch-title">资产价格与有效市场</p>
+      <p class="ch-sub">Rational expectations, EMH, behavioral finance</p>
+      <nav aria-label="本章目录">
+        <a href="#s0"><span class="num">§0</span><span>Framing</span></a>
+        <a href="#s1"><span class="num">§1</span><span>资产定价方程与 Gordon 模型</span></a>
+        <a href="#s2"><span class="num">§2</span><span>理性预期：EMH 的隐性前提</span></a>
+        <a href="#s3"><span class="num">§3</span><span>EMH 三种形式</span></a>
+        <a href="#s4"><span class="num">§4</span><span>异象：撼动 EMH 的证据</span></a>
+        <a href="#s5"><span class="num">§5</span><span>行为金融与限制套利</span></a>
+        <a href="#s6"><span class="num">§6</span><span>EMH 的务实版：投资者与监管</span></a>
+        <a href="#s7"><span class="num">§7</span><span>三条原则</span></a>
+        <a href="#ex"><span class="num">▣</span><span>反思练习</span></a>
+        <a href="#qz"><span class="num">?</span><span>自检 Quiz</span></a>
+        <a href="#cite"><span class="num">§</span><span>参考与延伸</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <p class="crumb" style="margin:0;">Chapter 3 · The Economics of Money, Banking, and Financial Markets</p>
+      <h1 class="lead">你打不过市场——也不代表市场是对的。</h1>
+      <p class="lead-sub">教材给你 EMH 像数学定理一样列出来。但 50 年实证之后，连 Fama 自己也承认这套理论"漂亮但部分失效"。你必须同时握住这两个事实。</p>
+
+      <div class="quote">
+        理论的吸引力在于简洁；理论的代价在于它会让你忘记自己用的是模型，不是世界。EMH 是一个工程上极有用的近似——和"地球是球形"一样有用——但它从来不是终点。
+        <cite>— 改写自 Shiller 2003 对 EMH 50 年回顾的核心论调 [7]</cite>
+      </div>
+
+      <!-- §0 Framing -->
+      <section class="unit" id="s0">
+        <p class="unit-eyebrow">§0 · Framing</p>
+        <h2 class="unit-h">为什么这章是金融教育的"水陆分界线"</h2>
+        <p>第 2 章把利率拆成三个维度后，你已经会用现值思维看债券。第 3 章把这套思维推到股票、房产、加密资产、外汇——本质上推到一切"未来现金流不确定"的东西。</p>
+        <p>但 Mishkin 这章有一个隐藏的政治问题：<strong>它用一种过于干净的方式呈现 EMH</strong>。书里给你的版本，是 Fama 1970 那个"理性预期 + 信息完美嵌入价格"的优雅模型 [6]——但教材没有花同等篇幅告诉你：这套理论自 1981 年起就被 Shiller 的过度波动检验、行为金融学派、以及 2000 互联网泡沫、2008 房地产泡沫、2021 meme 股反复扎得千疮百孔 [7]。</p>
+        <p>你的任务不是选边站。EMH 不是"对/错"二选一，它是一个<em>近似</em>。一个在大部分时间、对大部分人有用的近似。你需要弄清楚：什么时候这个近似工作得很好（你想跑赢指数的时候），什么时候它崩溃（系统性泡沫、流动性挤兑、政策剧变）。</p>
+        <div class="pullbox warn">
+          <h4>本章你必须能回答的问题</h4>
+          <ol class="deep" style="margin:0;">
+            <li>Gordon Growth Model 假设 g &lt; r。如果某只股票的市场隐含 g 接近 r，价格说明了什么？你为什么应该警觉？</li>
+            <li>"市场是有效的"和"我能跑赢市场"——为什么这两个命题的真假可以独立？请用<em>限制套利</em>解释。</li>
+            <li>2008 之前 Fed 主流观点是"不要主动戳泡沫，事后救就行"。2008 之后这条立场彻底翻转。资产价格的有效性问题如何撬动了央行的整个工具箱？</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §1 -->
+      <section class="unit" id="s1">
+        <p class="unit-eyebrow">§1</p>
+        <h2 class="unit-h">资产定价的基本方程——以及为什么股票总是最难定价的那一个</h2>
+        <p>任何资产的价格都是它<strong>未来现金流的折现总和</strong>。这是金融最不可让步的公理之一：</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 3-1 · 通用现值定价</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:13.5px;">
+P₀ = Σ [ CFₜ / (1 + r)ᵗ ]    其中 t = 1, 2, ..., ∞
+
+CFₜ : 第 t 期预期现金流（净额）
+r   : 风险调整后的折现率（≈ 无风险利率 + 风险溢价）
+P₀  : 今天的"基本面价值"
+          </pre>
+          <p class="figure-cap">这条公式适用于债券、股票、房产、专利、矿权。差别只在 CFₜ 和 r 的可识别程度。</p>
+        </div>
+
+        <p>债券好定价：CFₜ（票息）写在合同里，r 由市场利率 + 信用利差给出。<em>债券是数学题</em>。但股票完全不同——CFₜ 是未来不确定的股息或自由现金流，没有合同保证；更要命的是，<strong>股票没有明确的终端价值</strong>，理论上要折现到永远。</p>
+
+        <h3>Gordon Growth Model：把"永远"变成一个数</h3>
+        <p>为了让这个无穷级数能写下来，金融学最常用的偷懒方式是假设：股息以恒定速率 g 永续增长。代入级数化简后得到 Gordon 增长模型（Gordon Growth Model，又叫永续股利贴现）：</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">公式 3-2 · Gordon Growth Model</p>
+          <pre class="mono" style="white-space:pre-wrap;line-height:1.55;margin:0;font-size:13.5px;">
+P₀ = D₁ / (r − g)
+
+D₁ : 下一期预期股息
+r  : 必要回报率（风险调整折现率）
+g  : 股息永续增长率
+前提：g &lt; r （否则分母 ≤ 0，价格发散到无穷）
+          </pre>
+          <p class="figure-cap">这是 Mishkin 教材第 7 章的核心定价工具。形式简单，<em>但每个参数都是一个争论现场</em>。</p>
+        </div>
+
+        <p>"g 必须 &lt; r" 这条限制看起来像数学技术细节，其实是一条<strong>经济学的硬约束</strong>：如果一家公司的预期增长率永续超过它的融资成本，它的现值会发散到无穷——意味着任何价格都"便宜"。这是泡沫语言的数学表达。每次你听到"这家公司能改变世界、估值无上限"的故事，背后都是有人在偷偷把 g 推到接近甚至高于 r。</p>
+
+        <h3>价格对 r 和 g 的极端敏感性</h3>
+        <p>来做一个具体的演算。设 D₁ = 2 元，初始 r = 8%，g = 4%：</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">表 3-1 · Gordon Model 敏感性（D₁ = 2 元）</p>
+          <table style="margin:8px 0;">
+            <thead><tr><th>情形</th><th>r</th><th>g</th><th>P₀ = D₁/(r−g)</th><th>相对基准</th></tr></thead>
+            <tbody>
+              <tr><td>基准</td><td>8%</td><td>4%</td><td>50.0 元</td><td>—</td></tr>
+              <tr><td>r 上调 1pp</td><td>9%</td><td>4%</td><td>40.0 元</td><td>−20%</td></tr>
+              <tr><td>r 下调 1pp</td><td>7%</td><td>4%</td><td>66.7 元</td><td>+33%</td></tr>
+              <tr><td>g 上调 1pp</td><td>8%</td><td>5%</td><td>66.7 元</td><td>+33%</td></tr>
+              <tr><td>g 下调 1pp</td><td>8%</td><td>3%</td><td>40.0 元</td><td>−20%</td></tr>
+              <tr><td>"故事股"</td><td>8%</td><td>7%</td><td>200.0 元</td><td>+300%</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-cap">注意最后一行：g 从 4% 提到 7%，分母从 4% 缩到 1%，价格放大 4 倍。<em>分母越接近 0，估值越像火药桶</em>。</p>
+        </div>
+
+        <div class="pullbox idea">
+          <h4>核心洞察</h4>
+          <p>Gordon 模型不是"用来算股价"的——它是用来<strong>反推市场在隐含什么</strong>的。当你看到 P₀ = 200，D₁ = 2，r 取 8%，就知道市场在赌 g ≈ 7%（接近 r）。然后你问自己：这家公司真能永续 7% 增长？还是市场进入了 g → r 的危险地带？这是巴菲特和投机者之间的差别——前者把模型反过来用。</p>
+        </div>
+
+        <p>顺便提一句：r 不是固定的"市场利率"。它至少含三块——无风险利率（第 2 章拆过）、股权风险溢价、个股 β 调整。任何一块变化都会让定价摆动。这就是为什么 Fed 加息 25 bp 能让纳指跌 3% ——不是因为公司基本面变了，而是<em>分母变了</em>。</p>
+      </section>
+
+      <!-- §2 -->
+      <section class="unit" id="s2">
+        <p class="unit-eyebrow">§2</p>
+        <h2 class="unit-h">理性预期：你以为它说的是"人人理性"，其实不是</h2>
+        <p>EMH 不是凭空成立的。它依赖一个更深层的假设——<strong>理性预期（rational expectations）</strong>。1970 年代 Lucas 等人把它从凯恩斯主义的废墟里抢救出来，让整个宏观和金融教科书都被它改写。</p>
+        <p>Mishkin 教材会给你一个精确的定义。我们重新写一遍，去掉术语糖：</p>
+
+        <div class="pullbox idea">
+          <h4>理性预期的真正含义</h4>
+          <p>个体对未来某变量的预期 = 在给定所有可得信息条件下，对该变量的<em>最优预测</em>（数学期望）。<br>这意味着预期误差应当：(a) 平均为零（无系统性偏差）；(b) 与可得信息不相关（"用尽了信息"）。</p>
+        </div>
+
+        <p>这句话经常被读者误解为"人人都理性"。<strong>错</strong>。它真正说的是：<em>边际定价者（marginal price-setter）</em>使用了所有可得信息。也就是说，市场上只要有足够多、足够聪明、有钱的套利者，他们的交易就会把价格推到反映所有公开信息的水平——即使一大堆散户在做傻事。</p>
+
+        <p>这是个很重要的工程上的让步：你不需要 100% 的人理性，你只需要 5%–10% 的边际交易者足够理性。这让 EMH 看起来非常"鲁棒"。</p>
+
+        <h3>但这个让步本身有问题</h3>
+        <p>这里有两条质疑：</p>
+        <ol class="deep">
+          <li><strong>边际定价者真的占主导吗？</strong>2021 年 GameStop 事件证明，当散户被 Reddit 协调起来，他们可以暂时压过专业空头。在那段时间里，"边际定价者"是 r/wallstreetbets 而不是 Citadel。</li>
+          <li><strong>"所有可得信息"是个无定义术语。</strong>什么算"可得"？你能从财报里读出来的算？你需要 Bloomberg 终端才能拼出来的算吗？需要 alternative data（卫星图、信用卡交易）才能拼出来的算吗？信息边界一动，EMH 的强度就跟着动。</li>
+        </ol>
+
+        <p>但即使有这些质疑，理性预期作为一个<strong>工作假设</strong>仍然非常强——它给了你一个 baseline，让你在做异象分析时知道偏离了什么。后面我们会看到，行为金融的几乎所有发现都是"理性预期失败的具体方式"。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>"我比市场聪明"的潜台词，是你认为自己掌握了边际定价者尚未使用的信息。请诚实回答：你下次想下注一只股票时，你能说出具体是<em>哪一条信息</em>对方还没用上吗？说不出来，就是在和理性预期对赌而没有筹码。</p>
+        </div>
+      </section>
+
+      <!-- §3 -->
+      <section class="unit" id="s3">
+        <p class="unit-eyebrow">§3</p>
+        <h2 class="unit-h">EMH 三种形式——Fama 1970 的分类，也是检验 EMH 的三道门</h2>
+        <p>Fama 1970 在 <em>Journal of Finance</em> 那篇综述里第一次把 EMH 系统地分成三种强度，并把每种和具体的实证检验对应起来 [6]。这是金融学的"三段定理"，你必须能背：</p>
+
+        <table>
+          <thead>
+            <tr><th>形式</th><th>价格已嵌入的信息集</th><th>典型检验</th><th>实证状态</th><th>主要反例方向</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>弱式</strong><br>Weak form</td>
+              <td>所有历史价格 / 成交量</td>
+              <td>序列相关、回报可预测性、技术分析有效性</td>
+              <td>大体被支持，但发现短期动量（3–12 月）和长期反转（3–5 年）</td>
+              <td>动量异象、长期均值回归 [7]</td>
+            </tr>
+            <tr>
+              <td><strong>半强式</strong><br>Semi-strong form</td>
+              <td>历史价格 + 所有公开信息（财报、新闻、央行声明、分析师报告）</td>
+              <td>事件研究（earnings、分红、并购公告后的回报）</td>
+              <td>有相当支持，但被多个异象击中</td>
+              <td>盈余漂移（PEAD）、价值溢价、规模效应、过度波动 [7]</td>
+            </tr>
+            <tr>
+              <td><strong>强式</strong><br>Strong form</td>
+              <td>公开 + 私有（内部）信息</td>
+              <td>内部人交易回报、共同基金跑赢度</td>
+              <td>基本被否定（内部人确实获得超额收益；少数活跃基金长期 alpha 存在）</td>
+              <td>内部人 alpha、Renaissance/D.E. Shaw 等少数量化机构</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>三种形式不是"哪个对哪个错"——它们是<strong>嵌套的</strong>。强式 ⊃ 半强式 ⊃ 弱式。你只要在某种较强的形式上找到反例，那种就被否定，但更弱的不一定被否定。所以你听到"EMH 被否定"时要追问一句：哪种形式？</p>
+
+        <div class="pullbox idea">
+          <h4>关键区分</h4>
+          <p>当 Fama 自己在 2014 年诺贝尔讲座里说 EMH "still useful" 的时候，他指的<em>不是强式</em>。Fama 早就接受了强式被否定（内部人有 alpha）。他坚持的是：弱式 + 半强式作为<em>近似</em>仍然非常有用——尤其在告诉普通投资者"你打不过指数"这个层面上。</p>
+        </div>
+
+        <h3>关于"被支持"的几个误读</h3>
+        <p>实证文献里关于 EMH 的"支持/反驳"经常用得很草率。注意两件事：</p>
+        <ol class="deep">
+          <li><strong>联合假设问题（joint hypothesis）</strong>：你测试 EMH 时必须同时假设一个定价模型（CAPM、Fama-French 3因子……）。如果发现回报"异常"，你不知道是 EMH 错还是定价模型错。这是 Fama 自己反复强调的——你<em>无法</em>单独检验 EMH。</li>
+          <li><strong>样本选择偏差</strong>：很多发表的异象在样本外消失了（"异象的衰减"）。但有些异象（如动量）跨国家、跨年代都稳定。后者才是真正的反例。</li>
+        </ol>
+      </section>
+
+      <!-- §4 -->
+      <section class="unit" id="s4">
+        <p class="unit-eyebrow">§4</p>
+        <h2 class="unit-h">异象的清单——把 EMH 推到现在这个尴尬位置的实证证据</h2>
+        <p>过去 50 年金融学最高产的领域，就是"找 EMH 的反例"。下面这张清单不是 EMH 的死刑判决书，而是一个<strong>需要解释的现象池</strong>。EMH 死守派给出"风险溢价"的解释，行为金融派给出"心理偏差"的解释——两边都没完全赢。</p>
+
+        <h3>1. 股权溢价之谜（Equity Premium Puzzle）</h3>
+        <p>Mehra-Prescott 1985 发现：美股长期回报比无风险利率高出约 6pp，<em>远超</em>任何标准风险厌恶系数能合理化的水平。要让标准模型解释这个差距，你得假设投资者风险厌恶高到非现实的程度。这是 EMH + 标准效用函数最尴尬的一根刺。</p>
+
+        <h3>2. 过度波动（Excess Volatility）</h3>
+        <p>这是 Shiller 1981 那个奠基性发现：实际股价的波动远远大于"完美预见的股息现值"的波动。如果 EMH 半强式成立，价格应该是未来股息的最优预测——但实际价格的方差是事后理性现值方差的好几倍 [7]。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 3-1 · Shiller 过度波动检验（示意）</p>
+          <pre class="mono" style="white-space:pre;line-height:1.45;margin:0;font-size:13px;">
+   高 ┃                            ╱╲     实际股价 P
+       ┃        ╱╲              ╱╲╱  ╲   (剧烈波动)
+       ┃   ╱╲╱   ╲       ╱╲   ╱      ╲
+       ┃ ╱╲       ╲ ╱╲╱   ╲ ╱
+       ┃
+       ┃ ─────────────────────────────  事后股息现值 P*
+       ┃ ⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒⌒  (近乎平滑)
+   低 ┃
+       └──────────────时间────────────▶
+          </pre>
+          <p class="figure-cap">如果 EMH 半强式成立，P 应当是 P* 的"最优预测"——预测的方差不应超过被预测对象的方差。Shiller 发现 P 的方差大得多。这是 EMH 在实证上最有杀伤力的一击。</p>
+        </div>
+
+        <h3>3. 动量与价值溢价</h3>
+        <p>Jegadeesh-Titman 1993 发现：过去 3–12 月表现最好的股票，未来 3–12 月仍倾向于跑赢；超过这个时段会反转。这与<em>弱式</em> EMH 直接冲突——历史价格不该有信息含量。Fama-French 1992 发现低 P/B 的"价值股"长期跑赢高 P/B 的"成长股"，规模小的股票跑赢大盘股。这些发现强到 Fama 自己后来扩成三因子、五因子模型，<em>把"风险溢价"的标签贴在动量和价值上</em>——但这种解释在行为派看来只是 EMH 的"添补打补丁"。</p>
+
+        <h3>4. 1 月效应、PEAD、其他季节/事件异象</h3>
+        <p>1 月效应：小盘股 1 月回报系统性高于其他月份；PEAD（Post-Earnings Announcement Drift）：盈余意外公布后，价格继续朝意外方向漂移数周——直接打脸半强式 EMH，因为信息已经公开。</p>
+
+        <h3>异象的相对杀伤力</h3>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">图 3-2 · 主要异象对 EMH 的"杀伤力"排序（示意，基于发表频率 + 跨样本稳健性）</p>
+          <div class="bar-row"><span>过度波动</span><div class="bar alt2" style="width:92%"></div><span>致命</span></div>
+          <div class="bar-row"><span>股权溢价之谜</span><div class="bar alt2" style="width:85%"></div><span>致命</span></div>
+          <div class="bar-row"><span>动量</span><div class="bar alt" style="width:75%"></div><span>强</span></div>
+          <div class="bar-row"><span>价值溢价</span><div class="bar alt" style="width:70%"></div><span>强</span></div>
+          <div class="bar-row"><span>PEAD</span><div class="bar alt" style="width:65%"></div><span>强</span></div>
+          <div class="bar-row"><span>规模效应</span><div class="bar" style="width:50%"></div><span>中</span></div>
+          <div class="bar-row"><span>1 月效应</span><div class="bar" style="width:35%"></div><span>弱化</span></div>
+          <p class="figure-cap">越上面的越难用"风险溢价"自圆其说，越靠近行为金融的解释力。底部的几个异象近 20 年明显衰减，可能本身就是数据挖掘的产物。这是教科书很少告诉你的：<em>异象本身也是有等级的</em>。</p>
+        </div>
+
+        <p>注意：异象不等于"赚钱机会"。后面 §5 会解释为什么。</p>
+      </section>
+
+      <!-- §5 -->
+      <section class="unit" id="s5">
+        <p class="unit-eyebrow">§5</p>
+        <h2 class="unit-h">行为金融与限制套利——为什么"市场有效"和"你能赚到"是两件事</h2>
+        <p>1990 年代，Shiller、Thaler、Kahneman 等人把心理学塞进金融，形成行为金融学派。这一派的论点不是"EMH 错"，而是"<strong>EMH 缺一块——人</strong>"。</p>
+
+        <h3>核心心理机制</h3>
+        <ul class="deep">
+          <li><strong>有限注意（limited attention）</strong>：投资者无法处理海量信息，会倾向关注吸引眼球的（封面、热点、近期事件），这导致信息嵌入价格的过程<em>不是瞬时的</em>。</li>
+          <li><strong>过度自信（overconfidence）</strong>：研究反复显示，散户高估自己的择时能力，导致过度交易、收益被手续费吃掉。</li>
+          <li><strong>代表性启发式（representativeness）</strong>：人类倾向于把"最近的趋势"外推为"未来的常态"。这是泡沫形成的心理基础——"过去三年涨了 5 倍，未来三年还会涨"。</li>
+          <li><strong>损失厌恶（loss aversion）</strong>：Kahneman 和 Tversky 发现损失带来的痛苦约是同等收益快乐的 2 倍。这导致投资者死扛亏损股、过早卖出盈利股（disposition effect），与"理性"行为系统性偏离。</li>
+        </ul>
+
+        <p>这些都是<em>个体偏差</em>。但 EMH 死守派的反驳一直很简单：<strong>就算多数人有偏差，少数理性套利者也会把价格纠正回来</strong>。这就是 Friedman 1953 的"套利消除噪声"论。</p>
+
+        <h3>限制套利（Limits to Arbitrage）：套利者也不是神</h3>
+        <p>Shleifer-Vishny 1997 给了行为金融最硬的一块理论基石：套利在现实中是<strong>有约束的</strong>。即使你看到一个明显错误定价，你也未必能从中获利。原因至少四条：</p>
+
+        <ol class="deep">
+          <li><strong>资本约束 + 业绩追逐</strong>：你管的是别人的钱（LP）。如果价格继续偏离基本面（"市场可以保持不理性的时间，比你能保持偿付能力的时间长" — 凯恩斯），LP 会赎回。你被迫平仓在最坏的时点。1998 年 LTCM 倒闭就是教科书案例。</li>
+          <li><strong>做空成本</strong>：做空需要借券，借券有费用；某些股票几乎借不到（2021 年 GameStop 一度借券利率 > 100%）。做空风险也是无上限的——错的话亏损没有顶。</li>
+          <li><strong>基本面风险</strong>：你以为某股被高估，但公司可能基本面真的反转。"高估"是你的判断，不是事实。</li>
+          <li><strong>噪声交易者风险</strong>：De Long-Shleifer-Summers-Waldmann 1990 证明，即使没有基本面变化，散户情绪本身也是一种风险源——理性套利者无法对冲。</li>
+        </ol>
+
+        <div class="pullbox idea">
+          <h4>核心洞察</h4>
+          <p>"EMH 失效"和"我能套利赚钱"是两个独立命题。<strong>EMH 可以失效，套利仍可以无法消除错误定价</strong>——这正是限制套利理论的结论。所以你看到泡沫不代表你能做空泡沫赚钱。这是金融学最难下咽的一句话之一。</p>
+        </div>
+
+        <h3>聪明钱为什么没把世界纠正过来</h3>
+        <p>把上面四条放在一起，你就明白为什么 2000 互联网泡沫、2008 房地产泡沫、2021 加密狂热都不是被聪明钱"提前刺破"的——它们是<em>自己破的</em>。聪明钱在泡沫膨胀期反而经常被迫离场（LP 撤资、业绩压力、做空被挤兑）。这不是 EMH 的胜利，是限制套利的胜利。</p>
+
+        <div class="pullbox warn">
+          <h4>挑战自己</h4>
+          <p>很多人读完这一节会得出反向错误结论："既然 EMH 错、聪明钱被困住，那我个人投资者反而有机会。" <em>不对</em>。聪明钱被限制的恰恰是<em>大规模、长期持有错误方向的能力</em>——而你作为散户的资本量、信息量、时间维度更不利。"市场有效"未必，但"你大概率不知道更多"是高概率事实。两件事独立成立。</p>
+        </div>
+
+        <div class="pullbox note">
+          <h4>中国对照</h4>
+          <p>A 股散户成交占比长期在 60%–80%（美股不到 15%），按 EMH 框架应该是"边际定价者"质量差、半强式 EMH 失效更严重。实证也符合：A 股短期动量 + 长期反转效应都比美股更显著、PEAD 漂移时长更长。但"公募抱团"（2020–2021 茅指数、新能源）又给了限制套利理论一个新案例——基金经理面临申赎压力和相对排名考核时，<em>聪明钱反而被迫追高</em>，这是 Shleifer-Vishny 框架在中国市场的精确翻版。下次有人说"A 股没效率，我能赚"时，问他一句：你打算用什么策略绕开限制套利？答不上来的，是另一个待宰的散户。</p>
+        </div>
+      </section>
+
+      <!-- §6 -->
+      <section class="unit" id="s6">
+        <p class="unit-eyebrow">§6</p>
+        <h2 class="unit-h">务实版 EMH——对个人投资者和央行各意味着什么</h2>
+        <p>读完前面 5 节，你应该不再问"EMH 对不对"，而问<strong>"EMH 在哪种决策上有用，在哪种决策上误导"</strong>。</p>
+
+        <h3>对个人投资者：被动 + 时间，而不是择时</h3>
+        <p>务实版 EMH 给个人投资者的结论非常清楚：</p>
+        <ol class="deep">
+          <li>你<em>大概率</em>无法选股跑赢指数（半强式 EMH 对你够用）。</li>
+          <li>主动管理基金扣费后<em>大概率</em>跑输被动基金（SPIVA 报告每年都在重复这个结论）。</li>
+          <li>但这不等于"市场是对的"——它只意味着你和市场之间的<em>信息差</em>不会让你赢。</li>
+          <li>因此正确策略是：低成本指数 + 长期持有 + 资产配置（多元化），而不是择时或选股。</li>
+        </ol>
+        <p>注意第 3 点：你之所以"打不过市场"，不是因为"市场永远对"，是因为<strong>你的信息劣势 + 套利约束</strong>。这是接受 EMH 务实版的同时<em>不</em>变成"市场原教旨主义者"的关键。</p>
+
+        <h3>对央行：从"事后救火"到"逆风而行"</h3>
+        <p>2008 之前 Fed 的主流立场——Greenspan、早期 Bernanke——是 "<em>不要主动戳泡沫，戳了风险更高，事后救就行</em>" （所谓 "Jackson Hole consensus"）。这条立场的<strong>逻辑前提</strong>是：</p>
+        <ul class="deep">
+          <li>资产价格反映基本面（EMH 半强式近似成立）；</li>
+          <li>央行没有比市场更好的信息识别泡沫；</li>
+          <li>事后的货币宽松可以处理崩盘的实体经济损害。</li>
+        </ul>
+        <p>2008 之后，这三条全部翻车。Bernanke 自己在 2009 年 LSE Stamp Lecture 上明确转向："仅靠事后救火无法弥补金融稳定的成本" [12]。Fed 此后引入宏观审慎工具（资本充足、压力测试、SCCL、CCyB……），把"金融稳定"从"附带目标"提升到与"价格稳定 + 充分就业"并列的位置。</p>
+
+        <p>这是 EMH 的政策意义最具体的一次落地：当你<em>承认</em>资产价格不总是反映基本面、当你<em>承认</em>限制套利会让泡沫自我加强——你就必须给央行装备更主动的工具。Mishkin 教材后面货币政策章节都是在这个新框架下重写的。</p>
+
+        <div class="figure">
+          <p style="margin:0 0 6px;font-weight:700;">表 3-2 · Fed 资产价格立场的 2008 前后转变</p>
+          <table style="margin:8px 0;">
+            <thead><tr><th>维度</th><th>2008 前 (Greenspan/早期 Bernanke)</th><th>2008 后 (Bernanke/Yellen/Powell)</th></tr></thead>
+            <tbody>
+              <tr><td>泡沫识别</td><td>"识别泡沫比想象的难"，倾向不动手</td><td>承认央行至少应当尝试识别、汇报金融脆弱性</td></tr>
+              <tr><td>政策工具</td><td>主要靠联邦基金利率</td><td>利率 + 宏观审慎 (CCyB, 压力测试, SLR) + 紧急流动性工具</td></tr>
+              <tr><td>金融稳定地位</td><td>附带目标</td><td>与价格稳定 + 充分就业并列的核心目标</td></tr>
+              <tr><td>EMH 隐含态度</td><td>资产价格大致有效</td><td>资产价格可能系统性偏离，需主动监测</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-cap">这张表不是细节——它是货币政策从"清扫派 mop up"到"逆风派 lean against the wind"的范式转换。详见 [12]。</p>
+        </div>
+      </section>
+
+      <!-- §7 Three Principles -->
+      <section class="unit" id="s7">
+        <p class="unit-eyebrow">§7</p>
+        <h2 class="unit-h">三条贯穿本章的原则——把这三条贴在你电脑显示器上</h2>
+
+        <h3>原则一：价格是预期的<em>分布</em>，不是预期的<em>点估计</em></h3>
+        <p>当你看到一只股票 P₀ = 200，你看到的不是"它值 200"——你看到的是市场上各种预期的加权平均。Gordon 模型告诉你，r 和 g 在分子分母上扭一点，价格能摆动到 50 或 400。你的工作不是"算出真值"，而是搞清楚<strong>市场目前在赌什么</strong>，然后判断这个赌注是否合理。这是分析师和韭菜的分界线。</p>
+
+        <h3>原则二：EMH 是工程上的"地球是球的"——足够准的近似，但不要拿它做长尾决策</h3>
+        <p>在 95% 的"我能不能跑赢指数"问题上，EMH 半强式是对的，给你正确建议（不要试）。在那剩下 5% 的"系统性泡沫 / 政策转折 / 黑天鹅"问题上，EMH 会误导你。所以——<em>务实地</em>使用它：日常配置接受 EMH，重大风险事件时跳出 EMH 框架，问"限制套利"和"叙事驱动"两个问题。</p>
+
+        <h3>原则三：分清楚"市场有效性"和"我的胜率"——它们是两个独立维度</h3>
+        <p>有 4 种可能组合：(a) 市场有效 + 你跑输 → 应该做被动；(b) 市场有效 + 你跑赢 → 不可持续，是运气；(c) 市场无效 + 你跑输 → 限制套利在咬你；(d) 市场无效 + 你跑赢 → 你确实有 alpha 但极难证明、极难复制。<strong>95% 的散户在 (a) 和 (c) 之间</strong>。你的策略选择应该是基于这个先验，而不是基于"我感觉自己能赢"。</p>
+
+        <div class="pullbox idea">
+          <h4>对照表：你在后面 5 章会怎么用这三条</h4>
+          <table style="margin:8px 0;">
+            <thead><tr><th>章节</th><th>主要用到哪条原则</th></tr></thead>
+            <tbody>
+              <tr><td>ch4 金融结构</td><td>原则二（信息不对称破坏 EMH 的具体机制）</td></tr>
+              <tr><td>ch5 银行业</td><td>原则一（流动性创造定价 = 期限和风险预期）</td></tr>
+              <tr><td>ch6 货币供给</td><td>原则三（央行政策无法独立于市场预期）</td></tr>
+              <tr><td>ch7 货币政策</td><td>原则二（Taylor 规则之所以管用是因为它锚定预期）</td></tr>
+              <tr><td>ch8 危机与 QE</td><td>三条全部上场（极端时刻 EMH 框架彻底失效）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reflection -->
+      <section class="unit" id="ex">
+        <p class="unit-eyebrow">▣ Reflection Exercises</p>
+        <h2 class="unit-h">反思练习（写下来，不要在脑子里完成）</h2>
+
+        <div class="exercise">
+          <h4>练习 1 · Gordon 模型敏感性</h4>
+          <p>挑一只你正在持有或考虑买入的股票（A 股、美股都行）。查最近一年股息或自由现金流、估算 D₁。设定 r = 无风险利率 + 5pp 股权风险溢价。用 Gordon 模型反推市场目前隐含的 g 是多少。再做敏感性表：r 上下浮动 ±1pp、g 上下浮动 ±1pp，价格各变化多少？最后问自己：市场隐含的 g 在历史业绩里站得住吗？写下你的结论。</p>
+          <textarea placeholder="标的 / D₁ / r / 隐含 g / 敏感性表 / 我的判断……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 2 · 异象的解剖</h4>
+          <p>找一个 A 股具体的市场异象（如小盘股溢价、ST 摘帽行情、IPO 长期跑输、PEAD 漂移、量价突破效应）。回答：(a) 它违反 EMH 的哪一种形式？(b) 用至少 2 条限制套利的具体机制，解释为什么这个异象长期没被消除。(c) 如果你想押注这个异象，至少列出 3 个会让你失败的风险点。</p>
+          <textarea placeholder="异象 / EMH 哪一形式 / 限制套利机制 / 风险点……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 3 · 拆一份分析师报告</h4>
+          <p>找一份卖方"买入"评级的研报（券商免费的就行）。挑出其中：(a) 至少 2 处违反<em>理性预期</em>的隐含假设（如"行业景气度向上"但未给出概率分布、"龙头逻辑不变"是 representativeness 启发式）；(b) 至少 1 处把短期数据外推为长期趋势的位置；(c) 它给出的目标价对应的 r 和 g 是什么——它是否自洽？写一段 200 字的批判性点评。</p>
+          <textarea placeholder="研报标题 / 隐含假设 1 / 隐含假设 2 / 短期外推 / r&g 反推 / 我的点评……"></textarea>
+        </div>
+
+        <div class="exercise">
+          <h4>练习 4 · 论证两个独立命题</h4>
+          <p>用一段 300 字以内的论述，向一个金融背景的朋友说明："EMH 是错的" <em>不蕴含</em> "我能跑赢市场"——这两个命题在逻辑上彼此独立。要求至少用到：限制套利的 2 条机制、信息劣势的具体描述、以及一个真实案例（如 LTCM、Burry 在 2008 之前 2 年的浮亏、或你自己的某次失败操作）。这个练习是检验你是否真正吸收了本章。</p>
+          <textarea placeholder="独立性的逻辑论证 + 案例 + 自我审计……"></textarea>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="unit" id="qz">
+        <p class="unit-eyebrow">? Self-Check Quiz</p>
+        <h2 class="unit-h">自检 Quiz（先答，再展开看解析）</h2>
+
+        <details class="quiz">
+          <summary>Q1. 关于 EMH 三种形式的实证状态，下列哪条说法<strong>最准确</strong>？</summary>
+          <p>A. 三种形式都被实证支持，EMH 是金融学的稳固基石。<br>B. 弱式被否定，半强式和强式被支持。<br>C. 强式基本被否定（内部人 alpha 存在），半强式被多种异象部分削弱，弱式大体成立但有动量等反例。<br>D. 三种形式都已被实证否定，EMH 在金融学中已被抛弃。</p>
+          <div class="answer"><strong>正确答案：C。</strong>Fama 1970 的分类是嵌套的：强式 ⊃ 半强式 ⊃ 弱式 [6]。50 年实证累积下来：强式被内部人 alpha 和部分长期量化基金否定；半强式被股权溢价之谜、过度波动、PEAD、价值/动量等异象大幅削弱 [7]；弱式相对较稳健但被动量异象击中。Fama 自己 2014 年也接受"EMH 是有用近似但非定理"。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q2. 关于"理性预期"，下列哪个理解<strong>正确</strong>？</summary>
+          <p>A. 市场上所有个体都是理性的、不会犯错。<br>B. 个体对未来变量的预期等于在所有可得信息下的最优预测；预期误差应平均为零且与可得信息不相关。<br>C. 个体永远使用所有信息，包括内部信息。<br>D. 只要 50% 以上的人是理性的，整个市场就是理性的。</p>
+          <div class="answer"><strong>正确答案：B。</strong>理性预期的精确含义是数学性质的：预期 = E[变量 | 信息集]，因此预期误差应满足均值为零（无偏）+ 与信息正交（用尽信息）。它不要求"人人理性"，只要求<em>边际定价者</em>使用了可得信息。这是 EMH 半强式的隐含前提。误读 A 几乎是教材读者的标准陷阱——A 的实证早已被行为金融否定，而 EMH 本身并不依赖 A 成立。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q3. Shiller（1981/2003）的"过度波动检验"最直接说明了什么？</summary>
+          <p>A. 股票市场比债券市场更波动。<br>B. 实际股价波动远大于"事后理性股息现值"的波动，因此股价不可能只反映基本面预期。<br>C. 投资者在熊市过度悲观。<br>D. 股息政策影响公司估值。</p>
+          <div class="answer"><strong>正确答案：B。</strong>Shiller 用事后实现的股息构造"完美预见现值"序列 P*，然后比较 P 和 P* 的方差 [7]。如果 EMH 半强式成立，P 应当是 P* 的最优预测——预测的方差不应超过被预测对象。但实际数据中 P 的方差是 P* 的数倍。结论是：股价的波动里有<em>大量</em>不能用基本面变化解释的部分，是 EMH 在实证上最有杀伤力的一击。这一发现直接催生了行为金融学派。</div>
+        </details>
+
+        <details class="quiz">
+          <summary>Q4. 关于"限制套利"（limits to arbitrage）的核心机制，下列哪个说法<strong>不准确</strong>？</summary>
+          <p>A. 套利者管的是 LP 的钱，业绩压力让他们无法长期持有偏离基本面的头寸。<br>B. 做空成本高、借券限制、亏损无上限，让做空有效的纠错被压制。<br>C. 噪声交易者的情绪本身是一种风险源，理性套利者无法完全对冲。<br>D. 只要有一小部分理性交易者，所有错误定价最终都会被消除。</p>
+          <div class="answer"><strong>正确答案：D。</strong>D 恰好是 Friedman 1953 的旧式 EMH 直觉——Shleifer-Vishny 1997 等限制套利文献明确反驳了它。即使有理性套利者，他们也受 A/B/C 三条机制的硬约束（资本约束 + 业绩追逐、做空成本、噪声交易者风险），因此无法消除所有错误定价。这是为什么"EMH 失效"和"你能套利赚钱"在逻辑上独立——市场可以错，但你未必能从错误里赚到钱。理解这一点是本章最重要的反直觉收获。</div>
+        </details>
+      </section>
+
+      <!-- Citations -->
+      <section class="unit citations" id="cite">
+        <h3>参考与延伸阅读</h3>
+        <ol>
+          <li><span class="tag">书评</span>[1] Mishkin, Frederic S. <em>The Economics of Money, Banking, and Financial Markets</em>. Pearson, 多版本（参考 12th–13th 版，第 7 章"The Stock Market, the Theory of Rational Expectations, and the Efficient Market Hypothesis"）。</li>
+          <li><span class="tag">理论</span>[3] Akerlof, G.A. (1970). "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism." <em>Quarterly Journal of Economics</em> 84(3): 488–500. （提供"信息不对称破坏定价"的更广义背景；本章在异象解释中间接用到。）</li>
+          <li><span class="tag">理论</span>[6] Fama, Eugene F. (1970). "Efficient Capital Markets: A Review of Theory and Empirical Work." <em>Journal of Finance</em> 25(2): 383–417. （EMH 弱/半强/强三分法的奠基文献。）</li>
+          <li><span class="tag">理论</span>[7] Shiller, Robert J. (2003). "From Efficient Markets Theory to Behavioral Finance." <em>Journal of Economic Perspectives</em> 17(1): 83–104. （EMH 50 年实证回顾 + 过度波动检验 + 行为金融正式登台。）</li>
+          <li><span class="tag">案例</span>[12] Bernanke, Ben S. (2009). "The Crisis and the Policy Response." Stamp Lecture, LSE, January 13. （Fed 资产价格立场从"清扫派"转向"逆风派"的关键文本。）</li>
+          <li><span class="tag">书评</span>[20] Goodreads 评价合集. "The Economics of Money, Banking and Financial Markets." （Mishkin 教材对 EMH 章节"过于干净"、对行为金融讨论不足的标准批评汇总。）</li>
+        </ol>
+        <p style="margin-top:18px;color:var(--muted);">下一步：第 4 章把"信息不对称"作为金融结构的根原因，用 Akerlof 的 lemons + Jensen-Meckling 的代理成本，解释为什么世界上大部分融资走的是银行贷款而不是公开市场。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
